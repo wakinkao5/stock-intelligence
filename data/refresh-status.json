@@ -1,7 +1,6 @@
 {
-  "checked_at": "2026-12-01T15:04:48+08:00",
+  "checked_at": "2026-12-01T20:09:24+08:00",
   "slot": "背景",
-  "state": "failed",
-  "last_success_at": "2026-12-01T07:21:17+08:00",
-  "reason": "證交所正式收盤尚未發布"
+  "state": "success",
+  "last_success_at": "2026-12-01T20:09:24+08:00"
 }
