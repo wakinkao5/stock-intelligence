@@ -1,17 +1,17 @@
 {
   "symbol": "TX",
   "contract": "202612",
-  "trade_date": "2026-12-02",
-  "session_start": "2026-12-02T08:45:00+08:00",
-  "session_end": "2026-12-02T13:45:00+08:00",
-  "last": 41159,
-  "change": -377,
-  "change_pct": -0.91,
-  "reference_settlement": 41536,
+  "trade_date": "2026-12-03",
+  "session_start": "2026-12-03T08:45:00+08:00",
+  "session_end": "2026-12-03T13:45:00+08:00",
+  "last": 41999,
+  "change": 882,
+  "change_pct": 2.15,
+  "reference_settlement": 41117,
   "verified": true,
   "source": "TAIFEX",
   "quote_type": "official_regular_daily_report",
   "source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX",
-  "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F01",
-  "updated_at": "2026-12-02T19:17:23+08:00"
+  "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F02",
+  "updated_at": "2026-12-03T17:52:06+08:00"
 }
