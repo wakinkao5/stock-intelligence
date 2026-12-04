@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T09:29:02+08:00",
+  "updated_at": "2026-12-04T11:00:08+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -33,30 +33,30 @@
     {
       "name": "NVIDIA",
       "symbol": "NVDA",
-      "date": "2026-12-02",
-      "close": 151.72,
-      "change": -4.95,
-      "change_pct": -3.16,
+      "date": "2026-12-03",
+      "close": 150.57,
+      "change": -1.15,
+      "change_pct": -0.76,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=10d&interval=1d",
-      "session_end": "2026-12-02T16:00:00-05:00",
-      "updated_at": "2026-12-03T12:24:14+08:00"
+      "session_end": "2026-12-03T16:00:00-05:00",
+      "updated_at": "2026-12-04T11:00:08+08:00"
     },
     {
       "name": "台積電 ADR",
       "symbol": "TSM",
-      "date": "2026-12-02",
-      "close": 370.61,
-      "change": -7.71,
-      "change_pct": -2.04,
+      "date": "2026-12-03",
+      "close": 376.05,
+      "change": 5.44,
+      "change_pct": 1.47,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
-      "session_end": "2026-12-02T16:00:00-05:00",
-      "updated_at": "2026-12-03T12:24:14+08:00"
+      "session_end": "2026-12-03T16:00:00-05:00",
+      "updated_at": "2026-12-04T11:00:08+08:00"
     },
     {
       "name": "日經 225",
@@ -167,11 +167,5 @@
       "updated_at": "2026-12-03T17:52:05+08:00"
     }
   ],
-  "source_errors": {
-    "NVDA": "兩個來源都尚未提供 2026-12-03 美股正式收盤",
-    "TSM": "兩個來源都尚未提供 2026-12-03 美股正式收盤",
-    "^N225": "來源回傳較舊的 2026-12-02，保留 2026-12-03 行情",
-    "^KS11": "來源回傳較舊的 2026-12-02，保留 2026-12-03 行情",
-    "^HSI": "來源回傳較舊的 2026-12-02，保留 2026-12-03 行情"
-  }
+  "source_errors": {}
 }
