@@ -95,6 +95,20 @@
       "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261203&type=IND",
       "status": "unlocked",
       "lock_status": "missed"
+    },
+    {
+      "date": "2026-12-04",
+      "close": 40963.46,
+      "previous": {
+        "date": "2026-12-03",
+        "close": 42043.09,
+        "trade_value": 779894794786,
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261203&type=IND"
+      },
+      "change_pct": -2.5679130625270408,
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261204&type=IND",
+      "status": "unlocked",
+      "lock_status": "missed"
     }
   ],
   "stats": {
@@ -103,7 +117,7 @@
     "valid": 0,
     "correct": 0,
     "incorrect": 0,
-    "unlocked": 7,
+    "unlocked": 8,
     "late": 0,
     "overall": null,
     "last5": null,
