@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T14:24:03+08:00",
+  "updated_at": "2026-12-04T16:34:45+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -61,16 +61,16 @@
     {
       "name": "日經 225",
       "symbol": "^N225",
-      "date": "2026-12-03",
-      "close": 61609.8984,
-      "change": 977.168,
-      "change_pct": 1.61,
+      "date": "2026-12-04",
+      "close": 59944.7305,
+      "change": -1665.168,
+      "change_pct": -2.7,
       "exchange_timezone": "Asia/Tokyo",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
-      "session_end": "2026-12-03T15:30:00+09:00",
-      "updated_at": "2026-12-03T17:52:05+08:00"
+      "session_end": "2026-12-04T15:30:00+09:00",
+      "updated_at": "2026-12-04T16:34:45+08:00"
     },
     {
       "name": "道瓊工業指數",
@@ -104,15 +104,15 @@
       "name": "韓國 KOSPI",
       "symbol": "^KS11",
       "date": "2026-12-04",
-      "close": 5257.5,
-      "change": -260.77,
-      "change_pct": -4.73,
+      "close": 5241.5498,
+      "change": -276.7202,
+      "change_pct": -5.01,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
       "session_end": "2026-12-04T15:00:00+09:00",
-      "updated_at": "2026-12-04T14:24:03+08:00"
+      "updated_at": "2026-12-04T16:34:45+08:00"
     },
     {
       "name": "上櫃指數",
@@ -155,16 +155,16 @@
     {
       "name": "香港恆生指數",
       "symbol": "^HSI",
-      "date": "2026-12-03",
-      "close": 22536.6191,
-      "change": -126.7305,
-      "change_pct": -0.56,
+      "date": "2026-12-04",
+      "close": 22272.5195,
+      "change": -264.0996,
+      "change_pct": -1.17,
       "exchange_timezone": "Asia/Hong_Kong",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
-      "session_end": "2026-12-03T16:10:00+08:00",
-      "updated_at": "2026-12-03T17:52:05+08:00"
+      "session_end": "2026-12-04T16:10:00+08:00",
+      "updated_at": "2026-12-04T16:34:45+08:00"
     }
   ],
   "source_errors": {}
