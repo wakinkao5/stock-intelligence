@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T13:37:28+08:00",
+  "updated_at": "2026-12-04T14:24:03+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -103,29 +103,29 @@
     {
       "name": "韓國 KOSPI",
       "symbol": "^KS11",
-      "date": "2026-12-03",
-      "close": 5518.27,
-      "change": 169.4102,
-      "change_pct": 3.17,
+      "date": "2026-12-04",
+      "close": 5257.5,
+      "change": -260.77,
+      "change_pct": -4.73,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
-      "session_end": "2026-12-03T15:00:00+09:00",
-      "updated_at": "2026-12-03T17:52:05+08:00"
+      "session_end": "2026-12-04T15:00:00+09:00",
+      "updated_at": "2026-12-04T14:24:03+08:00"
     },
     {
       "name": "上櫃指數",
       "symbol": "TPEX",
-      "date": "2026-12-03",
-      "close": 324.92,
-      "change": 14.0,
-      "change_pct": 4.5,
+      "date": "2026-12-04",
+      "close": 317.9,
+      "change": -7.02,
+      "change_pct": -2.16,
       "session_complete": true,
       "exchange_timezone": "Asia/Taipei",
       "source": "櫃買中心正式收盤",
       "source_url": "https://www.tpex.org.tw/openapi/v1/tpex_index",
-      "updated_at": "2026-12-03T21:49:20+08:00"
+      "updated_at": "2026-12-04T14:24:03+08:00"
     },
     {
       "name": "台指期日盤",
@@ -142,15 +142,15 @@
     {
       "name": "台積電",
       "symbol": "2330",
-      "date": "2026-12-03",
-      "close": 2315.0,
-      "change": 5.0,
-      "change_pct": 0.22,
+      "date": "2026-12-04",
+      "close": 2260.0,
+      "change": -55.0,
+      "change_pct": -2.38,
       "session_complete": true,
       "exchange_timezone": "Asia/Taipei",
       "source": "證交所正式收盤",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261203&type=24",
-      "updated_at": "2026-12-03T17:52:05+08:00"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261204&type=24",
+      "updated_at": "2026-12-04T14:24:03+08:00"
     },
     {
       "name": "香港恆生指數",
