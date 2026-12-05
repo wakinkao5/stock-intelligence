@@ -1,19 +1,19 @@
 {
   "direction": "偏空",
   "icon": "⛈️",
-  "reason": "NASDAQ -2.37%、費城半導體 -6.40%、NVIDIA -7.81%、台積電 ADR -4.69%；上一交易日收盤 40,963.46；台股近 5 日 +4.21%、近 10 日 +13.68%；臺指期日盤 -3.17%；臺指期夜盤 +0.04%",
+  "reason": "NASDAQ -2.37%、費城半導體 -6.40%、NVIDIA -7.81%、台積電 ADR -4.69%；上一交易日收盤 40,963.46；台股近 5 日 +4.21%、近 10 日 +13.68%；臺指期日盤 -3.17%；臺指期夜盤 +0.04%；亞股 日經 225 2026-12-04 -2.70%、韓國 KOSPI 2026-12-04 -5.01%、香港恆生指數 2026-12-04 -1.17%",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-04",
   "base_close": 40963.46,
-  "estimated_close": 40554.08,
+  "estimated_close": 40503.05,
   "estimated_range": {
-    "low": 39338.72,
-    "high": 41769.44
+    "low": 39287.69,
+    "high": 41718.41
   },
-  "estimated_change": -409.38,
-  "estimated_change_pct": -1.0,
+  "estimated_change": -460.41,
+  "estimated_change_pct": -1.12,
   "completeness": {
     "twse_sessions": 11,
     "us_count": 4,
@@ -148,7 +148,50 @@
         "updated_at": "2026-12-05T06:03:38+08:00"
       }
     ],
-    "asia": [],
+    "asia": [
+      {
+        "name": "日經 225",
+        "symbol": "^N225",
+        "date": "2026-12-04",
+        "close": 59944.7305,
+        "change": -1665.168,
+        "change_pct": -2.7,
+        "exchange_timezone": "Asia/Tokyo",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
+        "session_end": "2026-12-04T15:30:00+09:00",
+        "updated_at": "2026-12-04T16:34:45+08:00"
+      },
+      {
+        "name": "韓國 KOSPI",
+        "symbol": "^KS11",
+        "date": "2026-12-04",
+        "close": 5241.5498,
+        "change": -276.7202,
+        "change_pct": -5.01,
+        "exchange_timezone": "Asia/Seoul",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
+        "session_end": "2026-12-04T15:00:00+09:00",
+        "updated_at": "2026-12-04T16:34:45+08:00"
+      },
+      {
+        "name": "香港恆生指數",
+        "symbol": "^HSI",
+        "date": "2026-12-04",
+        "close": 22272.5195,
+        "change": -264.0996,
+        "change_pct": -1.17,
+        "exchange_timezone": "Asia/Hong_Kong",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
+        "session_end": "2026-12-04T16:10:00+08:00",
+        "updated_at": "2026-12-04T16:34:45+08:00"
+      }
+    ],
     "news": null,
     "day_futures": {
       "symbol": "TX",
@@ -187,5 +230,5 @@
   },
   "date": "2026-12-07",
   "status": "provisional",
-  "generated_at": "2026-12-05T06:03:41+08:00"
+  "generated_at": "2026-12-05T11:41:20+08:00"
 }
