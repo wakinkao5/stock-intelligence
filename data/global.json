@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T11:41:17+08:00",
+  "updated_at": "2026-12-05T16:23:14+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -20,15 +20,15 @@
       "name": "費城半導體",
       "symbol": "^SOX",
       "date": "2026-12-04",
-      "close": 9362.4824,
-      "change": -639.8076,
+      "close": 9362.4805,
+      "change": -639.8096,
       "change_pct": -6.4,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
       "session_end": "2026-12-04T16:00:00-05:00",
-      "updated_at": "2026-12-05T06:03:38+08:00"
+      "updated_at": "2026-12-05T16:23:14+08:00"
     },
     {
       "name": "NVIDIA",
