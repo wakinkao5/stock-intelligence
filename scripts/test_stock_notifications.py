@@ -70,3 +70,121 @@ class PublicationTests(TestCase):
                         notifications.deliver(status)
                     self.assertIn("正式網站未同步", send.call_args.args[0])
                     self.assertNotIn("加權指數 100", send.call_args.args[0])
+
+
+class ScheduledReliabilityTests(TestCase):
+    @staticmethod
+    def at(stamp):
+        return datetime.fromisoformat(stamp + "+08:00")
+
+    def test_delayed_close_does_not_backdate_or_fail(self):
+        now = self.at("2026-12-05T00:40:17")
+        self.assertEqual(notifications.scheduled_slot("0 8 * * 1-5", now, now),
+                         ("16:00", False, "已超過原時段，未補造速報"))
+        now = self.at("2026-12-04T16:42:00")
+        self.assertEqual(notifications.scheduled_slot("20 8 * * 1-5", now, now),
+                         ("16:00", True, None))
+
+    def test_retry_does_not_replace_or_recompute_valid_snapshot(self):
+        with TemporaryDirectory() as directory, patch.object(market, "DATA", Path(directory)), \
+             patch.object(market, "is_session", return_value=True), \
+             patch.object(notifications.update_intraday, "refresh") as source:
+            original = {"date": "2026-12-04", "executed_at": "2026-12-04T10:02:00+08:00"}
+            path = notifications.snapshot_path("2026-12-04", "10:00")
+            path.parent.mkdir()
+            market.write("official-reports/2026-12-04-1000.json", original)
+            status = notifications.prepare(self.at("2026-12-04T10:14:00"), "10:00", {}, retry=True)
+            self.assertEqual(status["state"], "success")
+            self.assertEqual(market.read(status["report"]), original)
+            source.assert_not_called()
+
+    def test_retry_keeps_original_quote_cutoff(self):
+        with TemporaryDirectory() as directory, patch.object(market, "DATA", Path(directory)), \
+             patch.object(market, "is_session", return_value=True), \
+             patch.object(notifications.update_intraday, "refresh", side_effect=ValueError("not ready")) as source:
+            market.write("taiex.json", {"rows": [{"date": "2026-12-03", "close": 100}]})
+            market.write("global.json", {"rows": []})
+            status = notifications.prepare(self.at("2026-12-04T10:14:00"), "10:00", {}, retry=True)
+            self.assertEqual(source.call_args.args[0], self.at("2026-12-04T10:00:00"))
+            self.assertTrue(status["alert"])
+            self.assertEqual(status["state"], "failed")
+
+    def test_missing_chart_does_not_block_valid_official_close(self):
+        now = self.at("2026-12-04T16:05:00")
+        with TemporaryDirectory() as directory, patch.object(market, "DATA", Path(directory)), \
+             patch.object(market, "is_session", return_value=True), \
+             patch.object(market, "previous_us_session", return_value="2026-12-03"), \
+             patch.object(notifications.update_intraday, "refresh_final_chart", return_value=None):
+            market.write("taiex.json", {"verified": True, "rows": [
+                {"date": "2026-12-03", "close": 100}, {"date": "2026-12-04", "close": 98}]})
+            market.write("global.json", {"rows": [
+                {"symbol": sym, "date":"2026-12-04", "session_complete":True, "close":99,
+                 "change_pct":-1, "source":"測試"} for sym in ("TPEX","2330")]})
+            market.write("predictions.json", {"rows":[]})
+            market.write("verification.json", {"rows":[{"date":"2026-12-04","status":"unlocked"}]})
+            result=notifications.prepare(now, "16:00", {"markets":{"NVDA":{"status":"error"}}})
+            self.assertEqual(result["state"], "success")
+            self.assertEqual(result["intraday_chart"], "unavailable")
+            self.assertEqual(result["source_issues"], {"NVDA":"error"})
+            self.assertEqual(market.read(result["report"])["verification"], "未鎖定，排除統計")
+
+    def test_alert_sent_only_once_on_retry_and_not_on_initial_pages_lag(self):
+        status={"state":"failed","slot":"10:00","checked_at":"2026-12-04T10:02:00+08:00",
+                "reason":"主要行情缺漏","alert":False}
+        with patch.dict("os.environ", {"TELEGRAM_CHAT_ID":"999","TELEGRAM_BOT_TOKEN":"test"},clear=True), \
+             patch.object(notifications,"reserve",side_effect=[True,False]) as reserve, \
+             patch.object(notifications,"telegram_send") as send, \
+             patch.object(notifications,"verify_pages",return_value=False), \
+             patch.object(market,"read",return_value={}):
+            notifications.deliver(status)
+            notifications.deliver(dict(status,reason=None,state="success",report="mock.json"))
+            send.assert_not_called()
+            notifications.deliver(dict(status,alert=True))
+            notifications.deliver(dict(status,alert=True,reason="網站仍未同步"))
+            self.assertEqual(send.call_count,1)
+            self.assertEqual(reserve.call_args_list[0],reserve.call_args_list[1])
+
+    def test_full_trading_day_uses_locked_forecast_and_only_verified_quotes(self):
+        day="2026-12-04"
+        yesterday="2026-12-03"
+        previous={"date":yesterday,"close":100}
+        closed={"date":day,"close":98}
+        def daily_latest(date):
+            market.write("global.json", {"rows": [
+                {"symbol":s,"date":date,"session_complete":True,"close":99,"change_pct":-1,"source":"測試"}
+                for s in ("TPEX","2330")]})
+        def sample_intraday(at,*_args):
+            return {"date":day,"source":"測試","delay_minutes":20,"points":[],"quotes":[
+                {"symbol":"TAIEX","quote_at":(at - notifications.timedelta(minutes=20)).isoformat(),
+                 "value":99,"change_pct":-1}]}
+        provisional={"date":day,"direction":"偏空","estimated_close":99}
+        locked={**provisional,"on_time":True,"flat_pct":0.3}
+        with TemporaryDirectory() as directory, patch.object(market, "DATA", Path(directory)), \
+             patch.object(market, "is_session", return_value=True), \
+             patch.object(market, "adjacent_session", return_value=self.at(yesterday+"T09:00:00").date()), \
+             patch.object(market, "previous_us_session", return_value=yesterday), \
+             patch.object(market, "publish_morning_slot", return_value=None), \
+             patch.object(notifications.update_intraday, "refresh",side_effect=sample_intraday), \
+             patch.object(notifications.update_intraday, "refresh_final_chart",return_value=None):
+            market.write("taiex.json", {"verified":True,"rows":[{"date":"2026-12-02","close":101},previous]})
+            daily_latest(yesterday)
+            market.write("predictions.json", {"rows":[]})
+            market.write("forecast-snapshot.json", provisional)
+            market.write("verification.json", {"rows":[]})
+            def verify_slot(slot):
+                status=notifications.prepare(self.at(day+"T"+slot+":05"),slot,{})
+                self.assertEqual(status["state"],"success",status)
+                return market.read(status["report"])
+            self.assertEqual(verify_slot("08:40")["forecast"]["status"],"盤前暫定")
+            market.write("predictions.json", {"rows":[locked]})
+            for slot in ("10:00","13:00"):
+                r=verify_slot(slot)
+                self.assertEqual(r["forecast"]["status"],"已鎖定")
+                self.assertIn("盤前原判 偏空",r["observation"])
+            daily_latest(day)
+            market.write("taiex.json", {"verified":True,"rows":[previous,closed]})
+            market.write("verification.json", {"rows":[{"date":day,"status":"correct"}]})
+            r=verify_slot("16:00")
+            self.assertEqual(r["quotes"][0]["value"],98)
+            self.assertEqual(r["verification"],"方向正確")
+            self.assertEqual(market.read("predictions.json")["rows"],[locked])
