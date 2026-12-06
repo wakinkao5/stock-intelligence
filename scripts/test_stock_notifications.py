@@ -163,13 +163,12 @@ class ScheduledReliabilityTests(TestCase):
              patch.object(market, "is_session", return_value=True), \
              patch.object(market, "adjacent_session", return_value=self.at(yesterday+"T09:00:00").date()), \
              patch.object(market, "previous_us_session", return_value=yesterday), \
-             patch.object(market, "publish_morning_slot", return_value=None), \
+             patch.object(market, "latest_archived_candidate", return_value=provisional), \
              patch.object(notifications.update_intraday, "refresh",side_effect=sample_intraday), \
              patch.object(notifications.update_intraday, "refresh_final_chart",return_value=None):
             market.write("taiex.json", {"verified":True,"rows":[{"date":"2026-12-02","close":101},previous]})
             daily_latest(yesterday)
             market.write("predictions.json", {"rows":[]})
-            market.write("forecast-snapshot.json", provisional)
             market.write("verification.json", {"rows":[]})
             def verify_slot(slot):
                 status=notifications.prepare(self.at(day+"T"+slot+":05"),slot,{})
