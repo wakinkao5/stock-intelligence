@@ -237,7 +237,7 @@ async function attachCompare() {
   typed.forEach((field,i)=>{
     if(!field)return;
     field.addEventListener('input',()=>syncTyped(i));
-    field.addEventListener('blur',()=>{if(field.value)syncTyped(i,true,true);});
+    field.addEventListener('blur',()=>{if(field.value)syncTyped(i,false,true);});
     selectors[i].addEventListener('change',()=>clearInput(i));
   });
   async function load(){
