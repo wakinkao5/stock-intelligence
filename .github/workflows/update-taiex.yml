@@ -1,16 +1,12 @@
-name: 台股盤前鎖定與正式收盤驗證
+name: 台股盤前留底、08:45 截止與收盤驗證
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/market_cycle.py
-      - .github/workflows/update-taiex.yml
   schedule:
-    - cron: '35 0 * * 1-5' # Warm up ahead of 08:40–08:45 Asia/Taipei
-    - cron: '45 0 * * 1-5' # 08:45 Taipei: independent lock
-    - cron: '30,37,52 5 * * 1-5'
-    - cron: '07,37 6,7 * * 1-5'
+    - cron: '5,20,32,38,43 0 * * 1-5' # Taipei 08:05–08:43: write true pre-cutoff snapshots.
+    - cron: '45 0 * * 1-5' # 08:45 cutoff; reconcile archived data only.
+    - cron: '7 1 * * 1-5' # 09:07 reconciliation (never uses post-08:45 inputs).
+    - cron: '30,37,52 5 * * 1-5' # 13:30 close and official data retries.
+    - cron: '7,37 6,7 * * 1-5'
     - cron: '45 8 * * 1-5'
 permissions:
   contents: write
@@ -18,16 +14,17 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Run scheduled market cycle
+      - name: Record verified market cycle
         env:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           case "$SCHEDULE" in
-            '35 0 '*) mode=preopen ;;
-            '45 0 '*) mode=lock ;;
+            '5,20,32,38,43 0 '*) mode=capture ;;
+            '45 0 '*|'7 1 '*) mode=lock ;;
+            '') mode=auto ;;
             *) mode=close ;;
           esac
           git config user.name 'github-actions[bot]'
@@ -35,31 +32,11 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            if [ "$mode" = preopen ]; then
-              python scripts/market_cycle.py wait-capture || exit 1
-              git fetch origin main
-              git reset --hard origin/main
-              python scripts/market_cycle.py capture || exit 1
-              if [ -f data/forecast-snapshot.json ]; then git add data/forecast-snapshot.json; fi
-              if ! git diff --cached --quiet; then
-                git commit -m 'Record verified TWSE pre-open snapshot'
-                git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; } || exit 1
-              fi
-              python scripts/market_cycle.py wait-lock || exit 1
-              git fetch origin main
-              git reset --hard origin/main
-              python scripts/market_cycle.py lock || exit 1
-            else
-              python scripts/market_cycle.py "$mode" || exit 1
-            fi
+            python scripts/market_cycle.py "$mode" || exit 1
             git add -A data
             if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Record TWSE market cycle ($mode)"
+            git commit -m "Record verified market cycle ($mode)"
             if git push origin HEAD:main; then exit 0; fi
-            if [ "$mode" != close ]; then
-              if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
-              exit 1
-            fi
-            sleep 5
+            sleep 3
           done
           exit 1
