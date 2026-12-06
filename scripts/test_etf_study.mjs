@@ -76,3 +76,12 @@ test('missing common quote prevents like-for-like cash ranking',()=>{
  assert.equal(r.sameQuote,false);
  assert.match(r.cause,/不足/);
 });
+import {resolveTypedEtf} from '../etf-study.mjs';
+test('typed ETF codes retain leading zeros and accept full-width paste',()=>{
+ const codes=new Set(['00929','00878','00403A']);
+ assert.deepEqual(resolveTypedEtf(' ００９２９ ',codes),{key:'00929',state:'matched'});
+ assert.deepEqual(resolveTypedEtf('00403a',codes),{key:'00403A',state:'matched'});
+ assert.equal(resolveTypedEtf('929',codes).state,'unknown');
+ assert.equal(resolveTypedEtf('09999',codes).state,'unknown');
+ assert.equal(resolveTypedEtf('',codes).state,'empty');
+});
