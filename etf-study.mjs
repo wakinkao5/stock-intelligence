@@ -204,14 +204,42 @@ function drawComparison(result,data,out) {
     title('p','資料整理：'+data.asOf+'。用同一天收盤市價估可買整股，再乘同期間歷史配息，不是未來收入、不是投資報酬，也未含交易費用。淨值不作為買入價格。','small muted'));
 }
 
+export function resolveTypedEtf(raw, codes) {
+  const key=String(raw??'').normalize('NFKC').trim().toUpperCase();
+  if(!key)return {key:'',state:'empty'};
+  return /^0\d{3,5}[A-Z]?$/.test(key)&&codes.has(key)
+       ? {key,state:'matched'}:{key,state:'unknown'};
+}
+
 async function attachCompare() {
   const form=el('etf-compare-form');if(!form)return;
   const status=el('etf-compare-status'), out=el('etf-compare-output');
-  const selectors=['etf-base','etf-slot-1','etf-slot-2','etf-slot-3'].map(el);
+  const ids=['etf-base','etf-slot-1','etf-slot-2','etf-slot-3'];
+  const selectors=ids.map(el), typed=ids.map(id=>el(id+'-code')), hints=ids.map(id=>el(id+'-code-hint'));
   const submit=el('etf-compare-run'), example=el('etf-compare-example'), reload=el('etf-compare-reload');
   const budget=el('etf-compare-budget');
-  let data, loading;
-  function setReady(b){selectors.forEach(s=>s.disabled=!b);submit.disabled=!b;example.disabled=!b;}
+  let data, loading, available=new Set();
+  function setReady(b){[...selectors,...typed].filter(Boolean).forEach(s=>s.disabled=!b);submit.disabled=!b;example.disabled=!b;}
+  function clearInput(i){
+    if(!typed[i])return;
+    typed[i].value='';typed[i].removeAttribute('aria-invalid');hints[i].textContent='';
+  }
+  function syncTyped(i, showError=false, normalize=false){
+    if(!typed[i])return true;
+    const {key,state}=resolveTypedEtf(typed[i].value,available);
+    if(normalize)typed[i].value=key;
+    selectors[i].value=state==='matched'?key:'';
+    const invalid=showError&&state==='unknown';
+    if(invalid)typed[i].setAttribute('aria-invalid','true');else typed[i].removeAttribute('aria-invalid');
+    hints[i].textContent=invalid?'本版找不到這個 ETF 代號，請核對或用下拉選擇。':'';
+    return state!=='unknown';
+  }
+  typed.forEach((field,i)=>{
+    if(!field)return;
+    field.addEventListener('input',()=>syncTyped(i));
+    field.addEventListener('blur',()=>{if(field.value)syncTyped(i,true,true);});
+    selectors[i].addEventListener('change',()=>clearInput(i));
+  });
   async function load(){
     if(loading)return loading;
     loading=(async()=>{
@@ -221,12 +249,14 @@ async function attachCompare() {
         if(!res.ok)throw Error('fetch');
         const next=await res.json();if(!validSnapshot(next)||data&&data.asOf>next.asOf)throw Error('data');
         data=next;
+        available=new Set(data.funds.map(f=>f.code));
         selectors.forEach((s,i)=>{
           const old=s.value;
           s.replaceChildren(new Option(i?'不使用':'請選一檔 ETF',''));
           if(i)s.add(new Option('系統推薦','auto'));
           for (const f of data.funds) s.add(new Option(f.code+' '+f.name,f.code));
           if([...s.options].some(op=>op.value===old))s.value=old;
+          if(typed[i]?.value)syncTyped(i,true);
         });
         setReady(true);
         status.textContent='已發布資料：'+data.asOf;
@@ -241,6 +271,12 @@ async function attachCompare() {
   }
   function run(){
     if(!data)return;
+    const invalid=typed.map((field,i)=>field?.value?!syncTyped(i,true,true):false).findIndex(Boolean);
+    if(invalid!==-1){
+      out.replaceChildren(title('p','請先確認輸入的 ETF 代號。','study-alert'));
+      typed[invalid].focus();
+      return;
+    }
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
     drawComparison(compareSelection(data,{base:selectors[0].value,slots:selectors.slice(1).map(s=>s.value),
       budget:budget.value.trim(),flags:[...form.querySelectorAll('input[name="etf-filter"]:checked')].map(e=>e.value)},today),data,out);
@@ -248,7 +284,7 @@ async function attachCompare() {
   form.addEventListener('submit',e=>{e.preventDefault();run();});
   reload.addEventListener('click',async()=>{if(await load()&&selectors[0].value)run();});
   example.addEventListener('click',()=>{
-    ['00929','00940','auto','auto'].forEach((code,i)=>selectors[i].value=code);
+    ['00929','00940','auto','auto'].forEach((code,i)=>{clearInput(i);selectors[i].value=code;});
     budget.value='600000';
     form.querySelectorAll('input[name="etf-filter"]').forEach(el=>el.checked=['monthly','stable','cash'].includes(el.value));
     run();
