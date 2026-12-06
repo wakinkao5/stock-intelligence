@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="台股學習系統"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#edf6ff"><title>台股學習系統 V4.2</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="台股學習系統"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#edf6ff"><title>台股學習系統 V4.3</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Microsoft JhengHei',sans-serif;color:#193454;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}header{background:#fff;border-bottom:1px solid #e4eaf1;position:sticky;top:0;z-index:5}.wrap{max-width:1080px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:10px;letter-spacing:1.3px;color:#718096}h1{font-size:23px;margin:3px 0}h2{font-size:18px;margin:0}h3{font-size:15px;margin:0}p{line-height:1.6}.muted{color:#718096}.small{font-size:12px}.pill{font-size:11px;background:#eaf2fc;color:#285b91;border-radius:999px;padding:5px 9px;white-space:nowrap}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:15px}.card{background:#fff;border:1px solid #e5ebf2;border-radius:17px;padding:18px;box-shadow:0 2px 9px #17365d08;margin-bottom:15px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.index{font-size:36px;font-weight:750;letter-spacing:-1px;margin:9px 0 3px}.red{color:#c53939}.green{color:#15803d}.trend{width:100%;height:170px;background:#fbfcfe;border-radius:12px;margin-top:14px}.metrics,.two,.five,.four{display:grid;gap:8px}.metrics{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:repeat(2,1fr)}.five{grid-template-columns:repeat(5,1fr)}.four{grid-template-columns:repeat(4,1fr)}.metric,.tile{padding:9px;background:#f3f6fa;border-radius:11px}.metric strong{display:block;margin-top:7px}.weather{display:flex;align-items:center;gap:16px;background:#f0f6fc;border-radius:12px;padding:15px}.emoji{font-size:49px;line-height:1}.weather strong{font-size:21px}.timeline button{border:1px solid #e1e9f1;border-radius:12px;background:#f7f9fc;padding:12px 4px;color:#244667;min-width:0}.timeline button.active{background:#e5f0ff;border-color:#70a5e6}.timeline button:disabled{opacity:.48;cursor:not-allowed}.timeline .time{font-size:12px;font-weight:700}.timeline .wx{font-size:24px;margin:5px}.details{background:#f5f8fc;border-radius:11px;padding:13px;margin-top:12px;font-size:13px;line-height:1.7}.market{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf1f5;padding:11px 0;gap:10px}.market:last-child{border-bottom:0}.market small{display:block;color:#718096;margin-top:3px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.nav button,.action{border:1px solid #cddded;background:#fff;color:#245788;border-radius:10px;padding:9px 12px}.nav button.active,.action.primary{background:#245788;color:white}.notice{border-left:3px solid #7ba8d8;background:#f1f6fc;padding:12px;font-size:13px;border-radius:7px}.hide{display:none!important}label{display:block;font-size:12px;color:#64748b;margin:8px 0}input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}.fieldrow{display:flex;gap:9px}.fieldrow>*{flex:1}.history{display:flex;justify-content:space-between;border-bottom:1px solid #edf1f5;padding:11px 0;font-size:13px}.history:last-child{border:0}.refreshbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.refreshbar button{white-space:nowrap}@media(max-width:560px){.refreshbar{align-items:flex-start;flex-direction:column}}.footer{text-align:center;color:#8190a3;font-size:11px;padding:20px 0 40px}.empty{font-size:13px;color:#64748b;background:#f6f8fb;border-radius:9px;padding:12px}.link{border:0;background:transparent;color:#245788;padding:4px;font-size:12px}svg text{font-family:inherit}@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:12px}h1{font-size:20px}.index{font-size:32px}.card{padding:15px}.metrics .metric{padding:9px;font-size:12px}.metric strong{font-size:12px}.five .tile{padding:6px 2px;text-align:center;font-size:11px}.four{gap:5px}.timeline button{padding:9px 2px}.weather{gap:12px}}
 
 .chart-shell{position:relative;margin-top:14px}.chart-shell .trend{margin-top:0}.forecast-chip{position:absolute;right:9px;top:8px;z-index:2;background:#fff;border:1px solid #dbe5ef;border-radius:12px;box-shadow:0 2px 8px #19345415;max-width:190px}.forecast-chip summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 9px;font-size:12px;font-weight:700}.forecast-chip summary::-webkit-details-marker{display:none}.forecast-chip summary .wxicon{font-size:24px}.forecast-chip[open]{max-width:min(260px,85%)}.forecast-chip .forecast-info{padding:0 10px 10px;font-size:12px;line-height:1.5;color:#52647a}.forecast-info strong{color:#193454}.forecast-info p{margin:5px 0}.forecast-info .muted{font-size:11px}
@@ -217,7 +217,7 @@ header .wrap{padding-top:19px;padding-bottom:19px}
 </style></head><body>
 <header><div class="wrap top">
  <div class="brand"><h1>台股學習系統</h1><p>每天多懂一點台股</p></div>
- <div class="brand-side"><img class="brand-art" width="66" height="48" src="./mascots.webp" alt="史努比和糊塗塌客"><span class="pill release">V4.2</span></div>
+ <div class="brand-side"><img class="brand-art" width="66" height="48" src="./mascots.webp" alt="史努比和糊塗塌客"><span class="pill release">V4.3</span></div>
 </div></header>
 <nav class="nav" aria-label="主要導覽"><button class="active" data-page="home" aria-current="page">首頁</button><button data-page="stock">ETF 比較</button><button data-page="personal">個人資產</button><button data-page="goal">配息目標</button></nav>
 <main class="wrap">
@@ -247,13 +247,13 @@ header .wrap{padding-top:19px;padding-bottom:19px}
  <details class="study-detail"><summary>展開詳細分析</summary><div class="study-facts" id="analysis-details"></div></details>
 </article>
 <article class="card prediction-card" id="weekly-forecast" aria-live="polite">正在讀取未來五個交易日氣象預測…</article>
-<article class="card verify-card"><div class="cardhead"><h2>預測與收盤驗證</h2></div>
+<article class="card verify-card" id="forecast-verification"><div class="cardhead"><h2>08:45 預報與收盤驗證</h2></div><p class="small muted">前一交易日收盤後先出初稿。08:45 截止後，只用之前留存的最後一版；證交所收盤公布後判對或錯。</p>
  <div id="verification-today" aria-live="polite">等待正式收盤</div><div class="details" id="verification-stats">讀取準確率…</div>
  <details class="history-disclosure"><summary>歷史預測與結果</summary><ul class="verify-history" id="verification-history"></ul></details>
 </article>
 <article class="card verify-card" id="market-reports"><div class="cardhead"><h2>市場速報</h2></div><div class="weather" style="margin-bottom:12px"><div class="emoji" id="report-emoji">☁️</div><div><div class="small muted" id="report-label">08:40｜盤前</div><strong id="report-title">尚無正式速報</strong><div class="small muted" id="report-desc">等待報告資料</div></div></div><div class="four timeline" id="timeline"></div><div class="details" id="report-detail" aria-live="polite"></div></article></div></section>
 <section id="stock" class="hide"><article class="card etf-layout" id="etf-comparison">
-<div class="cardhead"><h2>ETF 並排比較</h2><span class="pill release">V4.2</span></div>
+<div class="cardhead"><h2>ETF 並排比較</h2><span class="pill release">V4.3</span></div>
 <p>先選一檔當基準，旁邊最多放三檔。每格都可以自選，也可以請系統推薦。</p>
 <form id="etf-compare-form" class="etf-request">
 <div class="etf-pickers">
@@ -293,7 +293,7 @@ header .wrap{padding-top:19px;padding-bottom:19px}
 <p><a href="https://data.gov.tw/dataset/11672">證交所每日市場成交資訊</a> ・ <a href="https://data.gov.tw/dataset/11391">櫃買指數</a> ・ <a href="https://data.gov.tw/dataset/11319">期交所每日行情</a> ・ <a href="https://data.gov.tw/license">政府資料開放授權條款</a></p>
 <p><a href="https://data.gov.tw/dataset/11555">上市各類股收盤指數</a> ・ <a href="https://www.twse.com.tw/zh/trading/foreign/bfi82u.html">三大法人買賣金額</a></p>
 <p><a id="news-source" href="https://www.federalreserve.gov/feeds/feeds.htm">聯準會政策公告</a></p>
-</details><div class="footer">台股學習系統 V4.2</div></main><script>
+</details><div class="footer">台股學習系統 V4.3</div></main><script>
 const reports=[{time:'08:40',name:'盤前'},{time:'10:00',name:'早盤'},{time:'13:00',name:'尾盤'},{time:'16:00',name:'盤後'}];
 const timeline=document.getElementById('timeline');reports.forEach((r,i)=>{const b=document.createElement('button');b.innerHTML=`<div class="time">${r.time}</div><div class="small">${r.name}</div><div class="wx">—</div>`;b.onclick=()=>showReport(i);timeline.append(b)});
 let officialReports=[];
@@ -1172,7 +1172,8 @@ function makeLocalProjection(rows,day,now) {
  const estimated_range={low:Number(Math.max(0,estimated_close-spread).toFixed(2)),high:Number((estimated_close+spread).toFixed(2))};
  const estimated_change=Number((estimated_close-prior.close).toFixed(2));
  const estimated_change_pct=Number((100*estimated_change/prior.close).toFixed(2));
- const direction=estimated_change_pct>.30?'偏多':estimated_change_pct<-.30?'偏空':'震盪';
+ if(estimated_change===0)return null;
+ const direction=estimated_change>0?'偏多':'偏空';
  return {base_date:base,base_close:prior.close,estimated_close,estimated_change,estimated_change_pct,estimated_range,direction,
   generated_at:new Date().toISOString(),reason:[...us,...asia].map(row=>row.name+' '+row.date+' '+fmtPct(row.change_pct)).join('、')+
    (useNight?'；台指期夜盤 '+fmtPct(night.change_pct):'')+'；台股近 5 日 '+fmtPct(ret(5))+
@@ -1184,9 +1185,16 @@ function isVerifiedLock(record,day) {
  const cutoff=Date.parse(day+'T08:45:00+08:00');
  const captured=Date.parse(record.captured_at);
  const locked=Date.parse(record.locked_at);
- const validWindow=record.time==='08:40'?locked>=captured&&locked<cutoff:locked>=cutoff&&locked<cutoff+60000;
- return Date.parse(record.cutoff_at)===cutoff&&captured>=cutoff-300000&&captured<cutoff&&
-  validWindow&&['偏多','偏空','震盪'].includes(record.direction)&&
+ if(!Number.isFinite(captured)||!Number.isFinite(locked))return false;
+ const archived=record.lock_rule==='archived-cutoff-v1';
+ const validWindow=archived
+  ? locked>=cutoff&&taipeiDate(new Date(locked))===day&&captured<cutoff&&
+    ((record.kind==='morning'&&captured>=Date.parse(day+'T07:50:00+08:00'))||
+     (record.kind==='previous_close'&&record.base_date<day&&taipeiDate(new Date(captured))===record.base_date&&
+      captured>=Date.parse(record.base_date+'T13:30:00+08:00')))
+  : captured>=cutoff-300000&&captured<cutoff&&(record.time==='08:40'?locked>=captured&&locked<cutoff:locked>=cutoff&&locked<cutoff+60000);
+ return Date.parse(record.cutoff_at)===cutoff&&
+  validWindow&&(archived?['偏多','偏空']:['偏多','偏空','震盪']).includes(record.direction)&&
   Number.isFinite(record.estimated_close)&&record.estimated_close>0&&Number.isFinite(record.estimated_change)&&
   Number.isFinite(record.estimated_change_pct);
 }
@@ -1194,7 +1202,7 @@ function isVerifiedLock(record,day) {
 async function renderNextForecast(rows,manual){
  const latest=rows.at(-1),now=new Date(),today=taipeiDate(now);
  const cutoff=new Date(today+'T08:45:00+08:00');
- const deadline=new Date(today+'T08:46:00+08:00');
+ const deadline=cutoff;
  const isWeekday=!isClosedDay(today);
  const day=forecastTarget(now);
  const byId=id=>document.getElementById(id);
@@ -1203,32 +1211,35 @@ async function renderNextForecast(rows,manual){
  const records=await Promise.allSettled([
   marketFile('predictions.json',d=>Array.isArray(d.rows),d=>d.rows.at(-1)?.date??'',d=>JSON.stringify(d.rows)),
   marketFile('verification.json',d=>Array.isArray(d.rows)&&!!d.stats,d=>d.rows.at(-1)?.date??'',d=>JSON.stringify(d.rows)),
-  marketFile('outlook.json',d=>d.status==='provisional'&&!!d.generated_at,d=>d.generated_at,d=>JSON.stringify(d))
+  marketFile('outlook.json',d=>d.status==='provisional'&&!!d.generated_at,d=>d.generated_at,d=>JSON.stringify(d)),
+  marketFile('forecast-audit/'+day+'.json', d=>d.date===day&&Array.isArray(d.morning),
+   d=>d.morning.at(-1)?.captured_at??d.initial?.captured_at??'', d=>JSON.stringify(d))
  ]);
- const [predictions,verification,backend]=records.map(result=>result.status==='fulfilled'?result.value.data:null);
+ const [predictions,verification,backend,archive]=records.map(result=>result.status==='fulfilled'?result.value.data:null);
  const lockedFor=date=>predictions?.rows.find(record=>isVerifiedLock(record,date));
  const official=lockedFor(day);
  const todayOfficial=day===today?official:lockedFor(today);
- const expired=day===today&&now>=deadline;
+ const expired=day===today&&now>=cutoff;
+ const archivedPreview=archive?.morning.at(-1)??archive?.initial;
  const local=official||expired?null:makeLocalProjection(rows,day,now);
  const globalUpdated=marketCache.get('global.json')?.updated_at;
  const useBackend=local&&!manual&&backend?.date===day&&backend.base_date===local.base_date&&
   backend.base_close===local.base_close&&(!globalUpdated||new Date(backend.generated_at)>=new Date(globalUpdated))&&
   new Date(backend.generated_at)>=new Date(marketCache.get('night-futures.json')?.updated_at??0)&&
   new Date(backend.generated_at)>=new Date(marketCache.get('day-futures.json')?.updated_at??0);
- const forecast=official??(useBackend?backend:local)??{missing:predictions?'今日未保存有效的 08:45 鎖定紀錄。':'08:45 鎖定紀錄目前無法讀取。'};
+ const forecast=official??archivedPreview??(useBackend?backend:local)??{missing:predictions?'尚未找到有效的盤前留底或正式封存。':'08:45 封存紀錄目前無法讀取。'};
  const hasEstimate=Number.isFinite(forecast.estimated_close);
  const thousands=value=>value.toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});
  const sign=value=>value>0?'+':value<0?'−':'';
  const estimate=byId('forecast-estimate');
  byId('forecast-day').textContent=day+' 預報';
- byId('forecast-state').textContent=official?official.time+' 已鎖定':
-  !predictions?'正式紀錄待查':expired?'08:45 鎖定失敗':
-  day===today&&now>=cutoff?'正在確認正式鎖定':'暫定';
+ byId('forecast-state').textContent=official?(official.lock_rule?'08:45 截止・已鎖定':official.time+' 已鎖定'):
+  !predictions?'正式紀錄待查':expired?'08:45 已截止・待核對':
+  archivedPreview?.kind==='previous_close'?'前一交易日初稿':archivedPreview?'盤前暫估・已留底':'暫定';
  byId('forecast-label').textContent=weatherLabel(forecast.direction,forecast.estimated_change_pct)??(expired?'今日無正式預報':'資料不足');
  byId('forecast-icon').textContent=forecast.direction?outlookWeather(forecast.direction,forecast.estimated_change_pct):'—';
- byId('forecast-updated').textContent=official?'鎖定 '+taipeiTime(official.locked_at):
-  forecast.generated_at?'更新 '+taipeiTime(forecast.generated_at):expired?'':'等待有效行情';
+ byId('forecast-updated').textContent=official?'留底 '+taipeiTime(official.captured_at):
+  forecast.captured_at?'留底 '+taipeiTime(forecast.captured_at):forecast.generated_at?'更新 '+taipeiTime(forecast.generated_at):expired?'':'等待有效行情';
  byId('forecast-prob').textContent=hasEstimate?'機率尚未校準':'';
  estimate.textContent=hasEstimate?
   `估 ${thousands(forecast.estimated_close)}｜${sign(forecast.estimated_change)}${thousands(Math.abs(forecast.estimated_change))} 點（${fmtPct(forecast.estimated_change_pct)}）`:'';
@@ -1238,12 +1249,13 @@ async function renderNextForecast(rows,manual){
  if(forecast.base_date)add(`基準 ${forecast.base_date} 正式收盤 ${thousands(forecast.base_close)}`);
  if(official){
   add('預測交易日 '+official.date+'｜資料截止 '+taipeiTime(official.cutoff_at));
+  if(official.lock_rule)add('來源：'+(official.kind==='previous_close'?'上一交易日收盤後初稿':'當天盤前留底')+'｜封存紀錄寫入 '+taipeiTime(official.locked_at));
   add('依據 '+official.reason);
   add('風險 '+official.risk);
  }else if(forecast.missing){
   add(forecast.missing);
  }else{
-  const sources=forecast.completeness;
+  const sources=forecast.completeness??{};
   add(`資料完整度：台股 11 筆正式收盤、美股 ${sources.us_count}/${sources.us_target} 項、臺指期日盤${sources.day_futures_available?'已納入':'尚未納入'}、夜盤${sources.overnight_available?'已納入':'尚未納入'}。`);
   add('依據 '+(forecast.reason??'近期台股波動與已完成交易的市場行情。'));
   add('風險 '+(forecast.risk??'海外收盤存在時間差，留意突發消息及開盤後資金流。'));
@@ -1252,7 +1264,7 @@ async function renderNextForecast(rows,manual){
  const checked=verification?.rows.find(r=>r.date===today);
  const labels={correct:'正確',incorrect:'錯誤',unlocked:'未鎖定，不列入準確率',late:'延遲鎖定，不列入準確率',insufficient:'資料不足，不列入準確率'};
  byId('verification-today').textContent=!isWeekday&&pending?'今日休市':pending?'等待今日正式收盤｜'+
-  (todayOfficial?.direction??(now>=deadline?(predictions?'08:45 鎖定失敗，不列入準確率':'正式紀錄待查'):'等待 08:45 鎖定')):
+  (todayOfficial?.direction??(now>=deadline?(predictions?'08:45 已截止，等待封存核對':'正式紀錄待查'):'等待 08:45 鎖定')):
   today+' 收盤 '+latest.close.toLocaleString('zh-TW',{minimumFractionDigits:2})+'｜'+
   (checked?.direction??todayOfficial?.direction??'')+' '+(checked?.lock_status==='missed'?'08:45 鎖定失敗，不列入準確率':labels[checked?.status]??
   (!verification?'驗證資料讀取失敗':!todayOfficial?'未鎖定，不列入準確率':'等待驗證'));
@@ -1267,7 +1279,7 @@ async function renderNextForecast(rows,manual){
  if(typeof checked?.range_hit==='boolean')errors.push(checked.range_hit?'落在預測區間':'超出預測區間');
  if(errors.length)byId('verification-today').append('｜'+errors.join('｜'));
  if(checked?.status==='correct'||checked?.status==='incorrect'){
-  const marketDirection=trendWords(checked.change_pct);
+  const marketDirection=checked.change_pct>0?'上漲':checked.change_pct<0?'下跌':'平盤';
   const direction=checked.direction==='震盪'?'區間震盪':checked.direction;
   byId('verification-today').append(textNode('p','判定依據｜原判 '+direction+'，實際'+marketDirection+' '+fmtPct(checked.change_pct)+'。'+
    (checked.range_hit===false?'波動超出估計。':'')+'市場原因請對照今日台股分析。','small'));
@@ -1370,9 +1382,15 @@ document.getElementById('g-calc').onclick=calculateGoal;
 document.getElementById('g-save').onclick=()=>{try{localStorage.setItem('stock-v3-etf-goal',JSON.stringify(goalRead()));calculateGoal();alert('目標已儲存在這台裝置的瀏覽器。')}catch(e){alert('瀏覽器無法儲存，請使用備份功能。')}};
 document.getElementById('g-export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,goal:goalRead()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ETF配息目標備份.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 try{const saved=JSON.parse(localStorage.getItem('stock-v3-etf-goal')||'null');if(saved&&typeof saved==='object'){goalKeys.forEach(k=>{if(typeof saved[k]==='string')goalEl(k).value=saved[k]});calculateGoal()}}catch(e){}
-</script><script type="module" src="./etf-study.mjs?v=4.2"></script><script>
+</script><script type="module" src="./etf-study.mjs?v=4.3"></script><script>
 const showEtf=()=>go("stock");
 document.getElementById("open-etf").addEventListener("click",showEtf);
-const followEtf=()=>{if(location.hash==="#etf-comparison")showEtf();};
+const followEtf=()=>{
+ if(location.hash==="#etf-comparison")showEtf();
+ if(location.hash==="#forecast-verification"){
+  if(document.getElementById("home").classList.contains("hide"))go("home");
+  requestAnimationFrame(()=>document.getElementById("forecast-verification")?.scrollIntoView());
+ }
+};
 window.addEventListener('hashchange',followEtf);followEtf();
 </script></body></html>
