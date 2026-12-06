@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import market_cycle as market
@@ -16,6 +16,9 @@ import update_intraday
 PAGES = "https://wakinkao5.github.io/stock-intelligence/"
 SLOTS = {"40 0 * * 1-5": "08:40", "0 2 * * 1-5": "10:00",
          "0 5 * * 1-5": "13:00", "0 8 * * 1-5": "16:00"}
+RETRIES = {"50 0 * * 1-5": "08:40", "12 2 * * 1-5": "10:00",
+           "12 5 * * 1-5": "13:00", "20 8 * * 1-5": "16:00"}
+CUTOFFS = {"08:40": "08:59", "10:00": "10:29", "13:00": "13:29", "16:00": "18:00"}
 NAMES = {"TAIEX": "加權指數", "TPEX": "上櫃指數", "2330": "台積電"}
 VERIFICATION = {"correct": "方向正確", "incorrect": "方向錯誤", "unlocked": "未鎖定，排除統計",
                 "late": "延遲鎖定，排除統計", "insufficient": "資料不足，排除統計"}
@@ -54,7 +57,18 @@ def complete_quotes(day, history, global_data):
     return result
 
 
-def prepare(now, slot, report):
+def scheduled_slot(schedule, created, now):
+    """Do not turn a delayed GitHub run into a different day's report."""
+    slot = SLOTS.get(schedule) or RETRIES.get(schedule)
+    if slot is None:
+        return None, False, None
+    retry = schedule in RETRIES
+    if created.date() != now.date() or not slot <= now.strftime("%H:%M") <= CUTOFFS[slot]:
+        return slot, retry, "已超過原時段，未補造速報"
+    return slot, retry, None
+
+
+def prepare(now, slot, report, *, retry=False):
     day = now.date().isoformat()
     if not market.is_session(now.date()):
         return {}
@@ -62,18 +76,24 @@ def prepare(now, slot, report):
     manual = os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
     status = {"checked_at": stamp(now), "slot": slot or ("手動" if manual else "背景"),
               "state": "failed", "last_success_at": previous_status.get("last_success_at")}
+    status["alert"] = bool(slot and retry)
+    status["source_issues"] = {symbol: row.get("status") for symbol, row in report.get("markets", {}).items()
+                               if row.get("status") in ("error", "pending")}
+    if slot and retry and snapshot_path(day, slot).is_file():
+        # The first run published a verified snapshot. Do not overwrite it or relabel a later quote.
+        status.update(state="success", report=str(snapshot_path(day, slot).relative_to(market.DATA)),
+                      last_success_at=previous_status.get("last_success_at") or stamp(now))
+        return status
     try:
         history, global_data = market.read("taiex.json"), market.read("global.json")
-        if slot == "08:40":
-            try:
-                market.publish_morning_slot(now)
-            except (OSError, RuntimeError, ValueError, KeyError, TypeError):
-                print("08:40 forecast inputs unavailable before cutoff")
         intraday = slot in ("10:00", "13:00") or (not slot and "09:00" <= now.strftime("%H:%M") < "13:30")
         if intraday:
             if not "09:00" <= now.strftime("%H:%M") < "13:30":
                 raise ValueError("盤中時段已結束，無法還原原定時段的行情快照")
-            series = update_intraday.refresh(now, history["rows"][-1], global_data)
+            # A retry can retrieve the historical bars later, but cut off the bytes it may publish
+            # at the original slot, with the same configured publication delay.
+            data_as_of = min(now, datetime.fromisoformat(f"{day}T{slot}:00+08:00")) if slot else now
+            series = update_intraday.refresh(data_as_of, history["rows"][-1], global_data)
             update_intraday.save_intraday(series)
             quotes = [{**row, "source": series["source"]} for row in series["quotes"]]
             kind = f"盤中延遲至少 {series['delay_minutes']} 分鐘"
@@ -84,15 +104,16 @@ def prepare(now, slot, report):
             if now.strftime("%H:%M") >= "13:50":
                 try:
                     update_intraday.refresh_final_chart(now)
+                    chart = optional("intraday-complete.json")
+                    status["intraday_chart"] = "complete" if chart.get("date") == day and chart.get("chart_complete") else "unavailable"
                 except (OSError, ValueError, KeyError, TypeError):
+                    status["intraday_chart"] = "unavailable"
                     print("已授權富果完整分時圖尚未取得")
             quote_day = day if now.strftime("%H:%M") >= "13:30" else market.adjacent_session(now.date(), -1).isoformat()
             if slot == "08:40" and now.strftime("%H:%M") >= "09:00":
                 raise ValueError("開盤後不得補作盤前速報")
             quotes = complete_quotes(quote_day, history, global_data)
             kind = "正式收盤" if quote_day == day else "前一交易日正式收盤"
-        if not slot and any(row.get("status") == "error" for row in report.get("markets", {}).values()):
-            raise ValueError("部分後台來源擷取失敗，已保留已驗證資料")
         international = [dict(name=row["name"], date=row["date"], change_pct=row["change_pct"])
                          for row in global_data["rows"]
                          if row["symbol"] in market.US and row.get("session_complete") is True
@@ -100,11 +121,12 @@ def prepare(now, slot, report):
                          and row["symbol"] not in global_data.get("source_errors", {})]
         locked = next((row for row in market.read("predictions.json")["rows"]
                        if row["date"] == day and row.get("on_time") is True), None)
-        provisional = optional("forecast-snapshot.json")
-        forecast = locked or (provisional if slot == "08:40" and provisional.get("date") == day else {})
+        provisional = market.latest_archived_candidate(now.date(), as_of=now) if slot == "08:40" else None
+        forecast = locked or provisional or {}
         if slot == "08:40" and not forecast and now.strftime("%H:%M") < "08:45":
-            # A report can race the separate snapshot commit. Only estimate during the pre-open input window.
-            forecast = market.forecast_inputs(now.date(), strict=False, as_of=now)
+            forecast = market.publish_morning_slot(now) or {}
+        if slot == "08:40" and not forecast:
+            raise ValueError("盤前預報尚未取得")
         forecast_status = "已鎖定" if locked else "盤前暫定" if forecast else "未鎖定"
         verification = next((x for x in market.read("verification.json")["rows"] if x["date"] == day), {})
         if slot == "16:00" and not verification:
@@ -228,21 +250,31 @@ def deliver(status):
             text, key = message(record), status["report"]
         else:
             reason = "正式網站未同步本次資料"
+    # Do not alert for recoverable source or Pages lag until the scheduled retry.
+    if reason and status.get("alert") is False and status["slot"] != "手動":
+        print("Partial update recorded; no alert before retry")
+        return
     if reason:
         text = (f"⚠️ 台股更新異常｜{status['checked_at']}\n"
                 f"原定時段：{status['slot']}\n原因：{reason}\n"
                 f"最後成功更新：{status.get('last_success_at') or '尚無'}\n{PAGES}")
         fingerprint = hashlib.sha256(reason.encode()).hexdigest()[:12]
-        key = f"error {current.date()} {current.hour // 2} {fingerprint}"
+        key = (f"error {current.date()} {status['slot']}" if status.get("alert") else
+               f"error {current.date()} {current.hour // 2} {fingerprint}")
     if not os.getenv("TELEGRAM_BOT_TOKEN") or not os.getenv("TELEGRAM_CHAT_ID", "").isdecimal():
-        raise ValueError("Telegram 通知憑證未完整設定")
+        print("Telegram 未配置；不影響已寫入的網站資料")
+        if status.get("alert"):
+            print("::warning::已留存重試失敗紀錄，但 Telegram 未配置")
+        return
     if reserve(key):
         telegram_send(text)
         print("Telegram delivered")
     else:
         print("Duplicate notification suppressed")
-    if reason:
+    if reason and not status.get("alert"):
         raise ValueError("行情更新或 Pages 同步未通過")
+    if reason:
+        print("::warning::重試仍有重要資料缺漏，已依時段去重")
 
 
 def main():
@@ -253,12 +285,14 @@ def main():
             # into a new trading day.
             started = datetime.fromisoformat(os.environ["SLOT_RUN_CREATED"]).astimezone(market.TZ)
             now = datetime.now(market.TZ)
-            slot = SLOTS.get(os.getenv("SCHEDULE"))
-            if slot and (started.date() != now.date() or now.strftime("%H:%M") < slot):
-                raise ValueError("排程日期或時段不符")
+            slot, retry, skipped = scheduled_slot(os.getenv("SCHEDULE"), started, now)
+            if skipped:
+                print(f"::warning::台股 {slot} {skipped}｜實際執行 {stamp(now)}")
+                path.write_text("{}")
+                return
             report_path = Path(os.environ["MARKET_REPORT"])
             report = json.loads(report_path.read_text()) if report_path.is_file() else {}
-            path.write_text(json.dumps(prepare(now, slot, report), ensure_ascii=False))
+            path.write_text(json.dumps(prepare(now, slot, report, retry=retry), ensure_ascii=False))
         else:
             deliver(json.loads(path.read_text()))
     except (ValueError, RuntimeError, TypeError, KeyError, OSError, subprocess.SubprocessError) as error:

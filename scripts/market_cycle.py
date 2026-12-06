@@ -145,7 +145,7 @@ def forecast_inputs(day, strict=True, as_of=None):
     if len(asia) >= 2:
         signal = sum(max(-1, min(1, row["change_pct"] / 2)) for row in asia) / len(asia)
         score = .92 * score + .08 * signal
-    if len(us) < 2 and len(asia) < 2 and not night_is_current:
+    if strict and len(us) < 2 and len(asia) < 2 and not night_is_current:
         raise RuntimeError("有效海外行情與台指期夜盤不足，暫不估算點數")
     news = read("market-news.json") if (DATA / "market-news.json").exists() else {}
     recent_event = next((item for item in news.get("items", []) if
@@ -186,14 +186,13 @@ def forecast_inputs(day, strict=True, as_of=None):
 
 def publish_outlook(now):
     day = forecast_day(now)
-    deadline = datetime.combine(day, LOCK, TZ) + timedelta(minutes=1)
-    if day == now.date() and now >= deadline:
+    if day == now.date() and now >= datetime.combine(day, LOCK, TZ):
         return
     official = read("predictions.json")["rows"]
     if any(row["date"] == day.isoformat() for row in official):
         return
     try:
-        outlook = forecast_inputs(day, strict=False, as_of=now)
+        outlook = direction_only(forecast_inputs(day, strict=False, as_of=now)) or {"missing": "方向訊號剛好持平，未發布預報"}
     except RuntimeError as error:
         outlook = {"missing": str(error)}
     outlook.update(date=day.isoformat(), status="provisional")
@@ -206,77 +205,135 @@ def publish_outlook(now):
     write("outlook.json", outlook)
 
 
+def audit_book(day):
+    path = DATA / "forecast-audit" / f"{day.isoformat()}.json"
+    if not path.exists():
+        return {"date": day.isoformat(), "initial": None, "morning": []}
+    book = json.loads(path.read_text(encoding="utf-8"))
+    if book["date"] != day.isoformat():
+        raise ValueError("Forecast ledger date mismatch")
+    return book
+
+
+def save_audit(day, book):
+    (DATA / "forecast-audit").mkdir(exist_ok=True)
+    write(f"forecast-audit/{day.isoformat()}.json", book)
+
+
+def direction_only(draft):
+    if not draft.get("estimated_change"):
+        return None
+    move = draft["estimated_change"]
+    direction = "偏多" if move > 0 else "偏空"
+    pct = draft["estimated_change_pct"]
+    icon = ("☀️" if pct >= 1 else "⛈️" if pct <= -1 else ICONS[direction])
+    return {**draft, "direction": direction, "icon": icon}
+
+
+def save_initial(now):
+    """Only the prior trading session can create its next-session initial forecast."""
+    if now.time() < clock(13, 30) or not is_session(now.date()):
+        return
+    day = adjacent_session(now.date(), 1)
+    book = audit_book(day)
+    if book["initial"]:
+        return
+    draft = direction_only(forecast_inputs(day, strict=False, as_of=now))
+    captured = datetime.now(TZ)
+    if not draft or captured.date() != now.date() or captured < now:
+        return
+    book["initial"] = {**draft, "date": day.isoformat(), "kind": "previous_close",
+                       "captured_at": captured.isoformat(timespec="seconds"),
+                       "capture_run_id": os.getenv("GITHUB_RUN_ID")}
+    save_audit(day, book)
+
+
 def publish_morning_slot(now):
-    """Freeze the first valid 08:40-slot forecast before the existing 08:45 cutoff."""
-    day = now.date()
-    cutoff = datetime.combine(day, LOCK, TZ)
-    rows = read("predictions.json")["rows"]
-    existing = next((row for row in rows if row["date"] == day.isoformat()), None)
-    if existing:
-        return existing
-    if not datetime.combine(day, MORNING_SLOT, TZ) <= now < cutoff or not is_session(day):
+    """08:40速報 may show provisional weather; never mark it as the final lock."""
+    if not is_session(now.date()) or not MORNING_SLOT <= now.time() < LOCK:
         return None
-    draft = forecast_inputs(day, as_of=now)
-    published = datetime.now(TZ)
-    if not now <= published < cutoff:
-        return None
-    forecast = {**draft, "date": day.isoformat(), "time": "08:40", "status": "locked", "on_time": True,
-                "captured_at": published.isoformat(), "locked_at": published.isoformat(),
-                "cutoff_at": cutoff.isoformat(), "run_id": os.getenv("GITHUB_RUN_ID")}
-    readback = read("predictions.json")
-    if not any(row["date"] == forecast["date"] for row in readback["rows"]):
-        readback["rows"].append(forecast)
-        write("predictions.json", readback)
-    return forecast
+    return direction_only(forecast_inputs(now.date(), strict=False, as_of=now))
 
 
 def capture_forecast(now):
+    """Preserve an actual pre-cutoff snapshot; a delayed run never synthesizes one."""
     day = now.date()
     cutoff = datetime.combine(day, LOCK, TZ)
-    if not is_session(day):
+    if not is_session(day) or not clock(7, 50) <= now.time() < LOCK:
         return
-    if not clock(8, 40) <= now.time() < LOCK:
-        raise RuntimeError("Morning run missed pre-08:45 capture window")
-    if any(row["date"] == day.isoformat() for row in read("predictions.json")["rows"]):
+    book = audit_book(day)
+    if any(r["date"] == day.isoformat() for r in read("predictions.json")["rows"]):
+        return
+    try:
+        draft = direction_only(forecast_inputs(day, strict=False, as_of=now))
+    except (RuntimeError, KeyError, ValueError) as err:
+        print("Pre-cutoff inputs unavailable:", err)
+        return
+    captured = datetime.now(TZ)
+    if not draft or not now <= captured < cutoff:
         return
     source_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    draft = forecast_inputs(day)
-    captured = datetime.now(TZ)
-    if not now <= captured < cutoff:
-        raise RuntimeError("Inputs were not verified before 08:45")
-    write("forecast-snapshot.json", {**draft, "date": day.isoformat(), "captured_at": captured.isoformat(),
-                                     "cutoff_at": cutoff.isoformat(), "source_commit": source_commit,
-                                     "capture_run_id": os.getenv("GITHUB_RUN_ID")})
-    print("Forecast inputs captured", captured.isoformat())
+    record = {**draft, "date": day.isoformat(), "kind": "morning",
+              "captured_at": captured.isoformat(timespec="seconds"),
+              "capture_run_id": os.getenv("GITHUB_RUN_ID"), "source_commit": source_commit}
+    if not any(r["captured_at"] == record["captured_at"] for r in book["morning"]):
+        book["morning"].append(record)
+        book["morning"].sort(key=lambda r: r["captured_at"])
+        save_audit(day, book)
+
+
+def eligible_candidate(record, day):
+    if not isinstance(record, dict) or record.get("date") != day.isoformat():
+        return False
+    cutoff = datetime.combine(day, LOCK, TZ)
+    try:
+        captured = datetime.fromisoformat(record["captured_at"]).astimezone(TZ)
+        if captured >= cutoff or record["direction"] not in ("偏多", "偏空"):
+            return False
+        prior = adjacent_session(day, -1)
+        if record.get("base_date") != prior.isoformat():
+            return False
+        if not all(math.isfinite(record[k]) for k in ("estimated_close", "estimated_change", "estimated_change_pct")):
+            return False
+        return ((record.get("kind") == "morning" and captured.date() == day and captured.time() >= clock(7, 50))
+                or (record.get("kind") == "previous_close" and captured.date() == prior and captured.time() >= clock(13, 30)))
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
+def latest_archived_candidate(day, as_of=None):
+    book = audit_book(day)
+    options = [row for row in [book["initial"], *book["morning"]]
+               if eligible_candidate(row, day) and
+               (as_of is None or datetime.fromisoformat(row["captured_at"]) <= as_of)]
+    return max(options, key=lambda row: datetime.fromisoformat(row["captured_at"]), default=None)
 
 
 def lock_forecast(now):
+    """Reconcile the 08:45 cutoff using only a snapshot already saved by a prior run."""
     day = now.date()
     cutoff = datetime.combine(day, LOCK, TZ)
-    if not is_session(day):
+    if now < cutoff or not is_session(day):
         return
-    book = read("predictions.json")
-    if any(r["date"] == day.isoformat() for r in book["rows"]):
-        print("Existing record retained")
+    predictions = read("predictions.json")
+    if any(r["date"] == day.isoformat() for r in predictions["rows"]):
         return
-    deadline = cutoff + timedelta(minutes=1)
-    if not cutoff <= now < deadline:
-        raise RuntimeError(f"08:45 lock window missed; actual execution {now.isoformat()}")
-    if not (DATA / "forecast-snapshot.json").exists():
-        raise RuntimeError("No saved pre-08:45 forecast snapshot")
-    draft = read("forecast-snapshot.json")
-    captured = datetime.fromisoformat(draft["captured_at"])
-    if (draft["date"] != day.isoformat() or datetime.fromisoformat(draft["cutoff_at"]) != cutoff
-            or not cutoff - timedelta(minutes=5) <= captured < cutoff):
-        raise RuntimeError("Saved forecast snapshot is outside today's pre-cutoff window")
-    locked = datetime.now(TZ)
-    if not cutoff <= locked < deadline:
-        raise RuntimeError(f"08:45 lock window missed; actual execution {locked.isoformat()}")
-    forecast = {**draft, "time": "08:45", "status": "locked", "locked_at": locked.isoformat(),
-                "on_time": True, "run_id": os.getenv("GITHUB_RUN_ID")}
-    book["rows"].append(forecast)
-    write("predictions.json", book)
-    print("Lock recorded", forecast["locked_at"], "from", draft["captured_at"])
+    chosen = latest_archived_candidate(day)
+    if chosen is None:
+        print("No eligible pre-cutoff snapshot; do not backfill")
+        return
+    recorded = datetime.now(TZ)
+    if recorded.date() != day or recorded < now:
+        return
+    forecast = {**chosen, "time": "08:45", "status": "locked",
+                "lock_rule": "archived-cutoff-v1", "on_time": True,
+                "cutoff_at": cutoff.isoformat(timespec="seconds"),
+                "locked_at": recorded.isoformat(timespec="seconds"),
+                "run_id": os.getenv("GITHUB_RUN_ID")}
+    predictions["rows"].append(forecast)
+    predictions["rows"].sort(key=lambda r: r["date"])
+    write("predictions.json", predictions)
+    print("Cutoff", forecast["cutoff_at"], "snapshot", forecast["captured_at"], "recorded", forecast["locked_at"])
 
 
 def verify(close, previous, prediction):
@@ -288,22 +345,30 @@ def verify(close, previous, prediction):
         return outcome
     captured, cutoff, locked = (datetime.fromisoformat(prediction[k])
                                 for k in ("captured_at", "cutoff_at", "locked_at"))
+    archive_rule = prediction.get("lock_rule") == "archived-cutoff-v1"
     morning_slot = prediction.get("time") == "08:40"
     in_window = (cutoff - timedelta(minutes=5) <= captured <= locked < cutoff if morning_slot else
                  cutoff - timedelta(minutes=5) <= captured < cutoff <= locked < cutoff + timedelta(minutes=1))
+    if archive_rule:
+        in_window = (eligible_candidate(prediction, datetime.fromisoformat(close["date"]).date()) and
+                     cutoff <= locked and locked.astimezone(TZ).date().isoformat() == close["date"] and
+                     prediction.get("base_date") == previous.get("date"))
     valid = (prediction["status"] == "locked" and
              cutoff.astimezone(TZ) == datetime.fromisoformat(close["date"] + "T08:45:00+08:00")
              and in_window)
     outcome.update(prediction_sha256=hashlib.sha256(
         json.dumps(prediction, sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
         direction=prediction["direction"], locked_at=prediction["locked_at"],
-        flat_pct=prediction["flat_pct"])
+        flat_pct=prediction["flat_pct"], grading_rule="up-down-v1" if archive_rule else "legacy")
     if not valid:
         outcome["status"] = "late"
         return outcome
     direction = prediction["direction"]
-    correct = {"偏多": change > 0, "偏空": change < 0,
-               "震盪": abs(change) <= Decimal(str(prediction["flat_pct"]))}[direction]
+    if archive_rule:
+        correct = (direction == "偏多" and change > 0) or (direction == "偏空" and change < 0)
+    else:
+        correct = {"偏多": change > 0, "偏空": change < 0,
+                   "震盪": abs(change) <= Decimal(str(prediction["flat_pct"]))}[direction]
     outcome["status"] = "correct" if correct else "incorrect"
     if prediction.get("estimated_close") is not None:
         error = Decimal(str(close["close"])) - Decimal(str(prediction["estimated_close"]))
@@ -372,12 +437,14 @@ def publish_close(now):
                 raise RuntimeError("TWSE daily and monthly closes disagree")
             current = {**monthly, **(current or {})}
     if current is None:
-        raise RuntimeError("Today's official TWSE close is still pending")
+        print("Official TWSE close pending; later scheduled runs will recheck")
+        return
     if official.get(day) != current:
         official[day] = current
         history.update(updated_at=datetime.now(TZ).isoformat(timespec="seconds"),
                        rows=[official[key] for key in sorted(official)])
         write("taiex.json", history)
+    lock_forecast(now)
     results = read("verification.json")
     predictions = {r["date"]: r for r in read("predictions.json")["rows"]}
     seen = {r["date"] for r in results["rows"]}
@@ -395,7 +462,13 @@ def publish_close(now):
             results["rows"].append(outcome)
     results["rows"].sort(key=lambda r: r["date"])
     results["stats"] = stats(results["rows"])
-    write("verification.json", results)
+    if results != read("verification.json"):
+        write("verification.json", results)
+    try:
+        save_initial(now)
+        publish_outlook(now)
+    except (OSError, RuntimeError, KeyError, ValueError) as err:
+        print("Next-session draft pending:", err)
 
 
 def wait_until(now, local_time):
@@ -407,6 +480,8 @@ def wait_until(now, local_time):
 if __name__ == "__main__":
     mode = sys.argv[1]
     now = datetime.now(TZ)
+    if mode == "auto":
+        mode = "capture" if now.time() < LOCK else "lock" if now.time() < clock(13, 30) else "close"
     if mode in ("wait-capture", "wait-lock"):
         wait_until(now, clock(8, 40) if mode == "wait-capture" else LOCK)
     else:
