@@ -143,3 +143,48 @@ class ScheduledReliabilityTests(TestCase):
             notifications.deliver(dict(status,alert=True,reason="網站仍未同步"))
             self.assertEqual(send.call_count,1)
             self.assertEqual(reserve.call_args_list[0],reserve.call_args_list[1])
+
+    def test_full_trading_day_uses_locked_forecast_and_only_verified_quotes(self):
+        day="2026-12-04"
+        yesterday="2026-12-03"
+        previous={"date":yesterday,"close":100}
+        closed={"date":day,"close":98}
+        def daily_latest(date):
+            market.write("global.json", {"rows": [
+                {"symbol":s,"date":date,"session_complete":True,"close":99,"change_pct":-1,"source":"測試"}
+                for s in ("TPEX","2330")]})
+        def sample_intraday(at,*_args):
+            return {"date":day,"source":"測試","delay_minutes":20,"points":[],"quotes":[
+                {"symbol":"TAIEX","quote_at":(at - notifications.timedelta(minutes=20)).isoformat(),
+                 "value":99,"change_pct":-1}]}
+        provisional={"date":day,"direction":"偏空","estimated_close":99}
+        locked={**provisional,"on_time":True,"flat_pct":0.3}
+        with TemporaryDirectory() as directory, patch.object(market, "DATA", Path(directory)), \
+             patch.object(market, "is_session", return_value=True), \
+             patch.object(market, "adjacent_session", return_value=self.at(yesterday+"T09:00:00").date()), \
+             patch.object(market, "previous_us_session", return_value=yesterday), \
+             patch.object(market, "publish_morning_slot", return_value=None), \
+             patch.object(notifications.update_intraday, "refresh",side_effect=sample_intraday), \
+             patch.object(notifications.update_intraday, "refresh_final_chart",return_value=None):
+            market.write("taiex.json", {"verified":True,"rows":[{"date":"2026-12-02","close":101},previous]})
+            daily_latest(yesterday)
+            market.write("predictions.json", {"rows":[]})
+            market.write("forecast-snapshot.json", provisional)
+            market.write("verification.json", {"rows":[]})
+            def verify_slot(slot):
+                status=notifications.prepare(self.at(day+"T"+slot+":05"),slot,{})
+                self.assertEqual(status["state"],"success",status)
+                return market.read(status["report"])
+            self.assertEqual(verify_slot("08:40")["forecast"]["status"],"盤前暫定")
+            market.write("predictions.json", {"rows":[locked]})
+            for slot in ("10:00","13:00"):
+                r=verify_slot(slot)
+                self.assertEqual(r["forecast"]["status"],"已鎖定")
+                self.assertIn("盤前原判 偏空",r["observation"])
+            daily_latest(day)
+            market.write("taiex.json", {"verified":True,"rows":[previous,closed]})
+            market.write("verification.json", {"rows":[{"date":day,"status":"correct"}]})
+            r=verify_slot("16:00")
+            self.assertEqual(r["quotes"][0]["value"],98)
+            self.assertEqual(r["verification"],"方向正確")
+            self.assertEqual(market.read("predictions.json")["rows"],[locked])
