@@ -1,5 +1,5 @@
-name: 全天候市場行情更新
-run-name: Market refresh ${{ github.event.schedule == '07,37 * * * *' && 'primary' || github.event.schedule == '22,52 * * * *' && 'watchdog' || github.event_name }}
+name: 台股四時段行情更新
+run-name: Market refresh ${{ github.event_name }} ${{ github.event.schedule }}
 on:
   workflow_dispatch:
   push:
@@ -7,14 +7,17 @@ on:
     paths:
       - .github/workflows/update-global.yml
       - scripts/update_global.py
+      - scripts/stock_notifications.py
   schedule:
-    - cron: '07,37 * * * *'
-    - cron: '22,52 * * * *'
     - cron: '40 0 * * 1-5' # 08:40 Taipei
     - cron: '0 2 * * 1-5'  # 10:00 Taipei
     - cron: '0 5 * * 1-5'  # 13:00 Taipei
     - cron: '0 8 * * 1-5'  # 16:00 Taipei
-    - cron: '50 5 * * 1-5' # Recheck official TX day settlement after the close
+    - cron: '50 0 * * 1-5' # only one recovery slot for each planned report
+    - cron: '12 2 * * 1-5'
+    - cron: '12 5 * * 1-5'
+    - cron: '20 8 * * 1-5'
+    - cron: '50 5 * * 1-5' # official TX day settlement maintenance, no user alert
 permissions:
   contents: write
   actions: read
@@ -28,21 +31,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Check missing or failed primary run
-        id: guard
-        if: github.event.schedule == '22,52 * * * *'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          window=$(date --utc --date='25 hours ago' +%FT%TZ)
-          if gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/update-global.yml/runs" -f event=schedule -f created=">=$window" -F per_page=100 > "$RUNNER_TEMP/scheduled-runs.json"; then
-            python scripts/market_schedule_audit.py "$RUNNER_TEMP/scheduled-runs.json" "$RUNNER_TEMP/market-schedule-audit.json" || echo "Schedule audit unavailable. Continuing with a source retry." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "GitHub run records couldn't be read. Continuing with a source retry." >> "$GITHUB_STEP_SUMMARY"
-          fi
       - name: Verify and commit latest available market data
         id: refresh
-        if: steps.guard.outputs.skip != 'true'
         env:
           SCHEDULE: ${{ github.event.schedule }}
           MARKET_REPORT: ${{ runner.temp }}/market-report.json
@@ -58,18 +48,25 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
+            rm -f "$MARKET_REPORT"
             result=0
             python scripts/update_global.py || result=$?
+            if [ "$result" -ne 0 ]; then
+              # Exit 1 with a complete report means at least one quote source is partial.
+              # A crash with no valid report is still a real pipeline failure.
+              python -c 'import json, os; r=json.load(open(os.environ["MARKET_REPORT"])); assert r["finished_at"] and r["markets"]' || exit "$result"
+              echo "::warning::部分來源缺漏；繼續保留並發佈已核實的資料"
+            fi
             python scripts/stock_notifications.py prepare
             git add -A data
             if git diff --cached --quiet; then
               echo "published=true" >> "$GITHUB_OUTPUT"
-              exit "$result"
+              exit 0
             fi
             git commit -m 'Update verified market quotes'
             if git push origin HEAD:main; then
               echo "published=true" >> "$GITHUB_OUTPUT"
-              exit "$result"
+              exit 0
             fi
             sleep 4
           done
@@ -81,16 +78,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/stock_notifications.py deliver
       - uses: actions/upload-artifact@v4
-        if: always() && steps.guard.outputs.skip != 'true'
+        if: always()
         with:
           name: market-refresh-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/market-report.json
-          if-no-files-found: warn
-          retention-days: 30
-      - uses: actions/upload-artifact@v4
-        if: always() && github.event.schedule == '22,52 * * * *'
-        with:
-          name: market-schedule-audit-${{ github.run_id }}
-          path: ${{ runner.temp }}/market-schedule-audit.json
           if-no-files-found: warn
           retention-days: 30
