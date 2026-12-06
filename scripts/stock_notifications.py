@@ -86,11 +86,6 @@ def prepare(now, slot, report, *, retry=False):
         return status
     try:
         history, global_data = market.read("taiex.json"), market.read("global.json")
-        if slot == "08:40":
-            try:
-                market.publish_morning_slot(now)
-            except (OSError, RuntimeError, ValueError, KeyError, TypeError):
-                print("08:40 forecast inputs unavailable before cutoff")
         intraday = slot in ("10:00", "13:00") or (not slot and "09:00" <= now.strftime("%H:%M") < "13:30")
         if intraday:
             if not "09:00" <= now.strftime("%H:%M") < "13:30":
@@ -126,11 +121,10 @@ def prepare(now, slot, report, *, retry=False):
                          and row["symbol"] not in global_data.get("source_errors", {})]
         locked = next((row for row in market.read("predictions.json")["rows"]
                        if row["date"] == day and row.get("on_time") is True), None)
-        provisional = optional("forecast-snapshot.json")
-        forecast = locked or (provisional if slot == "08:40" and provisional.get("date") == day else {})
+        provisional = market.latest_archived_candidate(now.date(), as_of=now) if slot == "08:40" else None
+        forecast = locked or provisional or {}
         if slot == "08:40" and not forecast and now.strftime("%H:%M") < "08:45":
-            # A report can race the separate snapshot commit. Only estimate during the pre-open input window.
-            forecast = market.forecast_inputs(now.date(), strict=False, as_of=now)
+            forecast = market.publish_morning_slot(now) or {}
         if slot == "08:40" and not forecast:
             raise ValueError("盤前預報尚未取得")
         forecast_status = "已鎖定" if locked else "盤前暫定" if forecast else "未鎖定"
