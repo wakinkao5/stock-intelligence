@@ -1,4 +1,4 @@
-"""Offline regression tests. All forecast and close fixtures are test-only."""
+"""Offline state-machine tests using synthetic Sep/Dec snapshots only."""
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,114 +7,142 @@ from unittest.mock import patch
 
 import market_cycle as cycle
 
-DAY = "2026-11-26"
+FRI = "2026-12-04"
+MON = "2026-12-07"
+TUE = "2026-12-08"
 
 
-def taipei_at(time):
-    return datetime.fromisoformat(f"{DAY}T{time}+08:00")
+def at(day, time):
+    return datetime.fromisoformat(f"{day}T{time}+08:00")
 
 
-class ForecastLockTests(TestCase):
+def draft(move=100, base=FRI):
+    return {"direction": "震盪", "flat_pct": .30, "base_date": base, "base_close": 10000,
+            "estimated_close": 10000+move, "estimated_change_pct": move/100, "estimated_change": move,
+            "estimated_range": {"low": 9700, "high": 10400}}
+
+
+class ForecastLoopTests(TestCase):
     def setUp(self):
-        directory = self.enterContext(TemporaryDirectory())
-        self.enterContext(patch.object(cycle, "DATA", Path(directory)))
-        self.enterContext(patch.object(cycle, "is_session", return_value=True))
-        cycle.write("predictions.json", {"rows": []})
-        cycle.write("forecast-snapshot.json", {
-            "date": DAY,
-            "captured_at": taipei_at("08:40:10").isoformat(),
-            "cutoff_at": taipei_at("08:45:00").isoformat(),
-            "direction": "偏多",
-        })
-        self.clock = self.enterContext(patch.object(cycle, "datetime", wraps=datetime))
+        directory=self.enterContext(TemporaryDirectory())
+        self.enterContext(patch.object(cycle,"DATA",Path(directory)))
+        cycle.write("twse-calendar.json",{"closed":{"2026":[]}})
+        cycle.write("predictions.json",{"rows":[]})
+        cycle.write("verification.json",{"rows":[],"stats":{}})
+        self.clock=self.enterContext(patch.object(cycle,"datetime",wraps=datetime))
+        self.enterContext(patch.object(cycle.subprocess,"check_output",return_value="source-commit"))
 
-    def test_0840_slot_preserves_first_forecast_and_verifies(self):
-        self.clock.now.return_value = taipei_at("08:41:00")
-        draft = {"direction": "偏多", "flat_pct": .30, "estimated_close": 10100,
-                 "estimated_change_pct": 1.0, "estimated_range": {"low": 10050, "high": 10150}}
-        with patch.object(cycle, "forecast_inputs", return_value=draft) as calculate:
-            first = cycle.publish_morning_slot(taipei_at("08:40:50"))
-            repeated = cycle.publish_morning_slot(taipei_at("08:44:00"))
-        self.assertEqual(first, repeated)
-        calculate.assert_called_once()
-        self.assertEqual(cycle.read("predictions.json")["rows"], [first])
-        result = cycle.verify({"date": DAY, "close": 10110}, {"close": 10000}, first)
-        self.assertEqual(result["status"], "correct")
-        self.assertEqual(result["index_error_points"], 10)
-        self.assertTrue(result["range_hit"])
+    def friday(self, move, value="13:40:14"):
+        now=at(FRI,value)
+        self.clock.now.return_value=now
+        with patch.object(cycle,"forecast_inputs",return_value=draft(move)):
+            cycle.save_initial(now)
 
-    def test_late_run_and_elapsed_deadline_leave_book_empty(self):
-        self.clock.now.return_value = taipei_at("08:46:00")
-        for invoked_at in ("08:45:59", "08:46:00", "09:00:00"):
-            with self.subTest(invoked_at=invoked_at), self.assertRaisesRegex(RuntimeError, "window missed"):
-                cycle.lock_forecast(taipei_at(invoked_at))
-        self.assertEqual(cycle.read("predictions.json")["rows"], [])
+    def capture(self, value, move):
+        now=at(MON,value)
+        self.clock.now.return_value=now
+        with patch.object(cycle,"forecast_inputs",return_value=draft(move)):
+            cycle.capture_forecast(now)
 
-    def test_provisional_outlook_does_not_recalculate_after_missed_lock(self):
-        previous = {"date": DAY, "status": "provisional", "estimated_close": 10100}
-        cycle.write("outlook.json", previous)
-        with patch.object(cycle, "forecast_inputs") as calculate:
-            cycle.publish_outlook(taipei_at("08:46:00"))
-            cycle.publish_outlook(taipei_at("10:00:00"))
+    def lock(self, value):
+        now=at(MON,value)
+        self.clock.now.return_value=now
+        cycle.lock_forecast(now)
+
+    def test_friday_initial_remains_when_later_inputs_change(self):
+        self.friday(100)
+        self.friday(-200,"16:12:00")
+        b=cycle.audit_book(at(MON,"00:00:00").date())
+        self.assertEqual(b["initial"]["direction"],"偏多")
+        self.assertEqual(b["initial"]["captured_at"],at(FRI,"13:40:14").isoformat())
+        self.assertEqual(b["morning"],[])
+
+    def test_reconciliation_uses_latest_pre_cutoff_then_preserves_it(self):
+        self.friday(100)
+        self.capture("08:20:31",100)
+        self.capture("08:44:57",-100)
+        self.capture("08:45:00",300)
+        self.lock("08:44:58")
+        self.assertEqual(cycle.read("predictions.json")["rows"],[])
+        self.lock("09:07:21")
+        record=cycle.read("predictions.json")["rows"][0]
+        self.assertEqual(record["direction"],"偏空")
+        self.assertEqual(record["captured_at"],at(MON,"08:44:57").isoformat())
+        self.assertEqual(record["cutoff_at"],at(MON,"08:45:00").isoformat())
+        self.assertEqual(record["locked_at"],at(MON,"09:07:21").isoformat())
+        self.lock("13:44:00")
+        self.assertEqual(cycle.read("predictions.json")["rows"],[record])
+
+    def test_only_friday_fallback_can_be_used_without_morning_capture(self):
+        self.friday(-100)
+        self.lock("10:00:00")
+        record=cycle.read("predictions.json")["rows"][0]
+        self.assertEqual(record["kind"],"previous_close")
+        self.assertEqual(cycle.verify({"date":MON,"close":9999},{"date":FRI,"close":10000},record)["status"],"correct")
+
+    def test_no_archive_no_forecast_no_fake_backfill(self):
+        self.capture("08:46:00",100)
+        self.lock("09:10:00")
+        self.assertFalse(cycle.read("predictions.json")["rows"])
+        close={"date":MON,"close":9990}
+        result=cycle.verify(close,{"date":FRI,"close":10000},None)
+        self.assertEqual(result["lock_status"],"missed")
+        self.assertEqual(cycle.stats([result])["valid"],0)
+        self.assertIsNone(cycle.stats([result])["overall"])
+
+    def test_0840_bulletin_never_locks(self):
+        with patch.object(cycle,"forecast_inputs",return_value=draft(1)):
+            glance=cycle.publish_morning_slot(at(MON,"08:41:00"))
+        self.assertEqual(glance["direction"],"偏多")
+        self.assertFalse(cycle.read("predictions.json")["rows"])
+
+    def test_binary_threshold_is_zero_and_flat_is_wrong(self):
+        self.capture("08:43:00",1)
+        self.lock("08:45:02")
+        pred=cycle.read("predictions.json")["rows"][0]
+        p={"date":FRI,"close":10000}
+        for index,status in [(10000.01,"correct"),(10000,"incorrect"),(9999.99,"incorrect")]:
+            scored=cycle.verify({"date":MON,"close":index},p,pred)
+            self.assertEqual(scored["status"],status)
+            self.assertEqual(scored["grading_rule"],"up-down-v1")
+        wrong=cycle.verify({"date":MON,"close":10000.01},{"date":"2026-12-03","close":10000},pred)
+        self.assertEqual(wrong["status"],"late")
+
+    def test_reject_post_cutoff_or_cross_day_snapshot(self):
+        day=at(MON,"08:45:00").date()
+        for stamp in (at(MON,"08:45:00"),at(TUE,"08:12:00"),at(MON,"01:00:00")):
+            b=cycle.audit_book(day)
+            b["morning"]=[{**draft(100),"date":MON,"kind":"morning","captured_at":stamp.isoformat()}]
+            cycle.save_audit(day,b)
+            self.lock("09:45:00")
+            self.assertFalse(cycle.read("predictions.json")["rows"])
+
+    def test_after_0845_no_provisional_recalculation(self):
+        cycle.write("outlook.json",{"date":MON,"status":"provisional","estimated_close":10004})
+        with patch.object(cycle,"forecast_inputs") as calculate:
+            cycle.publish_outlook(at(MON,"08:45:00"))
+            cycle.publish_outlook(at(MON,"10:00:00"))
         calculate.assert_not_called()
-        self.assertEqual(cycle.read("outlook.json"), previous)
-        self.assertEqual(cycle.read("predictions.json")["rows"], [])
 
-    def test_pre_cutoff_snapshot_required(self):
-        draft = cycle.read("forecast-snapshot.json")
-        draft["captured_at"] = taipei_at("08:45:10").isoformat()
-        cycle.write("forecast-snapshot.json", draft)
-        with self.assertRaisesRegex(RuntimeError, "pre-cutoff window"):
-            cycle.lock_forecast(taipei_at("08:45:20"))
-        self.assertEqual(cycle.read("predictions.json")["rows"], [])
+    def test_official_close_reconciles_saved_forecast_then_grades_once(self):
+        self.capture("08:43:12",-100)
+        cycle.write("taiex.json",{"verified":True,"rows":[{"date":FRI,"close":10000,"trade_value":100}]})
+        now=at(MON,"13:35:22")
+        self.clock.now.return_value=now
+        with patch.object(cycle,"daily_close",return_value={"date":MON,"close":9970,"trade_value":120}), patch.object(cycle,"forecast_inputs",return_value=draft(10,MON)):
+            cycle.publish_close(now)
+            cycle.publish_close(now)
+        results=cycle.read("verification.json")
+        self.assertEqual(len(results["rows"]),1)
+        self.assertEqual(results["rows"][0]["status"],"correct")
+        self.assertEqual(results["stats"]["overall"],1.0)
+        self.assertEqual(cycle.audit_book(at(TUE,"00:00:00").date())["initial"]["kind"],"previous_close")
 
-    def test_actual_lock_time_is_recorded_and_row_is_immutable(self):
-        self.clock.now.return_value = taipei_at("08:45:12")
-        cycle.lock_forecast(taipei_at("08:45:11"))
-        recorded = cycle.read("predictions.json")
-        self.assertEqual(recorded["rows"][0]["locked_at"], taipei_at("08:45:12").isoformat())
-        self.assertTrue(recorded["rows"][0]["on_time"])
-        snapshot = cycle.read("forecast-snapshot.json")
-        cycle.write("forecast-snapshot.json", {**snapshot, "direction": "偏空"})
-        cycle.lock_forecast(taipei_at("10:00:00"))
-        self.assertEqual(cycle.read("predictions.json"), recorded)
+    def test_close_waits_for_official_after_1330(self):
+        cycle.write("taiex.json",{"verified":True,"rows":[{"date":FRI,"close":10000}]})
+        with patch.object(cycle,"daily_close",side_effect=ValueError),patch.object(cycle,"fetch_month",return_value=[]):
+            cycle.publish_close(at(MON,"13:30:00"))
+            self.assertEqual(cycle.read("verification.json")["rows"],[])
 
-
-class CloseVerificationTests(TestCase):
-    def test_errors_intervals_and_unlocked_exclusion(self):
-        close = {"date": DAY, "close": 10100}
-        previous = {"date": "2026-11-25", "close": 10000}
-        prediction = {
-            "date": DAY,
-            "status": "locked",
-            "direction": "偏多",
-            "flat_pct": .30,
-            "captured_at": taipei_at("08:40:10").isoformat(),
-            "cutoff_at": taipei_at("08:45:00").isoformat(),
-            "locked_at": taipei_at("08:45:12").isoformat(),
-            "estimated_close": 10200,
-            "estimated_change_pct": 2,
-            "estimated_range": {"low": 10100, "high": 10300},
-        }
-        hit = cycle.verify(close, previous, prediction)
-        self.assertEqual(hit["status"], "correct")
-        self.assertEqual(hit["index_error_points"], -100)
-        self.assertEqual(hit["change_error_pp"], -1)
-        self.assertTrue(hit["range_hit"])
-        miss = cycle.verify({**close, "close": 9900}, previous, prediction)
-        self.assertEqual(miss["status"], "incorrect")
-        self.assertFalse(miss["range_hit"])
-        unlocked = cycle.verify(close, previous, None)
-        self.assertEqual(unlocked["status"], "unlocked")
-        self.assertEqual(unlocked["lock_status"], "missed")
-        legacy = {key: value for key, value in prediction.items() if key != "estimated_range"}
-        old_result = cycle.verify(close, previous, legacy)
-        self.assertNotIn("range_hit", old_result)
-        summary = cycle.stats([hit, miss, unlocked, old_result])
-        self.assertEqual(summary["valid"], 3)
-        self.assertEqual(summary["range_valid"], 2)
-        self.assertEqual(summary["range_accuracy"], .5)
-
-
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
