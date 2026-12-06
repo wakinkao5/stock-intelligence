@@ -301,6 +301,14 @@ def eligible_candidate(record, day):
         return False
 
 
+def latest_archived_candidate(day, as_of=None):
+    book = audit_book(day)
+    options = [row for row in [book["initial"], *book["morning"]]
+               if eligible_candidate(row, day) and
+               (as_of is None or datetime.fromisoformat(row["captured_at"]) <= as_of)]
+    return max(options, key=lambda row: datetime.fromisoformat(row["captured_at"]), default=None)
+
+
 def lock_forecast(now):
     """Reconcile the 08:45 cutoff using only a snapshot already saved by a prior run."""
     day = now.date()
@@ -310,12 +318,10 @@ def lock_forecast(now):
     predictions = read("predictions.json")
     if any(r["date"] == day.isoformat() for r in predictions["rows"]):
         return
-    book = audit_book(day)
-    options = [row for row in [book["initial"], *book["morning"]] if eligible_candidate(row, day)]
-    if not options:
+    chosen = latest_archived_candidate(day)
+    if chosen is None:
         print("No eligible pre-cutoff snapshot; do not backfill")
         return
-    chosen = max(options, key=lambda row: datetime.fromisoformat(row["captured_at"]))
     recorded = datetime.now(TZ)
     if recorded.date() != day or recorded < now:
         return
