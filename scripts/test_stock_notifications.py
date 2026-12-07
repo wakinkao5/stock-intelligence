@@ -85,6 +85,41 @@ class ScheduledReliabilityTests(TestCase):
         self.assertEqual(notifications.scheduled_slot("20 8 * * 1-5", now, now),
                          ("16:00", True, None))
 
+    def test_late_background_is_eligible_only_for_current_same_day_window(self):
+        now = self.at("2026-12-07T16:19:25")
+        old = self.at("2026-12-06T08:17:00")
+        self.assertEqual(notifications.select_run_slot("17 0 * * 1-5", now, now, "schedule"),
+                         ("16:00", True, None))
+        self.assertEqual(notifications.select_run_slot("17 0 * * 1-5", old, now, "schedule"),
+                         (None, False, None))
+        self.assertEqual(notifications.select_run_slot("40 0 * * 1-5", now, now, "schedule"),
+                         ("16:00", True, None))
+        self.assertEqual(notifications.select_run_slot("17 0 * * 1-5", now, now, "push"),
+                         (None, False, None))
+        self.assertEqual(notifications.select_run_slot("", now, now, "workflow_dispatch", "13:00")[2],
+                         "已超過原時段，未補造速報")
+
+    def test_unverified_intraday_is_labeled_and_has_no_market_inference(self):
+        day, prior = "2026-12-07", "2026-12-04"
+        now = self.at(day + "T10:22:05")
+        with TemporaryDirectory() as directory, patch.object(market, "DATA", Path(directory)), \
+             patch.object(market, "is_session", return_value=True), \
+             patch.object(market, "previous_us_session", return_value="2026-12-04"), \
+             patch.object(market, "adjacent_session", return_value=self.at(prior + "T00:00:00").date()), \
+             patch.object(notifications.update_intraday,"refresh",side_effect=ValueError("not authorized")):
+            market.write("taiex.json", {"verified":True,"rows":[{"date":"2026-12-03","close":101},{"date":prior,"close":99}]})
+            market.write("global.json", {"rows":[{"symbol":name,"date":prior,"session_complete":True,"close":99,
+                                                "change_pct":-1,"source":"fixture"} for name in ("TPEX","2330")]})
+            for file in ("predictions.json","verification.json"):
+                market.write(file, {"rows":[]})
+            fast = notifications.prepare(now, "10:00", {})
+            self.assertEqual(fast["state"], "failed")
+            result = notifications.prepare(now, "10:00", {}, retry=True)
+            report = market.read(result["report"])
+            self.assertIn("盤中資料未能核實", report["kind"])
+            self.assertIsNone(report["observation"])
+            self.assertTrue(all(x["quote_at"].startswith(prior) for x in report["quotes"]))
+
     def test_retry_does_not_replace_or_recompute_valid_snapshot(self):
         with TemporaryDirectory() as directory, patch.object(market, "DATA", Path(directory)), \
              patch.object(market, "is_session", return_value=True), \

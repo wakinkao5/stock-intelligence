@@ -14,8 +14,10 @@ import market_cycle as market
 import update_intraday
 
 PAGES = "https://wakinkao5.github.io/stock-intelligence/"
-SLOTS = {"40 0 * * 1-5": "08:40", "0 2 * * 1-5": "10:00",
-         "0 5 * * 1-5": "13:00", "0 8 * * 1-5": "16:00"}
+# Keep legacy expressions recognizable for already queued runs.
+SLOTS = {"0 2 * * 1-5": "10:00", "0 5 * * 1-5": "13:00", "0 8 * * 1-5": "16:00",
+         "40 0 * * 1-5": "08:40", "2 2 * * 1-5": "10:00",
+         "2 5 * * 1-5": "13:00", "2 8 * * 1-5": "16:00"}
 RETRIES = {"50 0 * * 1-5": "08:40", "12 2 * * 1-5": "10:00",
            "12 5 * * 1-5": "13:00", "20 8 * * 1-5": "16:00"}
 CUTOFFS = {"08:40": "08:59", "10:00": "10:29", "13:00": "13:29", "16:00": "18:00"}
@@ -68,6 +70,35 @@ def scheduled_slot(schedule, created, now):
     return slot, retry, None
 
 
+def select_run_slot(schedule, created, now, event, requested=""):
+    """A same-day backup refresh can publish inside the current valid slot only."""
+    if requested:
+        if event != "workflow_dispatch" or requested not in CUTOFFS:
+            raise ValueError("無效的速報時段")
+        matches = [slot for slot in (requested,)
+                   if created.date() == now.date() and slot <= now.strftime("%H:%M") <= CUTOFFS[slot]]
+        return (requested, True, None) if matches else (requested, True, "已超過原時段，未補造速報")
+    slot, retry, skipped = scheduled_slot(schedule, created, now)
+    if slot and not skipped:
+        return slot, retry, None
+    if event == "schedule" and schedule and created.date() == now.date():
+        clock = now.strftime("%H:%M")
+        for candidate, cutoff in CUTOFFS.items():
+            if candidate <= clock <= cutoff:
+                return candidate, True, None
+    return slot, retry, skipped
+
+
+def reporting_cycle(now):
+    """Safety net for capture, locking, and close: use wall time, never cron time."""
+    if now.strftime("%H:%M") < "08:45":
+        market.capture_forecast(now)
+    elif now.strftime("%H:%M") < "13:30":
+        market.lock_forecast(now)
+    else:
+        market.publish_close(now)
+
+
 def prepare(now, slot, report, *, retry=False):
     day = now.date().isoformat()
     if not market.is_session(now.date()):
@@ -79,7 +110,7 @@ def prepare(now, slot, report, *, retry=False):
     status["alert"] = bool(slot and retry)
     status["source_issues"] = {symbol: row.get("status") for symbol, row in report.get("markets", {}).items()
                                if row.get("status") in ("error", "pending")}
-    if slot and retry and snapshot_path(day, slot).is_file():
+    if slot and snapshot_path(day, slot).is_file():
         # The first run published a verified snapshot. Do not overwrite it or relabel a later quote.
         status.update(state="success", report=str(snapshot_path(day, slot).relative_to(market.DATA)),
                       last_success_at=previous_status.get("last_success_at") or stamp(now))
@@ -93,13 +124,24 @@ def prepare(now, slot, report, *, retry=False):
             # A retry can retrieve the historical bars later, but cut off the bytes it may publish
             # at the original slot, with the same configured publication delay.
             data_as_of = min(now, datetime.fromisoformat(f"{day}T{slot}:00+08:00")) if slot else now
-            series = update_intraday.refresh(data_as_of, history["rows"][-1], global_data)
-            update_intraday.save_intraday(series)
-            quotes = [{**row, "source": series["source"]} for row in series["quotes"]]
-            kind = f"盤中延遲至少 {series['delay_minutes']} 分鐘"
-            if slot and any(datetime.fromisoformat(quote["quote_at"]) >
-                            datetime.fromisoformat(f"{day}T{slot}:00+08:00") for quote in quotes):
-                raise ValueError("執行延遲，最新報價晚於原定時段")
+            try:
+                series = update_intraday.refresh(data_as_of, history["rows"][-1], global_data)
+                update_intraday.save_intraday(series)
+                quotes = [{**row, "source": series["source"]} for row in series["quotes"]]
+                kind = f"盤中延遲至少 {series['delay_minutes']} 分鐘"
+                if slot and any(datetime.fromisoformat(quote["quote_at"]) >
+                                datetime.fromisoformat(f"{day}T{slot}:00+08:00") for quote in quotes):
+                    raise ValueError("執行延遲，最新報價晚於原定時段")
+            except (RuntimeError, ValueError, OSError, KeyError, TypeError):
+                if not slot or not retry:
+                    raise
+                # A final retry can deliver a plainly labeled limited bulletin. The
+                # displayed close is from the previous verified session, not intraday.
+                prior = market.adjacent_session(now.date(), -1).isoformat()
+                quotes = complete_quotes(prior, history, global_data)
+                kind = "盤中資料未能核實｜僅列前一交易日正式收盤"
+                status["source_issues"]["intraday"] = "unavailable"
+
         else:
             if now.strftime("%H:%M") >= "13:50":
                 try:
@@ -132,7 +174,7 @@ def prepare(now, slot, report, *, retry=False):
         if slot == "16:00" and not verification:
             raise ValueError("今日正式收盤驗證紀錄尚未寫入")
         observation = None
-        if slot in ("10:00", "13:00"):
+        if slot in ("10:00", "13:00") and "intraday" not in status["source_issues"]:
             index = next((quote for quote in quotes if quote["symbol"] == "TAIEX"), None)
             if index and locked:
                 change = index["change_pct"]
@@ -170,7 +212,7 @@ def message(record):
     for quote in record["quotes"]:
         pct = quote["change_pct"]
         lines.append(f"{direction(pct)} {NAMES[quote['symbol']]} {quote['value']:,.2f}（{pct:+.2f}%）"
-                     f"｜{quote['quote_at'][11:16]} {quote['source']}")
+                     f"｜{quote['quote_at'][5:10]} {quote['quote_at'][11:16]} {quote['source']}")
     overseas = record["international"]
     if overseas:
         lines.append("國際｜" + "、".join(f"{x['name']} {x['date'][5:]} {x['change_pct']:+.2f}%" for x in overseas))
@@ -280,12 +322,18 @@ def deliver(status):
 def main():
     path = Path(os.environ["RUNNER_TEMP"]) / "stock-notification.json"
     try:
-        if sys.argv[1] == "prepare":
+        if sys.argv[1] == "cycle":
+            try:
+                reporting_cycle(datetime.now(market.TZ))
+            except (OSError, RuntimeError, KeyError, ValueError) as err:
+                print("::warning::預判備援仍待資料：" + str(err))
+        elif sys.argv[1] == "prepare":
             # The run creation date is immutable across retries. Do not roll a late job
             # into a new trading day.
             started = datetime.fromisoformat(os.environ["SLOT_RUN_CREATED"]).astimezone(market.TZ)
             now = datetime.now(market.TZ)
-            slot, retry, skipped = scheduled_slot(os.getenv("SCHEDULE"), started, now)
+            slot, retry, skipped = select_run_slot(os.getenv("SCHEDULE"), started, now,
+                                                     os.getenv("GITHUB_EVENT_NAME"), os.getenv("REQUESTED_SLOT", ""))
             if skipped:
                 print(f"::warning::台股 {slot} {skipped}｜實際執行 {stamp(now)}")
                 path.write_text("{}")
