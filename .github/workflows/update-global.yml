@@ -2,6 +2,12 @@ name: 台股四時段行情更新
 run-name: Market refresh ${{ github.event_name }} ${{ github.event.schedule }}
 on:
   workflow_dispatch:
+    inputs:
+      slot:
+        description: "只在同日有效時段內重試；留空只更新行情"
+        type: choice
+        default: ""
+        options: ["", "08:40", "10:00", "13:00", "16:00"]
   push:
     branches: [main]
     paths:
@@ -11,13 +17,17 @@ on:
   schedule:
     - cron: '17 0 * * 1-5' # background refresh before the morning forecast, no notification
     - cron: '40 0 * * 1-5' # 08:40 Taipei
-    - cron: '0 2 * * 1-5'  # 10:00 Taipei
-    - cron: '0 5 * * 1-5'  # 13:00 Taipei
-    - cron: '0 8 * * 1-5'  # 16:00 Taipei
+    - cron: '2 2 * * 1-5'  # 10:00 Taipei
+    - cron: '2 5 * * 1-5'  # 13:00 Taipei
+    - cron: '2 8 * * 1-5'  # 16:00 Taipei
     - cron: '50 0 * * 1-5' # only one recovery slot for each planned report
     - cron: '12 2 * * 1-5'
     - cron: '12 5 * * 1-5'
     - cron: '20 8 * * 1-5'
+    - cron: '27 0 * * 1-5' # independent early forecast attempt in the report workflow
+    - cron: '54 0 * * 1-5' # final pre-open report fallback
+    - cron: '22 2,5 * * 1-5' # in-window retry for 10:00/13:00
+    - cron: '37 8 * * 1-5' # safe late close report fallback
     - cron: '50 5 * * 1-5' # official TX day settlement maintenance, no user alert
 permissions:
   contents: write
@@ -36,6 +46,7 @@ jobs:
         id: refresh
         env:
           SCHEDULE: ${{ github.event.schedule }}
+          REQUESTED_SLOT: ${{ inputs.slot }}
           MARKET_REPORT: ${{ runner.temp }}/market-report.json
           GH_TOKEN: ${{ github.token }}
           FUGLE_API_KEY: ${{ secrets.FUGLE_API_KEY }}
@@ -49,6 +60,10 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
+            # Capture real pre-cutoff data before waiting on slower market feeds.
+            case "$(TZ=Asia/Taipei date +%H%M)" in
+              075[0-9]|08[0-3][0-9]|084[0-4]) python scripts/stock_notifications.py cycle ;;
+            esac
             rm -f "$MARKET_REPORT"
             result=0
             python scripts/update_global.py || result=$?
@@ -58,6 +73,10 @@ jobs:
               python -c 'import json, os; r=json.load(open(os.environ["MARKET_REPORT"])); assert r["finished_at"] and r["markets"]' || exit "$result"
               echo "::warning::部分來源缺漏；繼續保留並發佈已核實的資料"
             fi
+            # Reconcile the archived forecast or official close without inventing a missed forecast.
+            case "$(TZ=Asia/Taipei date +%H%M)" in
+              08[4-5][0-9]|09[0-1][0-9]|1[3-7][0-5][0-9]) python scripts/stock_notifications.py cycle ;;
+            esac
             python scripts/stock_notifications.py prepare
             git add -A data
             if git diff --cached --quiet; then
