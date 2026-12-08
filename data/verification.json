@@ -123,18 +123,39 @@
       "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261207&type=IND",
       "status": "unlocked",
       "lock_status": "missed"
+    },
+    {
+      "date": "2026-12-08",
+      "close": 38976.81,
+      "previous": {
+        "date": "2026-12-07",
+        "close": 38886.28,
+        "trade_value": 688797353043,
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261207&type=IND"
+      },
+      "change_pct": 0.23280704659844037,
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261208&type=IND",
+      "status": "incorrect",
+      "prediction_sha256": "48adac39e83e96a60549feccf0f5715c0637a87987f0fb604d3fdab9c7ec1c79",
+      "direction": "偏空",
+      "locked_at": "2026-12-08T18:57:37+08:00",
+      "flat_pct": 0.3,
+      "grading_rule": "up-down-v1",
+      "index_error_points": 1065.29,
+      "change_error_pp": 2.7428,
+      "range_hit": true
     }
   ],
   "stats": {
-    "range_valid": 0,
-    "range_accuracy": null,
-    "valid": 0,
+    "range_valid": 1,
+    "range_accuracy": 1.0,
+    "valid": 1,
     "correct": 0,
-    "incorrect": 0,
+    "incorrect": 1,
     "unlocked": 9,
     "late": 0,
-    "overall": null,
-    "last5": null,
-    "last20": null
+    "overall": 0.0,
+    "last5": 0.0,
+    "last20": 0.0
   }
 }

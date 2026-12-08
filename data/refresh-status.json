@@ -1,8 +1,9 @@
 {
-  "checked_at": "2026-12-08T01:37:01+08:00",
+  "checked_at": "2026-12-08T18:57:40+08:00",
   "slot": "背景",
   "state": "success",
-  "last_success_at": "2026-12-08T01:37:01+08:00",
+  "last_success_at": "2026-12-08T18:57:40+08:00",
   "alert": false,
-  "source_issues": {}
+  "source_issues": {},
+  "intraday_chart": "unavailable"
 }
