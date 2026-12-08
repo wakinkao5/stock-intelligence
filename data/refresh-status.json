@@ -1,9 +1,11 @@
 {
-  "checked_at": "2026-12-08T19:21:44+08:00",
+  "checked_at": "2026-12-08T21:29:11+08:00",
   "slot": "背景",
   "state": "success",
-  "last_success_at": "2026-12-08T19:21:44+08:00",
+  "last_success_at": "2026-12-08T21:29:11+08:00",
   "alert": false,
-  "source_issues": {},
+  "source_issues": {
+    "TPEX": "error"
+  },
   "intraday_chart": "unavailable"
 }
