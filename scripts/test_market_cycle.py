@@ -64,21 +64,28 @@ class ForecastLoopTests(TestCase):
         self.capture("08:45:00",300)
         self.lock("08:44:58")
         self.assertEqual(cycle.read("predictions.json")["rows"],[])
-        self.lock("09:07:21")
+        self.lock("08:45:21")
         record=cycle.read("predictions.json")["rows"][0]
         self.assertEqual(record["direction"],"偏空")
         self.assertEqual(record["captured_at"],at(MON,"08:44:57").isoformat())
         self.assertEqual(record["cutoff_at"],at(MON,"08:45:00").isoformat())
-        self.assertEqual(record["locked_at"],at(MON,"09:07:21").isoformat())
+        self.assertEqual(record["locked_at"],at(MON,"08:45:21").isoformat())
         self.lock("13:44:00")
         self.assertEqual(cycle.read("predictions.json")["rows"],[record])
 
     def test_only_friday_fallback_can_be_used_without_morning_capture(self):
         self.friday(-100)
-        self.lock("10:00:00")
+        self.lock("08:45:33")
         record=cycle.read("predictions.json")["rows"][0]
         self.assertEqual(record["kind"],"previous_close")
         self.assertEqual(cycle.verify({"date":MON,"close":9999},{"date":FRI,"close":10000},record)["status"],"correct")
+
+    def test_late_run_cannot_lock_even_if_archive_exists(self):
+        self.friday(100)
+        self.capture("08:43:12",-100)
+        self.lock("08:46:00")
+        self.lock("09:07:21")
+        self.assertEqual(cycle.read("predictions.json")["rows"],[])
 
     def test_no_archive_no_forecast_no_fake_backfill(self):
         self.capture("08:46:00",100)
@@ -124,8 +131,9 @@ class ForecastLoopTests(TestCase):
             cycle.publish_outlook(at(MON,"10:00:00"))
         calculate.assert_not_called()
 
-    def test_official_close_reconciles_saved_forecast_then_grades_once(self):
+    def test_official_close_grades_saved_formal_forecast_once(self):
         self.capture("08:43:12",-100)
+        self.lock("08:45:16")
         cycle.write("taiex.json",{"verified":True,"rows":[{"date":FRI,"close":10000,"trade_value":100}]})
         now=at(MON,"13:35:22")
         self.clock.now.return_value=now

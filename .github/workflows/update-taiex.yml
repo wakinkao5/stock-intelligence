@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '5,20,32,38,43 0 * * 1-5' # Taipei 08:05–08:43: write true pre-cutoff snapshots.
-    - cron: '45 0 * * 1-5' # 08:45 cutoff; reconcile archived data only.
-    - cron: '7 1 * * 1-5' # 09:07 reconciliation (never uses post-08:45 inputs).
+    - cron: '34 0 * * 1-5' # Early start: archive and keep this same runner alive through 08:45.
+    - cron: '45 0 * * 1-5' # Secondary chance; only 08:45:00–08:45:59 may record a lock.
     - cron: '30,37,52 5 * * 1-5' # 13:30 close and official data retries.
     - cron: '7,37 6,7 * * 1-5'
     - cron: '45 8 * * 1-5'
@@ -14,7 +14,7 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Record verified market cycle
@@ -23,20 +23,36 @@ jobs:
         run: |
           case "$SCHEDULE" in
             '5,20,32,38,43 0 '*) mode=capture ;;
-            '45 0 '*|'7 1 '*) mode=lock ;;
+            '34 0 '*) mode=paired ;;
+            '45 0 '*) mode=lock ;;
             '') mode=auto ;;
             *) mode=close ;;
           esac
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard origin/main
-            python scripts/market_cycle.py "$mode" || exit 1
-            git add -A data
-            if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Record verified market cycle ($mode)"
-            if git push origin HEAD:main; then exit 0; fi
-            sleep 3
-          done
-          exit 1
+          record() {
+            local phase="$1" attempt
+            for attempt in 1 2 3; do
+              git fetch origin main || return 1
+              git reset --hard origin/main || return 1
+              python scripts/market_cycle.py "$phase" || return 1
+              git add -A data
+              if git diff --cached --quiet; then return 0; fi
+              git commit -m "Record verified market cycle ($phase)"
+              if git push origin HEAD:main; then return 0; fi
+              sleep 3
+            done
+            return 1
+          }
+          if [[ "$mode" == paired ]]; then
+            taipei_now="$(TZ=Asia/Taipei date +%H%M)"
+            if (( 10#$taipei_now < 750 || 10#$taipei_now > 845 )); then
+              echo "::warning::Taiwan premarket runner started outside intended window: $taipei_now"
+              exit 0
+            fi
+            record capture || exit 1
+            python scripts/market_cycle.py wait-lock || exit 1
+            record lock
+          else
+            record "$mode"
+          fi

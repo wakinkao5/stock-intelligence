@@ -17,6 +17,7 @@ on:
   schedule:
     - cron: '17 0 * * 1-5' # background refresh before the morning forecast, no notification
     - cron: '40 0 * * 1-5' # 08:40 Taipei
+    - cron: '24,29 1 * * 1-5' # 09:24/09:29: early delayed quote refresh; not an extra bulletin.
     - cron: '2 2 * * 1-5'  # 10:00 Taipei
     - cron: '2 5 * * 1-5'  # 13:00 Taipei
     - cron: '2 8 * * 1-5'  # 16:00 Taipei

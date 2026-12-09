@@ -260,6 +260,7 @@ def capture_forecast(now):
     day = now.date()
     cutoff = datetime.combine(day, LOCK, TZ)
     if not is_session(day) or not clock(7, 50) <= now.time() < LOCK:
+        print("Capture skipped: outside the actual Taiwan pre-cutoff window:", now.isoformat())
         return
     book = audit_book(day)
     if any(r["date"] == day.isoformat() for r in read("predictions.json")["rows"]):
@@ -271,6 +272,7 @@ def capture_forecast(now):
         return
     captured = datetime.now(TZ)
     if not draft or not now <= captured < cutoff:
+        print("Capture skipped: no eligible draft before cutoff:", captured.isoformat())
         return
     source_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     record = {**draft, "date": day.isoformat(), "kind": "morning",
@@ -280,6 +282,7 @@ def capture_forecast(now):
         book["morning"].append(record)
         book["morning"].sort(key=lambda r: r["captured_at"])
         save_audit(day, book)
+        print("Archived morning forecast:", captured.isoformat())
 
 
 def eligible_candidate(record, day):
@@ -313,7 +316,9 @@ def lock_forecast(now):
     """Reconcile the 08:45 cutoff using only a snapshot already saved by a prior run."""
     day = now.date()
     cutoff = datetime.combine(day, LOCK, TZ)
-    if now < cutoff or not is_session(day):
+    lock_window_end = cutoff + timedelta(minutes=1)
+    if not cutoff <= now < lock_window_end or not is_session(day):
+        print("Lock skipped: outside 08:45 Taipei execution window:", now.isoformat())
         return
     predictions = read("predictions.json")
     if any(r["date"] == day.isoformat() for r in predictions["rows"]):
@@ -323,7 +328,8 @@ def lock_forecast(now):
         print("No eligible pre-cutoff snapshot; do not backfill")
         return
     recorded = datetime.now(TZ)
-    if recorded.date() != day or recorded < now:
+    if not now <= recorded < lock_window_end:
+        print("Lock skipped: record was not saved in the 08:45 window:", recorded.isoformat())
         return
     forecast = {**chosen, "time": "08:45", "status": "locked",
                 "lock_rule": "archived-cutoff-v1", "on_time": True,
@@ -444,7 +450,6 @@ def publish_close(now):
         history.update(updated_at=datetime.now(TZ).isoformat(timespec="seconds"),
                        rows=[official[key] for key in sorted(official)])
         write("taiex.json", history)
-    lock_forecast(now)
     results = read("verification.json")
     predictions = {r["date"]: r for r in read("predictions.json")["rows"]}
     seen = {r["date"] for r in results["rows"]}
