@@ -1,4 +1,4 @@
-const shell = 'stock-intelligence.shell.v4.3.6';
+const shell = 'stock-intelligence.shell.v4.3.7';
 const mascot = new URL('./mascots.webp', self.registration.scope).href;
 const manifest = new URL('./manifest.webmanifest', self.registration.scope).href;
 const home = new URL('./index.html', self.registration.scope).href;
