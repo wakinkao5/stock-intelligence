@@ -1,6 +1,6 @@
 {
   "source": "TWSE official FMTQIK daily market statistics",
-  "updated_at": "2026-12-08T18:57:37+08:00",
+  "updated_at": "2026-12-09T10:39:33+00:00",
   "history_start": "2026-01-01",
   "verified": true,
   "quarter_start": "2026-10-01",
@@ -862,7 +862,7 @@
     },
     {
       "date": "2026-09-17",
-      "close": 46288.0,
+      "close": 46288,
       "trade_value": 866619179411
     },
     {
@@ -1139,6 +1139,12 @@
       "close": 38976.81,
       "trade_value": 629935291773,
       "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261208&type=IND"
+    },
+    {
+      "date": "2026-12-09",
+      "close": 38633.29,
+      "trade_value": 566731023392,
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=html"
     }
   ]
 }
