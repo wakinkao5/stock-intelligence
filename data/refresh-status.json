@@ -1,8 +1,12 @@
 {
-  "checked_at": "2026-12-09T04:49:53+08:00",
+  "checked_at": "2026-12-09T09:15:13+08:00",
   "slot": "背景",
-  "state": "success",
+  "state": "failed",
   "last_success_at": "2026-12-09T04:49:53+08:00",
   "alert": false,
-  "source_issues": {}
+  "source_issues": {
+    "NVDA": "error",
+    "TSM": "error"
+  },
+  "reason": "富果盤中行情未配置公開展示授權或憑證"
 }
