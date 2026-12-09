@@ -21,6 +21,7 @@ on:
     - cron: '2 2 * * 1-5'  # 10:00 Taipei
     - cron: '2 5 * * 1-5'  # 13:00 Taipei
     - cron: '2 8 * * 1-5'  # 16:00 Taipei
+    - cron: '51 0 * * 1-5' # 08:51: one private Telegram lock-status receipt.
     - cron: '50 0 * * 1-5' # only one recovery slot for each planned report
     - cron: '12 2 * * 1-5'
     - cron: '12 5 * * 1-5'
@@ -38,7 +39,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event.schedule != '51 0 * * 1-5'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -105,3 +106,23 @@ jobs:
           path: ${{ runner.temp }}/market-report.json
           if-no-files-found: warn
           retention-days: 30
+
+  lock-notice:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '51 0 * * 1-5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Send deduplicated private forecast status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          SLOT_RUN_CREATED="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)" || exit 1
+          export SLOT_RUN_CREATED
+          python scripts/stock_notifications.py lock-notice

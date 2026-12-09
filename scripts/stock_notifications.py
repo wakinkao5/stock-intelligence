@@ -319,10 +319,49 @@ def deliver(status):
         print("::warning::重試仍有重要資料缺漏，已依時段去重")
 
 
+def notify_lock(now, started):
+    """One private Telegram receipt; never creates or modifies a forecast."""
+    day = now.date()
+    if (started.date() != day or not market.is_session(day)
+            or not "08:49" <= now.strftime("%H:%M") <= "09:59"):
+        print("Lock notice skipped outside the original trading-day window")
+        return
+    if not os.getenv("TELEGRAM_BOT_TOKEN") or not os.getenv("TELEGRAM_CHAT_ID", "").isdecimal():
+        print("::warning::台股鎖定通知未發送：Telegram 尚未配置。")
+        return
+    cutoff = datetime.fromisoformat(f"{day.isoformat()}T08:45:00+08:00")
+    book = market.read("predictions.json")
+    record = next((row for row in book["rows"] if row.get("date") == day.isoformat()), None)
+    valid = False
+    if record and record.get("status") == "locked" and market.eligible_candidate(record, day):
+        try:
+            locked_at = datetime.fromisoformat(record["locked_at"])
+            valid = (datetime.fromisoformat(record["cutoff_at"]) == cutoff
+                     and cutoff <= locked_at < cutoff + timedelta(minutes=1))
+        except (KeyError, TypeError, ValueError):
+            pass
+    if valid:
+        synced = verify_pages("predictions.json", book)
+        title = "網站已鎖定" if synced else "已留存鎖定紀錄，網站尚待同步"
+        detail = (f"方向：{record['direction']}｜盤前留底 {record['captured_at'][11:19]} "
+                  f"｜實際鎖定 {record['locked_at'][11:19]}")
+    else:
+        title, detail = "未鎖定", "沒有 08:45 正式紀錄；不補登，不列入準確率。"
+    if reserve(f"lock receipt {day}"):
+        telegram_send(f"台股盤前鎖定｜{day}｜{title}\n{detail}\n{PAGES}#forecast-verification")
+        print("Telegram lock receipt delivered")
+    else:
+        print("Duplicate lock receipt suppressed")
+
+
 def main():
     path = Path(os.environ["RUNNER_TEMP"]) / "stock-notification.json"
     try:
-        if sys.argv[1] == "cycle":
+        if sys.argv[1] == "lock-notice":
+            now = datetime.now(market.TZ)
+            started = datetime.fromisoformat(os.environ["SLOT_RUN_CREATED"]).astimezone(market.TZ)
+            notify_lock(now, started)
+        elif sys.argv[1] == "cycle":
             try:
                 reporting_cycle(datetime.now(market.TZ))
             except (OSError, RuntimeError, KeyError, ValueError) as err:

@@ -10,6 +10,26 @@ import stock_notifications as notifications
 from update_intraday import delayed_series, refresh, save_intraday
 
 
+class LockReceiptTests(TestCase):
+    def test_notice_does_not_claim_a_late_lock_and_is_deduplicated(self):
+        now = datetime.fromisoformat("2026-12-09T08:53:00+08:00")
+        started = datetime.fromisoformat("2026-12-09T08:51:00+08:00")
+        record = {"date":"2026-12-09", "status":"locked", "direction":"偏空",
+                  "cutoff_at":"2026-12-09T08:45:00+08:00", "captured_at":"2026-12-09T08:42:00+08:00",
+                  "locked_at":"2026-12-09T08:46:00+08:00"}
+        with patch.dict("os.environ",{"TELEGRAM_CHAT_ID":"999","TELEGRAM_BOT_TOKEN":"mock"},clear=True), \
+             patch.object(market,"is_session",return_value=True), patch.object(market,"eligible_candidate",return_value=True), \
+             patch.object(market,"read",return_value={"rows":[record]}), patch.object(notifications,"reserve",side_effect=[True,False,True]), \
+             patch.object(notifications,"telegram_send") as send, patch.object(notifications,"verify_pages",return_value=True):
+            notifications.notify_lock(now,started)
+            notifications.notify_lock(now,started)
+            self.assertEqual(send.call_count,1)
+            self.assertIn("未鎖定",send.call_args.args[0])
+            record["locked_at"]="2026-12-09T08:45:12+08:00"
+            notifications.notify_lock(now,started)
+            self.assertIn("網站已鎖定",send.call_args.args[0])
+
+
 class PublicationTests(TestCase):
     def test_candles_require_correct_day_and_completed_delay(self):
         payload = {"symbol": "IX0001", "date": "2026-11-26", "data": [
