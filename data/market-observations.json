@@ -1,0 +1,14 @@
+{
+  "updated_at": "2026-12-10T10:55:00+08:00",
+  "rows": [
+    {
+      "date": "2026-12-10",
+      "observed_at": "2026-12-10T09:40:00+08:00",
+      "value": 39041.53,
+      "change": 408.24,
+      "change_pct": 1.06,
+      "source": "Sixdusts Research",
+      "source_url": "https://sixdusts.com/tw"
+    }
+  ]
+}
