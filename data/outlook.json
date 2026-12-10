@@ -1,25 +1,25 @@
 {
   "direction": "偏空",
-  "icon": "🌧️",
-  "reason": "；上一交易日收盤 38,880.12；台股近 5 日 -7.52%、近 10 日 -0.69%；臺指期日盤 +0.79%；當日夜盤日報尚缺",
+  "icon": "⛈️",
+  "reason": "NASDAQ -3.03%、費城半導體 -4.69%、NVIDIA -5.46%、台積電 ADR -5.03%；上一交易日收盤 38,880.12；台股近 5 日 -7.52%、近 10 日 -0.69%；臺指期日盤 +0.79%；臺指期夜盤 -3.27%",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-10",
   "base_close": 38880.12,
-  "estimated_close": 38507.31,
+  "estimated_close": 38330.71,
   "estimated_range": {
-    "low": 37806.19,
-    "high": 39208.43
+    "low": 37629.59,
+    "high": 39031.83
   },
-  "estimated_change": -372.81,
-  "estimated_change_pct": -0.96,
+  "estimated_change": -549.41,
+  "estimated_change_pct": -1.41,
   "completeness": {
     "twse_sessions": 11,
-    "us_count": 0,
+    "us_count": 4,
     "us_target": 4,
     "day_futures_available": true,
-    "overnight_available": false
+    "overnight_available": true
   },
   "inputs": {
     "twse": {
@@ -93,7 +93,64 @@
         }
       ]
     },
-    "us": [],
+    "us": [
+      {
+        "name": "NASDAQ",
+        "symbol": "^IXIC",
+        "date": "2026-12-10",
+        "close": 23334.3398,
+        "change": -729.041,
+        "change_pct": -3.03,
+        "exchange_timezone": "America/New_York",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10d&interval=1d",
+        "session_end": "2026-12-10T16:00:00-05:00",
+        "updated_at": "2026-12-11T05:27:18+08:00"
+      },
+      {
+        "name": "費城半導體",
+        "symbol": "^SOX",
+        "date": "2026-12-10",
+        "close": 8794.9453,
+        "change": -433.1943,
+        "change_pct": -4.69,
+        "exchange_timezone": "America/New_York",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
+        "session_end": "2026-12-10T16:00:00-05:00",
+        "updated_at": "2026-12-11T05:27:18+08:00"
+      },
+      {
+        "name": "NVIDIA",
+        "symbol": "NVDA",
+        "date": "2026-12-10",
+        "close": 125.57,
+        "change": -7.25,
+        "change_pct": -5.46,
+        "exchange_timezone": "America/New_York",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=10d&interval=1d",
+        "session_end": "2026-12-10T16:00:00-05:00",
+        "updated_at": "2026-12-11T05:27:18+08:00"
+      },
+      {
+        "name": "台積電 ADR",
+        "symbol": "TSM",
+        "date": "2026-12-10",
+        "close": 324.26,
+        "change": -17.17,
+        "change_pct": -5.03,
+        "exchange_timezone": "America/New_York",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
+        "session_end": "2026-12-10T16:00:00-05:00",
+        "updated_at": "2026-12-11T05:27:18+08:00"
+      }
+    ],
     "asia": [],
     "news": null,
     "day_futures": {
@@ -113,9 +170,25 @@
       "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F09",
       "updated_at": "2026-12-10T22:31:15+08:00"
     },
-    "night": null
+    "night": {
+      "symbol": "TX",
+      "contract": "202612",
+      "trade_date": "2026-12-11",
+      "session_start": "2026-12-10T15:00:00+08:00",
+      "session_end": "2026-12-11T05:00:00+08:00",
+      "last": 37695,
+      "change": -1273,
+      "change_pct": -3.27,
+      "reference_settlement": 38968,
+      "verified": true,
+      "source": "TAIFEX",
+      "quote_type": "official_after_hours_daily_report",
+      "source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=1",
+      "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F10",
+      "updated_at": "2026-12-11T05:27:19+08:00"
+    }
   },
   "date": "2026-12-11",
   "status": "provisional",
-  "generated_at": "2026-12-11T00:24:19+08:00"
+  "generated_at": "2026-12-11T05:27:22+08:00"
 }
