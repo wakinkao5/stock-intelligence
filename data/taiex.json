@@ -1149,7 +1149,8 @@
     {
       "date": "2026-12-10",
       "close": 38880.12,
-      "source": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?response=open_data"
+      "trade_value": 598400190457,
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json"
     }
   ]
 }
