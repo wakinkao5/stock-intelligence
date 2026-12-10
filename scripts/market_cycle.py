@@ -487,8 +487,11 @@ if __name__ == "__main__":
     now = datetime.now(TZ)
     if mode == "auto":
         mode = "capture" if now.time() < LOCK else "lock" if now.time() < clock(13, 30) else "close"
-    if mode in ("wait-capture", "wait-lock"):
-        wait_until(now, clock(8, 40) if mode == "wait-capture" else LOCK)
+    if mode == "session-today":
+        sys.exit(0 if is_session(now.date()) else 1)
+    waits = {"wait-capture": clock(8, 40), "wait-lock": LOCK, "wait-notice": clock(8, 51)}
+    if mode in waits:
+        wait_until(now, waits[mode])
     else:
         {"capture": capture_forecast, "lock": lock_forecast, "close": publish_close,
          "outlook": publish_outlook}[mode](now)

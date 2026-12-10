@@ -2,32 +2,35 @@ name: 台股盤前留底、08:45 截止與收盤驗證
 on:
   workflow_dispatch:
   schedule:
-    - cron: '5,20,32,38,43 0 * * 1-5' # Taipei 08:05–08:43: write true pre-cutoff snapshots.
-    - cron: '34 0 * * 1-5' # Early start: archive and keep this same runner alive through 08:45.
-    - cron: '45 0 * * 1-5' # Secondary chance; only 08:45:00–08:45:59 may record a lock.
-    - cron: '30,37,52 5 * * 1-5' # 13:30 close and official data retries.
+    # Default cron is UTC. Start early and wait inside the runner for Taiwan wall time.
+    - cron: '40 23 * * 0-4' # 07:40 Taipei, Sunday UTC = Monday Taipei.
+    - cron: '23,42 0 * * 1-5' # Independent chances before 08:45.
+    - cron: '30,37,52 5 * * 1-5'
     - cron: '7,37 6,7 * * 1-5'
     - cron: '45 8 * * 1-5'
 permissions:
   contents: write
+  actions: read
 jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 85
     steps:
       - uses: actions/checkout@v4
       - name: Record verified market cycle
-        env:
-          SCHEDULE: ${{ github.event.schedule }}
+        id: cycle
         run: |
-          case "$SCHEDULE" in
-            '5,20,32,38,43 0 '*) mode=capture ;;
-            '34 0 '*) mode=paired ;;
-            '45 0 '*) mode=lock ;;
-            '') mode=auto ;;
-            *) mode=close ;;
-          esac
+          now="$(TZ=Asia/Taipei date +%H%M)"
+          local_time=$((10#$now))
+          if (( local_time >= 735 && local_time <= 845 )); then
+            mode=premarket
+          elif (( local_time >= 1330 )); then
+            mode=close
+          else
+            echo "No capture, lock or verification due at Taipei $now."
+            exit 0
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           record() {
@@ -44,15 +47,27 @@ jobs:
             done
             return 1
           }
-          if [[ "$mode" == paired ]]; then
-            taipei_now="$(TZ=Asia/Taipei date +%H%M)"
-            if (( 10#$taipei_now < 750 || 10#$taipei_now > 845 )); then
-              echo "::warning::Taiwan premarket runner started outside intended window: $taipei_now"
-              exit 0
-            fi
-            record capture || exit 1
+          if [[ "$mode" == premarket ]]; then
+            # Calendar and the strict 08:45 window are checked again in Python.
+            if ! python scripts/market_cycle.py session-today; then exit 0; fi
+            python scripts/market_cycle.py wait-capture || exit 1
+            record capture || echo "::warning::New capture not saved; will try an existing valid snapshot"
             python scripts/market_cycle.py wait-lock || exit 1
-            record lock
+            record lock || exit 1
+            echo "premarket=true" >> "$GITHUB_OUTPUT"
           else
-            record "$mode"
+            record close
           fi
+      - name: Send existing deduplicated Telegram lock receipt
+        if: steps.cycle.outputs.premarket == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python scripts/market_cycle.py wait-notice
+          git fetch origin main
+          git reset --hard origin/main
+          SLOT_RUN_CREATED="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)" || exit 1
+          export SLOT_RUN_CREATED
+          python scripts/stock_notifications.py lock-notice
