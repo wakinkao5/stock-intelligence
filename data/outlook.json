@@ -1,22 +1,22 @@
 {
   "direction": "偏空",
   "icon": "⛈️",
-  "reason": "NASDAQ -3.03%、費城半導體 -4.69%、NVIDIA -5.46%、台積電 ADR -5.03%；上一交易日收盤 36,814.39；台股近 5 日 -10.13%、近 10 日 -6.34%；臺指期日盤 -6.19%；當日夜盤日報尚缺；亞股 日經 225 2026-12-10 +0.77%、韓國 KOSPI 2026-12-10 +1.71%、香港恆生指數 2026-12-11 -0.88%",
+  "reason": "；上一交易日收盤 36,814.39；台股近 5 日 -10.13%、近 10 日 -6.34%；臺指期日盤 -6.19%；當日夜盤日報尚缺；亞股 日經 225 2026-12-10 +0.77%、韓國 KOSPI 2026-12-10 +1.71%",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-11",
   "base_close": 36814.39,
-  "estimated_close": 36075.49,
+  "estimated_close": 36137.01,
   "estimated_range": {
-    "low": 35230.71,
-    "high": 36920.27
+    "low": 35292.23,
+    "high": 36981.79
   },
-  "estimated_change": -738.9,
-  "estimated_change_pct": -2.01,
+  "estimated_change": -677.38,
+  "estimated_change_pct": -1.84,
   "completeness": {
     "twse_sessions": 11,
-    "us_count": 4,
+    "us_count": 0,
     "us_target": 4,
     "day_futures_available": true,
     "overnight_available": false
@@ -93,64 +93,7 @@
         }
       ]
     },
-    "us": [
-      {
-        "name": "NASDAQ",
-        "symbol": "^IXIC",
-        "date": "2026-12-10",
-        "close": 23334.3398,
-        "change": -729.041,
-        "change_pct": -3.03,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10d&interval=1d",
-        "session_end": "2026-12-10T16:00:00-05:00",
-        "updated_at": "2026-12-11T05:27:18+08:00"
-      },
-      {
-        "name": "費城半導體",
-        "symbol": "^SOX",
-        "date": "2026-12-10",
-        "close": 8794.9502,
-        "change": -433.1895,
-        "change_pct": -4.69,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
-        "session_end": "2026-12-10T16:00:00-05:00",
-        "updated_at": "2026-12-11T23:12:08+08:00"
-      },
-      {
-        "name": "NVIDIA",
-        "symbol": "NVDA",
-        "date": "2026-12-10",
-        "close": 125.57,
-        "change": -7.25,
-        "change_pct": -5.46,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=10d&interval=1d",
-        "session_end": "2026-12-10T16:00:00-05:00",
-        "updated_at": "2026-12-11T05:27:18+08:00"
-      },
-      {
-        "name": "台積電 ADR",
-        "symbol": "TSM",
-        "date": "2026-12-10",
-        "close": 324.26,
-        "change": -17.17,
-        "change_pct": -5.03,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
-        "session_end": "2026-12-10T16:00:00-05:00",
-        "updated_at": "2026-12-11T05:27:18+08:00"
-      }
-    ],
+    "us": [],
     "asia": [
       {
         "name": "日經 225",
@@ -179,20 +122,6 @@
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
         "session_end": "2026-12-10T15:00:00+09:00",
         "updated_at": "2026-12-10T22:31:14+08:00"
-      },
-      {
-        "name": "香港恆生指數",
-        "symbol": "^HSI",
-        "date": "2026-12-11",
-        "close": 22227.4102,
-        "change": -197.0195,
-        "change_pct": -0.88,
-        "exchange_timezone": "Asia/Hong_Kong",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
-        "session_end": "2026-12-11T16:10:00+08:00",
-        "updated_at": "2026-12-11T23:12:08+08:00"
       }
     ],
     "news": null,
@@ -217,5 +146,5 @@
   },
   "date": "2026-12-14",
   "status": "provisional",
-  "generated_at": "2026-12-11T23:12:15+08:00"
+  "generated_at": "2026-12-12T00:34:24+08:00"
 }
