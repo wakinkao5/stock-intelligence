@@ -735,10 +735,17 @@ function renderTaiwanChart(rows,now,feed=null,checkpoints=marketCache.get('marke
    const time=observed.observed_at.slice(11,16);
    if(!known.has(time))known.set(time,{time,value:observed.value});
   }
+  const archived=checkpoints?.rows?.find(row=>row.date===day);
+  const daily=archived?.daily_range;
+  const hasOfficialRange=now>=new Date(day+'T13:30:00+08:00')&&Date.parse(archived?.available_at)<=now.getTime()&&
+   daily?.source==='https://www.twse.com.tw/zh/indices/taiex/mi-5min-hist.html'&&
+   Number.isFinite(daily.high)&&Number.isFinite(daily.low)&&daily.low>0&&daily.high>=daily.low&&
+   [...known.values()].every(p=>p.value>=daily.low&&p.value<=daily.high);
   if(!renderSampledChart(svg,day,reference,[...known.values()],label,observed?'證交所時點／盤中參考':'證交所已核對時點')){
    label(day+' 分時資料尚未取得',310,87,'middle');
    document.getElementById('chart-source').textContent='等待可公開展示的分時資料';
   }
+  if(hasOfficialRange)renderChartExtrema([daily],true);
   return;
  }
  const tick=row=>Number(row.at.slice(11,13))*60+Number(row.at.slice(14,16))-9*60+Number(row.at.slice(17,19))/60;
