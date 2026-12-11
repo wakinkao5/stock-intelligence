@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-11",
+  "slot": "08:40",
+  "executed_at": "2026-12-11T08:58:10+08:00",
+  "kind": "前一交易日正式收盤",
+  "quotes": [
+    {
+      "symbol": "TAIEX",
+      "value": 38880.12,
+      "change_pct": 0.64,
+      "quote_at": "2026-12-10T13:30:00+08:00",
+      "source": "臺灣證券交易所正式收盤"
+    },
+    {
+      "symbol": "TPEX",
+      "value": 310.27,
+      "change_pct": 2.69,
+      "quote_at": "2026-12-10T13:30:00+08:00",
+      "source": "櫃買中心正式收盤"
+    },
+    {
+      "symbol": "2330",
+      "value": 2110.0,
+      "change_pct": 0.0,
+      "quote_at": "2026-12-10T13:30:00+08:00",
+      "source": "證交所正式收盤"
+    }
+  ],
+  "international": [
+    {
+      "name": "NASDAQ",
+      "date": "2026-12-10",
+      "change_pct": -3.03
+    },
+    {
+      "name": "費城半導體",
+      "date": "2026-12-10",
+      "change_pct": -4.69
+    },
+    {
+      "name": "NVIDIA",
+      "date": "2026-12-10",
+      "change_pct": -5.46
+    },
+    {
+      "name": "台積電 ADR",
+      "date": "2026-12-10",
+      "change_pct": -5.03
+    }
+  ],
+  "observation": null,
+  "forecast": {
+    "direction": "偏多",
+    "estimated_close": 39180.1,
+    "estimated_range": {
+      "low": 38478.98,
+      "high": 39881.22
+    },
+    "estimated_change_pct": 0.77,
+    "status": "盤前暫定"
+  },
+  "verification": "等待正式收盤"
+}
