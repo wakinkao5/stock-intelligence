@@ -1,36 +1,30 @@
 {
   "direction": "偏空",
   "icon": "⛈️",
-  "reason": "NASDAQ -3.03%、費城半導體 -4.69%、NVIDIA -5.46%、台積電 ADR -5.03%；上一交易日收盤 38,880.12；台股近 5 日 -7.52%、近 10 日 -0.69%；臺指期日盤 +0.79%；臺指期夜盤 -3.27%",
+  "reason": "NASDAQ -3.03%、費城半導體 -4.69%、NVIDIA -5.46%、台積電 ADR -5.03%；上一交易日收盤 36,814.39；台股近 5 日 -10.13%、近 10 日 -6.34%；前一交易日日盤報表尚缺；當日夜盤日報尚缺",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
-  "base_date": "2026-12-10",
-  "base_close": 38880.12,
-  "estimated_close": 38330.71,
+  "base_date": "2026-12-11",
+  "base_close": 36814.39,
+  "estimated_close": 35994.1,
   "estimated_range": {
-    "low": 37629.59,
-    "high": 39031.83
+    "low": 35149.32,
+    "high": 36838.88
   },
-  "estimated_change": -549.41,
-  "estimated_change_pct": -1.41,
+  "estimated_change": -820.29,
+  "estimated_change_pct": -2.23,
   "completeness": {
     "twse_sessions": 11,
     "us_count": 4,
     "us_target": 4,
-    "day_futures_available": true,
-    "overnight_available": true
+    "day_futures_available": false,
+    "overnight_available": false
   },
   "inputs": {
     "twse": {
       "source": "TWSE official FMTQIK daily market statistics",
       "rows": [
-        {
-          "date": "2026-11-26",
-          "close": 39151.81,
-          "trade_value": 837652988083,
-          "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261126&type=IND"
-        },
         {
           "date": "2026-11-27",
           "close": 39308.08,
@@ -90,6 +84,12 @@
           "close": 38880.12,
           "trade_value": 598400190457,
           "source": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json"
+        },
+        {
+          "date": "2026-12-11",
+          "close": 36814.39,
+          "trade_value": null,
+          "source": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?response=html"
         }
       ]
     },
@@ -153,42 +153,10 @@
     ],
     "asia": [],
     "news": null,
-    "day_futures": {
-      "symbol": "TX",
-      "contract": "202612",
-      "trade_date": "2026-12-10",
-      "session_start": "2026-12-10T08:45:00+08:00",
-      "session_end": "2026-12-10T13:45:00+08:00",
-      "last": 38930,
-      "change": 306,
-      "change_pct": 0.79,
-      "reference_settlement": 38624,
-      "verified": true,
-      "source": "TAIFEX",
-      "quote_type": "official_regular_daily_report",
-      "source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX",
-      "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F09",
-      "updated_at": "2026-12-10T22:31:15+08:00"
-    },
-    "night": {
-      "symbol": "TX",
-      "contract": "202612",
-      "trade_date": "2026-12-11",
-      "session_start": "2026-12-10T15:00:00+08:00",
-      "session_end": "2026-12-11T05:00:00+08:00",
-      "last": 37695,
-      "change": -1273,
-      "change_pct": -3.27,
-      "reference_settlement": 38968,
-      "verified": true,
-      "source": "TAIFEX",
-      "quote_type": "official_after_hours_daily_report",
-      "source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=1",
-      "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F10",
-      "updated_at": "2026-12-11T05:27:19+08:00"
-    }
+    "day_futures": null,
+    "night": null
   },
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "status": "provisional",
-  "generated_at": "2026-12-11T05:27:22+08:00"
+  "generated_at": "2026-12-11T20:18:38+08:00"
 }

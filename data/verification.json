@@ -172,6 +172,20 @@
       "source": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
       "status": "unlocked",
       "lock_status": "missed"
+    },
+    {
+      "date": "2026-12-11",
+      "close": 36814.39,
+      "previous": {
+        "date": "2026-12-10",
+        "close": 38880.12,
+        "trade_value": 598400190457,
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json"
+      },
+      "change_pct": -5.313075165405868,
+      "source": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?response=html",
+      "status": "unlocked",
+      "lock_status": "missed"
     }
   ],
   "stats": {
@@ -180,7 +194,7 @@
     "valid": 1,
     "correct": 0,
     "incorrect": 1,
-    "unlocked": 11,
+    "unlocked": 12,
     "late": 0,
     "overall": 0.0,
     "last5": 0.0,
