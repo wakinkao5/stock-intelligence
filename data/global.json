@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T05:43:08+08:00",
+  "updated_at": "2026-12-12T09:02:50+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -168,6 +168,8 @@
     }
   ],
   "source_errors": {
+    "NVDA": "兩個來源都尚未提供 2026-12-11 美股正式收盤",
+    "TSM": "兩個來源都尚未提供 2026-12-11 美股正式收盤",
     "^HSI": "來源回傳較舊的 2026-12-10，保留 2026-12-11 行情"
   }
 }
