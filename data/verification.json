@@ -186,6 +186,20 @@
       "source": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?response=html",
       "status": "unlocked",
       "lock_status": "missed"
+    },
+    {
+      "date": "2026-12-14",
+      "close": 37028.17,
+      "previous": {
+        "date": "2026-12-11",
+        "close": 36814.39,
+        "trade_value": null,
+        "source": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?response=html"
+      },
+      "change_pct": 0.5806968416426295,
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261214&type=IND",
+      "status": "unlocked",
+      "lock_status": "missed"
     }
   ],
   "stats": {
@@ -194,7 +208,7 @@
     "valid": 1,
     "correct": 0,
     "incorrect": 1,
-    "unlocked": 12,
+    "unlocked": 13,
     "late": 0,
     "overall": 0.0,
     "last5": 0.0,
