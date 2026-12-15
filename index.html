@@ -406,14 +406,23 @@ function closingMetric(close){
  return {value:marketNumber.format(close.value),note:'官方收盤'+(Number.isFinite(pct)?' '+fmtPct(pct):''),
   tone:pct<0?'report-below':pct>0?'report-above':''};
 }
+function reportIsIntraday(slot){
+ return slot==='10:00'||slot==='13:00';
+}
+function reportHasSameDayIndex(report,slot){
+ if(!report)return false;
+ return report.quotes.some(quote=>quote.symbol==='TAIEX'&&Number.isFinite(quote.value)&&quote.value>0&&
+   (!reportIsIntraday(slot)||(Number.isFinite(Date.parse(quote.quote_at))&&taipeiDate(new Date(quote.quote_at))===report.date)));
+}
 function reportMetric(report, slot){
  if(!report)return {value:'未產出',note:'',tone:''};
  const forecast=report.forecast;
  if(slot==='08:40'&&Number.isFinite(forecast?.estimated_close)&&forecast.estimated_close>0){
   return {value:marketNumber.format(forecast.estimated_close),note:'估計點數',tone:''};
  }
- const quote=report.quotes.find(row=>row.symbol==='TAIEX'&&Number.isFinite(row.value)&&row.value>0);
- if(!quote)return {value:'無行情',note:'有速報',tone:''};
+ const quote=report.quotes.find(row=>row.symbol==='TAIEX'&&Number.isFinite(row.value)&&row.value>0&&
+  (!reportIsIntraday(slot)||(Number.isFinite(Date.parse(row.quote_at))&&taipeiDate(new Date(row.quote_at))===report.date)));
+ if(!quote)return reportIsIntraday(slot)?{value:'待核對',note:'無當日行情',tone:''}:{value:'無行情',note:'有速報',tone:''};
  const prior=taipeiDate(new Date(quote.quote_at))!==report.date;
  const pct=Number.isFinite(quote.change_pct)?fmtPct(quote.change_pct):'';
  return {value:marketNumber.format(quote.value),note:prior?('昨收'+(pct?' '+pct:'')):pct,
@@ -422,9 +431,11 @@ function reportMetric(report, slot){
 function renderReportTimeline(day){
  [...timeline.children].forEach((button,i)=>{
   const slot=reports[i].time, report=officialReports.find(row=>row.slot===slot), original=chatOriginalReports[slot];
-  const fallback=supplementalReports[slot]&&(slot==='08:40'||!report)?supplementalReports[slot]:null;
+  const sameDay=reportHasSameDayIndex(report,slot);
+  const fallback=supplementalReports[slot]&&(slot==='08:40'||!report||(reportIsIntraday(slot)&&!sameDay))?supplementalReports[slot]:null;
   const supplemental=slot==='16:00'&&!report&&closingReference;
-  const metric=fallback?supplementalMetric(fallback):supplemental?closingMetric(supplemental):!report&&original?{value:'有原稿',note:'',tone:''}:reportMetric(report,slot);
+  const metric=fallback?supplementalMetric(fallback):supplemental?closingMetric(supplemental):
+   original&&(!report||(reportIsIntraday(slot)&&!sameDay))?{value:'有原稿',note:'',tone:''}:reportMetric(report,slot);
   const value=button.querySelector('.wx'), note=button.querySelector('.report-meta');
   value.textContent=!report&&!supplemental&&!fallback&&!original&&day===taipeiDate()&&Date.now()<new Date(day+'T'+slot+':00+08:00').getTime()?'未到時段':metric.value;
   note.textContent=[metric.note,original?'原稿 '+original.published_at.slice(11,16):''].filter(Boolean).join('｜');
@@ -465,10 +476,18 @@ function showReport(i){
   }
   return;
  }
+ if(reportIsIntraday(slot.time)&&!reportHasSameDayIndex(report,slot.time)){
+  const fallback=supplementalReports[slot.time];
+  if(fallback)showSupplementalReport(fallback,detail);
+  else detail.append(textNode('div','尚無當日可核對的盤中行情。','small'));
+ }
  for(const quote of report.quotes){
+  const quoteDate=Number.isFinite(Date.parse(quote.quote_at))?taipeiDate(new Date(quote.quote_at)):null;
+  if(!quoteDate)continue;
+  const prior=quoteDate!==report.date;
   const name={TAIEX:'加權指數',TPEX:'上櫃指數','2330':'台積電'}[quote.symbol]??quote.symbol;
-  detail.append(textNode('div',name+' '+marketNumber.format(quote.value)+'（'+fmtPct(quote.change_pct)+'）｜'+
-   taipeiTime(quote.quote_at)+' '+quote.source,quoteColor(quote.change_pct)));
+  detail.append(textNode('div',(prior?'前日參考｜':'')+name+' '+marketNumber.format(quote.value)+'（'+fmtPct(quote.change_pct)+'）｜'+
+   (prior?quoteDate+' ':'')+taipeiTime(quote.quote_at)+' '+quote.source,prior?'muted':quoteColor(quote.change_pct)));
  }
  const overseas=(report.international??[]).map(row=>row.name+' '+row.date+' '+fmtPct(row.change_pct)).join('、');
  detail.append(textNode('div','國際｜'+(overseas||'尚無可核對的最新收盤')));

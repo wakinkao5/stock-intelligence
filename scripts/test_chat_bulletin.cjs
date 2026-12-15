@@ -19,7 +19,7 @@ const document={getElementById(k){if(!nodes.has(k))nodes.set(k,element());return
 const context=vm.createContext({document,console,Date,rows,testNow:now,
  repositoryData:'raw/',
  textNode:(tag,text,cls)=>Object.assign(element(),{tag,textContent:text,className:cls}),
- priorSession:()=> '2026-12-11',taipeiDate:()=>day, marketNumber:new Intl.NumberFormat('zh-TW'), fmtPct:x=>x, quoteColor:()=>'', outlookWeather:()=>'☁️',
+ priorSession:()=> '2026-12-11',taipeiTime:()=>'13:30',taipeiDate:(x)=>x?new Date(+x+8*3600*1000).toISOString().slice(0,10):day, marketNumber:new Intl.NumberFormat('zh-TW'), fmtPct:x=>x, quoteColor:()=>'', outlookWeather:()=>'☁️',
  fetchJson:async(url)=>{const match=url.match(/chat-reports\/2026-12-(14|15)-(\d{4}).json$/);if(!match)throw Error('no official report');return rows.find(x=>x.slot.replace(':','')===match[2]);},
  marketFile:async()=>({data:{rows:[]}})});
 (async()=>{
@@ -42,5 +42,22 @@ const context=vm.createContext({document,console,Date,rows,testNow:now,
  nodes.get('timeline').children[0].onclick();
  assert.equal(nodes.get('report-detail').children.length,0);
  assert.equal(nodes.get('report-title').textContent,'尚無正式速報');
- console.log('4 actual homepage slot controls, late cutoff, markup rejection, missing/stale report passed');
+ const stale={date:day,slot:'13:00',executed_at:day+'T13:21:32+08:00',kind:'僅列前一交易日正式收盤',quotes:[
+  {symbol:'TAIEX',value:36814.39,change_pct:-5.31,quote_at:'2026-12-11T13:30:00+08:00',source:'正式收盤'}],
+  forecast:{status:'未鎖定'},verification:'等待正式收盤'};
+ context.stale=stale;
+ await vm.runInContext("officialReports=[stale]; chatOriginalReports={}; supplementalReports={}; renderReportTimeline(stale.date);showReport(2)",context);
+ const tile=nodes.get('timeline').children[2];
+ assert.equal(tile.querySelector('.wx').textContent,'待核對');
+ assert.equal(tile.querySelector('.report-meta').textContent,'無當日行情');
+ assert.match(nodes.get('report-detail').children[1].textContent,/前日參考.*2026-12-11/);
+ await vm.runInContext("chatOriginalReports={'13:00':rows[2]};renderReportTimeline(stale.date);showReport(2)",context);
+ assert.equal(tile.querySelector('.wx').textContent,'有原稿');
+ assert.equal(nodes.get('report-title').textContent,rows[2].headline);
+ const dated={...stale,quotes:[{...stale.quotes[0],quote_at:day+'T13:00:00+08:00',value:37000}]};
+ context.dated=dated;
+ await vm.runInContext("officialReports=[dated];renderReportTimeline(stale.date);showReport(2)",context);
+ assert.equal(tile.querySelector('.wx').textContent,'37,000');
+ assert.equal(nodes.get('report-detail').children.some(n=>(n.textContent||'').includes('前日參考')),false);
+ console.log('4 homepage slots, cutoff, unsafe/stale originals, dated prior close and same-day slot quote passed');
 })().catch(err=>{console.error(err);process.exitCode=1});
