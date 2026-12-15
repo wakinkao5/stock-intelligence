@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T05:14:29+08:00",
+  "updated_at": "2026-12-16T05:35:34+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -48,15 +48,15 @@
       "name": "台積電 ADR",
       "symbol": "TSM",
       "date": "2026-12-15",
-      "close": 317.39,
-      "change": -5.81,
-      "change_pct": -1.8,
+      "close": 317.41,
+      "change": -5.79,
+      "change_pct": -1.79,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
       "session_end": "2026-12-15T16:00:00-05:00",
-      "updated_at": "2026-12-16T05:14:29+08:00"
+      "updated_at": "2026-12-16T05:35:34+08:00"
     },
     {
       "name": "日經 225",
