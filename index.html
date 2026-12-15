@@ -246,7 +246,7 @@ header .wrap{padding-top:19px;padding-bottom:19px}
   <button class="action" value="later" autofocus>稍後更新</button>
  </form>
 </dialog>
-<section id="home"><div class="grid"><article class="card cash-card"><div class="cardhead"><h2>台灣加權指數</h2><span class="pill" id="index-source">等待資料</span></div><div class="index-forecast-row"><div class="index-quote"><div class="index" id="index-value">—</div><div id="index-change" class="muted"><b>等待收盤資料</b></div></div></div><div id="prior-close-reference" class="small muted" hidden></div><a id="cash-observation-source" class="small" target="_blank" rel="noopener noreferrer" hidden>查看盤中參考來源</a> <a id="cash-market-official" class="small" href="https://mis.twse.com.tw/" target="_blank" rel="noopener noreferrer" hidden>證交所即時大盤（外部）</a><div class="chart-shell"><div id="chart-checkpoints" class="checkpoint-grid" aria-live="polite"></div><svg class="trend" id="close-chart" viewBox="0 0 600 170" preserveAspectRatio="xMidYMid meet" role="img" aria-label="加權指數分時走勢圖"><text x="18" y="85" fill="#718096">分時資料尚未載入</text></svg><div class="chart-extrema" id="chart-metrics"></div><div class="small muted" id="chart-source"></div><a class="small" id="official-chart" href="https://www.twse.com.tw/zh/indices/taiex/mi-5min-indices.html">證交所盤後分時報表</a></div><div class="metrics home-key-metrics"><div class="metric"><span class="muted small">最近交易日</span><strong id="latest-date">—</strong></div><div class="metric" id="trade-value-box"><span class="muted small">上市成交值</span><strong id="trade-value">資料同步中</strong></div></div></article>
+<section id="home"><div class="grid"><article class="card cash-card"><div class="cardhead"><h2>台灣加權指數</h2><span class="pill" id="index-source">等待資料</span></div><div class="index-forecast-row"><div class="index-quote"><div class="index" id="index-value">—</div><div id="index-change" class="muted"><b>等待收盤資料</b></div></div></div><div id="prior-close-reference" class="small muted" hidden></div><a id="cash-observation-source" class="small" target="_blank" rel="noopener noreferrer" hidden>查看盤中參考來源</a> <a id="cash-market-official" class="small" href="https://mis.twse.com.tw/" target="_blank" rel="noopener noreferrer" hidden>證交所即時大盤（外部）</a><div class="chart-shell"><div id="chart-checkpoints" class="checkpoint-grid" aria-live="polite"></div><svg class="trend" id="close-chart" viewBox="0 0 600 170" preserveAspectRatio="xMidYMid meet" role="img" aria-label="加權指數分時走勢圖"><text x="18" y="85" fill="#718096">分時資料尚未載入</text></svg><div class="chart-extrema" id="chart-metrics"></div><div class="small muted" id="chart-source"></div><a class="small" href="https://mis.twse.com.tw/" target="_blank" rel="noopener noreferrer">證交所即時大盤（外部）</a> ・ <a class="small" id="official-chart" href="https://www.twse.com.tw/zh/indices/taiex/mi-5min-indices.html" target="_blank" rel="noopener noreferrer">證交所盤後分時報表</a> ・ <a class="small" href="https://data.gov.tw/dataset/11755" target="_blank" rel="noopener noreferrer">日 OHLC：證交所開放資料</a></div><div class="metrics home-key-metrics"><div class="metric"><span class="muted small">最近交易日</span><strong id="latest-date">—</strong></div><div class="metric" id="trade-value-box"><span class="muted small">上市成交值</span><strong id="trade-value">資料同步中</strong></div></div></article>
 <article class="card etf-entry"><div class="cardhead"><h2>ETF 並排比較</h2></div><p>選一檔當基準，再放入自己選的 ETF 或由系統推薦。</p><button type="button" class="action primary" id="open-etf">開始比較 ETF</button></article><article class="card forecast-panel"><div class="cardhead"><h2>大盤預測與股市氣象</h2></div><div class="forecast-primary" id="forecast-chip"><span class="forecast-card-head"><span class="forecast-card-title" id="forecast-day">隔日預測</span><span class="forecast-card-state" id="forecast-state">待研判</span></span><span class="forecast-card-main"><span class="wxicon" id="forecast-icon">☁️</span><span class="forecast-card-direction" id="forecast-label">待研判</span></span><span class="forecast-card-update" id="forecast-estimate"></span><span class="forecast-prob" id="forecast-prob">機率尚未校準</span><span class="forecast-card-update" id="forecast-updated">評估依據：等待資料</span><div class="forecast-expanded"><div class="forecast-info" id="forecast-info"><p>等待台股收盤與國際行情資料。</p></div></div></div></article>
 <article class="card sessions-card"><div class="cardhead"><h2>台灣日盤與夜盤</h2></div><div id="taiwan-sessions"></div></article>
 <article class="card us-card"><div class="cardhead"><h2>美國股市</h2></div><div id="us-quotes"></div></article>
@@ -313,6 +313,31 @@ header .wrap{padding-top:19px;padding-bottom:19px}
 const reports=[{time:'08:40',name:'盤前'},{time:'10:00',name:'早盤'},{time:'13:00',name:'尾盤'},{time:'16:00',name:'盤後'}];
 const timeline=document.getElementById('timeline');reports.forEach((r,i)=>{const b=document.createElement('button');b.innerHTML=`<div class="time">${r.time}</div><div class="small">${r.name}</div><div class="wx">查詢中</div><div class="report-meta"></div>`;b.onclick=()=>{[...timeline.children].forEach(node=>delete node.dataset.userSelected);b.dataset.userSelected='1';showReport(i);};timeline.append(b)});
 let officialReports=[];
+let chatOriginalReports={};
+function validChatOriginal(row,day,slot,now){
+ if(!row||row.date!==day||row.slot!==slot.time||row.source!=='ChatGPT 原始速報')return false;
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?\+08:00$/.test(row.published_at)||row.published_at.slice(0,10)!==day)return false;
+ const nominal=Date.parse(day+'T'+slot.time+':00+08:00');
+ const published=Date.parse(row.published_at);
+ const next=reports[reports.indexOf(slot)+1]?.time;
+ if(!Number.isFinite(published)||nominal>now.getTime()||published>now.getTime()||published<nominal-600000||
+    (next&&published>=Date.parse(day+'T'+next+':00+08:00')))return false;
+ const title=row.headline?.match?.(/^台股(盤前|早盤|尾盤|盤後|收盤)速報[｜|]\s*(\d{1,2})\/(\d{1,2})(?:[（(][一二三四五六日][）)])?\s*(\d{2}:\d{2})$/);
+ if(!title||!(title[1]===slot.name||(slot.time==='16:00'&&title[1]==='收盤'))||
+    Number(title[2])!==Number(day.slice(5,7))||Number(title[3])!==Number(day.slice(8,10))||title[4]!==slot.time)return false;
+ return [['headline',140],['excerpt',1600],['source_note',260]].every(([k,n])=>typeof row[k]==='string'&&
+  row[k].trim()&&row[k].length<=n&&!/[<>\uE000-\uF8FF]|https?:\/\/|chatgpt\.com/i.test(row[k]));
+}
+function appendChatOriginal(row,detail){
+ const box=document.createElement('div');box.className='market-chat-original';box.style.marginBottom='10px';
+ const late=row.slot==='08:40'&&Date.parse(row.published_at)>=Date.parse(row.date+'T08:45:00+08:00');
+ box.append(textNode('strong','ChatGPT 原始速報｜公開摘錄'));
+ box.append(textNode('div','實際發布 '+row.published_at.slice(11,19)+(late?'｜晚於 08:45，不計入預測成績':''),'small muted'));
+ const copy=textNode('div',row.excerpt);copy.style.whiteSpace='pre-line';box.append(copy);
+ box.append(textNode('div',row.source_note,'small muted'));
+ detail.append(box);
+}
+
 let closingReference=null;
 let supplementalReports={};
 const twseSampleSource='https://www.twse.com.tw/zh/indices/taiex/mi-5min-indices.html';
@@ -396,19 +421,20 @@ function reportMetric(report, slot){
 }
 function renderReportTimeline(day){
  [...timeline.children].forEach((button,i)=>{
-  const slot=reports[i].time, report=officialReports.find(row=>row.slot===slot);
+  const slot=reports[i].time, report=officialReports.find(row=>row.slot===slot), original=chatOriginalReports[slot];
   const fallback=supplementalReports[slot]&&(slot==='08:40'||!report)?supplementalReports[slot]:null;
   const supplemental=slot==='16:00'&&!report&&closingReference;
-  const metric=fallback?supplementalMetric(fallback):supplemental?closingMetric(supplemental):reportMetric(report,slot);
+  const metric=fallback?supplementalMetric(fallback):supplemental?closingMetric(supplemental):!report&&original?{value:'有原稿',note:'',tone:''}:reportMetric(report,slot);
   const value=button.querySelector('.wx'), note=button.querySelector('.report-meta');
-  value.textContent=!report&&!supplemental&&!fallback&&day===taipeiDate()&&Date.now()<new Date(day+'T'+slot+':00+08:00').getTime()?'未到時段':metric.value;
-  note.textContent=metric.note;
+  value.textContent=!report&&!supplemental&&!fallback&&!original&&day===taipeiDate()&&Date.now()<new Date(day+'T'+slot+':00+08:00').getTime()?'未到時段':metric.value;
+  note.textContent=[metric.note,original?'原稿 '+original.published_at.slice(11,16):''].filter(Boolean).join('｜');
   value.className='wx'+(metric.tone?' '+metric.tone:'');
  });
 }
 function showReport(i){
  const slot=reports[i];
  const report=officialReports.find(row=>row.slot===slot.time);
+ const original=chatOriginalReports[slot.time];
  document.querySelectorAll('#timeline button').forEach((button,j)=>button.classList.toggle('active',i===j));
  const headline=document.getElementById('report-emoji');
  const pinned=slot.time==='08:40'?supplementalReports[slot.time]:null;
@@ -420,6 +446,11 @@ function showReport(i){
  document.getElementById('report-desc').textContent=report?'實際執行 '+taipeiTime(report.executed_at):'尚無此時段的可核對紀錄';
  const detail=document.getElementById('report-detail');
  detail.replaceChildren();
+ if(original){
+  appendChatOriginal(original,detail);
+  document.getElementById('report-title').textContent=original.headline;
+  document.getElementById('report-desc').textContent=original.date+'｜原稿摘錄與行情參考分開顯示';
+ }
  if(pinned){showSupplementalReport(pinned,detail);return;}
  if(!report){
   const fallback=supplementalReports[slot.time];
@@ -427,7 +458,7 @@ function showReport(i){
   if(slot.time==='16:00'&&closingReference){
    const close=closingReference;
    document.getElementById('report-title').textContent=close.date+'｜證交所正式收盤';
-   document.getElementById('report-desc').textContent='當日收盤資料已取得；16:00 排程速報未產出。';
+   document.getElementById('report-desc').textContent=original?'官方收盤與 ChatGPT 原稿分開列示。':'當日收盤資料已取得；16:00 原稿尚未同步。';
    const pct=close.changePct;
    detail.append(textNode('div','加權指數 '+marketNumber.format(close.value)+' 點'+
     (Number.isFinite(pct)?'（'+fmtPct(pct)+'）':''),quoteColor(pct)));
@@ -459,7 +490,14 @@ async function loadReports(day,rows,now,observations,checkpoints) {
  });
  const chat=marketFile('chat-forecast-history.json',d=>Array.isArray(d.rows),d=>String(d.updated_at??''),d=>JSON.stringify(d.rows))
    .then(result=>result.data).catch(()=>null);
- const [checked,book]=await Promise.all([Promise.allSettled(checks),chat]);
+ const originals=reports.map(async slot=>{
+  if(now.getTime()<Date.parse(day+'T'+slot.time+':00+08:00'))return null;
+  const file='chat-reports/'+day+'-'+slot.time.replace(':','')+'.json';
+  const row=await fetchJson('./data/'+file).catch(()=>null);
+  return validChatOriginal(row,day,slot,now)?row:null;
+ });
+ const [checked,book,rawOriginals]=await Promise.all([Promise.allSettled(checks),chat,Promise.allSettled(originals)]);
+ chatOriginalReports=Object.fromEntries(rawOriginals.filter(r=>r.status==='fulfilled'&&r.value).map(r=>[r.value.slot,r.value]));
  const available=checked.filter(result=>result.status==='fulfilled').map(result=>result.value);
  const prior=rows.find(row=>row.date===priorSession(day));
  supplementalReports={
@@ -475,14 +513,14 @@ async function loadReports(day,rows,now,observations,checkpoints) {
  document.getElementById('market-reports').classList.remove('hide');
  const active=document.querySelector('#timeline button.active');
  const index=[...timeline.children].indexOf(active);
- const valid=i=>i>=0&&(available.some(row=>row.slot===reports[i].time)||supplementalReports[reports[i].time]||(i===3&&closingReference));
+ const valid=i=>i>=0&&(available.some(row=>row.slot===reports[i].time)||chatOriginalReports[reports[i].time]||supplementalReports[reports[i].time]||(i===3&&closingReference));
  const latest=[3,2,1,0].find(valid)??0;
  showReport(valid(index)&&active.dataset.userSelected==='1'?index:latest);
 }
 showReport(3);
 
 const repositoryData = 'https://raw.githubusercontent.com/wakinkao5/stock-intelligence/main/data/';
-const marketKeys=new Set(['daily-study','taiex.json','global.json','intraday.json','intraday-complete.json','day-futures.json','night-futures.json','twse-calendar.json','predictions.json','verification.json','chat-forecast-history.json','market-observations.json','market-checkpoints.json','outlook.json','market-news.json']);
+const marketKeys=new Set(['daily-study','taiex.json','global.json','intraday.json','intraday-complete.json','taiex-ohlc.json','day-futures.json','night-futures.json','twse-calendar.json','predictions.json','verification.json','chat-forecast-history.json','market-observations.json','market-checkpoints.json','outlook.json','market-news.json']);
 const marketCache = new Map();
 const cachePrefix='stock-intelligence.market.';
 function savedMarket(file){
@@ -634,15 +672,15 @@ async function checkOfficialClose(day) {
  return {row:{date:day,close,change,changePct,source,...metrics},study:{date:day,sectors,flow},obtainedAt:new Date()};
 }
 
-function renderChartCheckpoints(rows,day,now,feed,archive){
+function renderChartCheckpoints(rows,day,now,feed,archive,daily){
  const row=rows.find(item=>item.date===day);
  const slots=[['09:00','開盤'],['11:15','午盤'],['13:30','收盤']];
  const result=slots.map(([time,name])=>{
   const due=now.getTime()>=Date.parse(day+'T'+time+':00+08:00');
-  const fromFeed=feed?.date===day&&Array.isArray(feed.points)?
-    feed.points.find(p=>p.at===day+'T'+time+':00+08:00'):null;
-  const published=time==='13:30'?row?.close:time==='09:00'?row?.open:null;
-  const value=due?(published??exactCheckpoint(archive,day,time,now)??(time==='09:00'?fromFeed?.open:time==='11:15'?fromFeed?.value:null)):null;
+  const fromFeed=feed?.points.find(p=>(time==='11:15'?p.published_at:p.at)===day+'T'+time+':00+08:00');
+  const published=time==='13:30'?daily?.close??row?.close:time==='09:00'?daily?.open??row?.open:null;
+  const value=due?(published??(time==='09:00'?fromFeed?.open:undefined)??exactCheckpoint(archive,day,time,now)??
+    (time==='11:15'?fromFeed?.value:null)):null;
   return {time,name,due,value:Number.isFinite(value)&&value>0?value:null};
  });
  document.getElementById('chart-checkpoints').replaceChildren(...result.map(item=>{
@@ -654,133 +692,140 @@ function renderChartCheckpoints(rows,day,now,feed,archive){
  return result;
 }
 
-function renderChartExtrema(points,complete=false){
+const chartDailyDataSource='https://openapi.twse.com.tw/v1/indicesReport/MI_5MINS_HIST';
+const validChartPrice=value=>Number.isFinite(value)&&value>0;
+function validChartDailyBook(book,now){
+ const freshness=Date.parse(book?.updated_at);
+ return book?.source===chartDailyDataSource&&Number.isFinite(freshness)&&freshness<=now.getTime()&&
+  Array.isArray(book.rows)&&book.rows.length>0&&book.rows.every((row,index)=>
+   /^\d{4}-\d{2}-\d{2}$/.test(row?.date)&&Date.parse(row.date+'T13:30:00+08:00')<=freshness&&
+   (!index||book.rows[index-1].date<row.date)&&[row.open,row.high,row.low,row.close].every(validChartPrice)&&
+   row.low<=Math.min(row.open,row.close)&&row.high>=Math.max(row.open,row.close));
+}
+function chartDailyRange(book,rows,day,now){
+ if(!validChartDailyBook(book,now))return null;
+ const row=book.rows.find(item=>item.date===day);
+ const close=rows.find(item=>item.date===day)?.close;
+ return row&&validChartPrice(close)&&row.close===close?row:null;
+}
+
+function chartPointMinute(point){
+ return Number(point.at.slice(11,13))*60+Number(point.at.slice(14,16))-540;
+}
+function validChartPoints(points,day){
+ return Array.isArray(points)&&points.length<=271&&points.every((point,index)=>
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00\+08:00$/.test(point?.at)&&point.at.startsWith(day+'T')&&
+  Number.isFinite(Date.parse(point.at))&&
+  chartPointMinute(point)>=0&&chartPointMinute(point)<=270&&
+  (!index||chartPointMinute(points[index-1])<chartPointMinute(point))&&
+  [point.open,point.high,point.low,point.value].every(validChartPrice)&&
+  point.low<=Math.min(point.open,point.value)&&point.high>=Math.max(point.open,point.value)&&
+  typeof point.published_at==='string'&&
+  Date.parse(point.published_at)-Date.parse(point.at)===60000);
+}
+function completeChartPoints(points){
+ return points.length===271&&points.every((point,i)=>chartPointMinute(point)===i);
+}
+function hasContinuousChart(points){
+ // A series of isolated snapshots (09:00, 11:15, 13:30) is not a chart.
+ return points.some((point,i)=>i>0&&chartPointMinute(point)-chartPointMinute(points[i-1])===1);
+}
+function chartForDay(day,latest,archived){
+ return [latest,archived].filter(feed=>feed?.date===day&&validChartPoints(feed.points,day)&&hasContinuousChart(feed.points))
+  .sort((a,b)=>Number(completeChartPoints(b.points))-Number(completeChartPoints(a.points))||
+    chartPointMinute(b.points.at(-1))-chartPointMinute(a.points.at(-1))||b.points.length-a.points.length)[0]??null;
+}
+
+function renderChartExtrema(points,daily,complete=false){
  const box=document.getElementById('chart-metrics');
- const highs=points.map(p=>p.high??p.value).filter(Number.isFinite);
- const lows=points.map(p=>p.low??p.value).filter(Number.isFinite);
- box.replaceChildren(...[[complete?'當日最高':'已取得點位最高',highs,Math.max],[complete?'當日最低':'已取得點位最低',lows,Math.min]].map(([name,values,calc])=>{
+ const highs=points.map(p=>p.high).filter(validChartPrice);
+ const lows=points.map(p=>p.low).filter(validChartPrice);
+ const high=daily?.high??(highs.length?Math.max(...highs):null);
+ const low=daily?.low??(lows.length?Math.min(...lows):null);
+ const names=daily||complete||high===null?['當日最高','當日最低']:['已取得分鐘最高','已取得分鐘最低'];
+ box.replaceChildren(...[high,low].map((value,index)=>{
   const tile=textNode('div','','chart-extreme');
-  tile.append(textNode('span',name),textNode('strong',values.length?marketNumber.format(calc(...values)):'待取得'));
+  tile.append(textNode('span',names[index]),textNode('strong',validChartPrice(value)?marketNumber.format(value):'待核對'));
   return tile;
  }));
 }
-function renderSampledChart(svg,day,reference,samples,label,sourceNote){
- const sorted=[...samples].sort((a,b)=>a.time.localeCompare(b.time));
- renderChartExtrema(sorted);
- if(!sorted.length)return false;
- svg.replaceChildren();
- svg.setAttribute('viewBox','0 0 600 230');
- svg.setAttribute('data-sampled','true');
- const all=[...(Number.isFinite(reference)&&reference>0?[{time:'昨收',value:reference}]:[]),...sorted];
- const values=all.map(p=>p.value),min=Math.min(...values),max=Math.max(...values),pad=Math.max((max-min)*.15,10);
- const low=min-pad,high=max+pad;
- const y=v=>176-130*(v-low)/(high-low);
- const marks=all.map((p,i)=>({...p,x:112+(all.length===1?0:i*448/(all.length-1)),y:y(p.value)}));
- const add=(tag,attrs)=>{
-  const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
-  Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));svg.append(n);return n;
- };
- const last=marks.at(-1);
- const tone=Number.isFinite(reference)&&last.value<reference?'#15803d':Number.isFinite(reference)&&last.value>reference?'#c53939':'#276eb2';
- for(const v of [min,(min+max)/2,max].filter((v,i,a)=>a.indexOf(v)===i)){
-  add('line',{x1:96,x2:568,y1:y(v),y2:y(v),stroke:'#cbd5e1'});
-  label(Math.round(v).toLocaleString('zh-TW'),85,y(v)+5,'end',18);
- }
- if(marks.length>1){
-  const xy=marks.map(p=>p.x+','+p.y).join(' ');
-  add('polygon',{points:marks[0].x+',176 '+xy+' '+last.x+',176',fill:tone,'fill-opacity':.10,'aria-hidden':'true'});
-  add('polyline',{points:xy,fill:'none',stroke:tone,'stroke-width':4,'stroke-linejoin':'round','stroke-dasharray':'8 5','aria-hidden':'true'});
- }
- marks.forEach((p,i)=>{
-  const title=document.createElementNS('http://www.w3.org/2000/svg','title');
-  title.textContent=p.time+' '+marketNumber.format(p.value);
-  add('circle',{cx:p.x,cy:p.y,r:6,fill:tone}).append(title);
-  label(Math.round(p.value).toLocaleString('zh-TW'),p.x,Math.max(21,p.y-13-(i%2)*8),'middle',20,tone);
-  label(p.time==='09:00'?'開盤':p.time,p.x,211,'middle',18);
- });
- document.getElementById('chart-source').textContent=day+'｜'+sourceNote+'；虛線只連已取得點位，不是完整即時分時。';
- return true;
-}
-
 function renderTaiwanChart(rows,now,feed=null,checkpoints=marketCache.get('market-checkpoints.json')) {
  const today=taipeiDate(now);
  const day=isClosedDay(today)||now<new Date(today+'T09:00:00+08:00')?priorSession(today):today;
- const actual=feed?.date===day?feed:null;
- const samples=renderChartCheckpoints(rows,day,now,actual,checkpoints);
+ const local=feed?.date===day&&validChartPoints(feed.points,day)&&hasContinuousChart(feed.points)?feed:null;
+ const daily=chartDailyRange(marketCache.get('taiex-ohlc.json'),rows,day,now);
+ const official=rows.find(row=>row.date===day);
+ const points=local?.points??[];
+ const whole=Boolean(local&&completeChartPoints(points));
+ const complete=whole&&validChartPrice(official?.close)&&points.at(-1).value===official.close;
+ const actual=whole&&!complete&&validChartPrice(official?.close)?null:local;
+ renderChartCheckpoints(rows,day,now,actual,checkpoints,daily);
  const svg=document.getElementById('close-chart');
- const label=(text,x,y,align='start',size=15,color='#526477')=>{
-  const node=document.createElementNS('http://www.w3.org/2000/svg','text');
-  node.textContent=text;
-  for(const [name,value] of Object.entries({x,y,'text-anchor':align,fill:color,'font-size':size}))node.setAttribute(name,value);
-  svg.append(node);
+ const add=(tag,attrs)=>{
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [name,value] of Object.entries(attrs))node.setAttribute(name,value);
+  svg.append(node);return node;
+ };
+ const label=(text,x,y,align='start',size=17,color='#526477')=>{
+  add('text',{x,y,'text-anchor':align,fill:color,'font-size':size}).textContent=text;
  };
  svg.replaceChildren();
- svg.setAttribute('viewBox','0 0 600 170');
- svg.setAttribute('data-sampled','false');
- document.getElementById('chart-source').textContent='';
+ svg.setAttribute('viewBox','0 0 600 192');
  svg.setAttribute('aria-label',day+' 加權指數分時走勢圖');
+ const left=105,right=582,top=38,bottom=146;
+ const x=minutes=>left+(right-left)*minutes/270;
  for(const minute of [0,60,120,180,240,270]){
-  label(String(9+Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0'),92+488*minute/270,164,minute===0?'start':minute===270?'end':'middle',12);
+  add('path',{d:'M'+x(minute)+' '+top+' V'+bottom,stroke:'#e3eaf3','data-role':'time-grid'});
+  label(String(9+Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0'),
+   x(minute),176,minute===270?'end':minute===0?'start':'middle');
  }
- const points=actual?.points??[];
+ const sourceNote=document.getElementById('chart-source');
  const reference=rows.find(row=>row.date===priorSession(day))?.close;
- if(points.length<2||!Number.isFinite(reference)){
-  const known=new Map(samples.filter(row=>row.value!==null).map(p=>[p.time,p]));
-  for(const time of ['10:00','13:00']){
-   const value=exactCheckpoint(checkpoints,day,time,now);
-   if(value!==null)known.set(time,{time,value});
+ const visible=actual?.points??[];
+ if(!visible.length||!validChartPrice(reference)){
+  if(validChartPrice(reference)){
+   add('path',{d:'M'+left+' 101 H'+right,stroke:'#64748b','stroke-dasharray':'5 4','data-role':'previous-close'});
+   label('昨收 '+marketNumber.format(reference),right,94,'end');
   }
-  const observed=marketObservation(marketCache.get('market-observations.json'),day,now);
-  if(observed){
-   const time=observed.observed_at.slice(11,16);
-   if(!known.has(time))known.set(time,{time,value:observed.value});
-  }
-  const archived=checkpoints?.rows?.find(row=>row.date===day);
-  const daily=archived?.daily_range;
-  const hasOfficialRange=now>=new Date(day+'T13:30:00+08:00')&&Date.parse(archived?.available_at)<=now.getTime()&&
-   daily?.source==='https://www.twse.com.tw/zh/indices/taiex/mi-5min-hist.html'&&
-   Number.isFinite(daily.high)&&Number.isFinite(daily.low)&&daily.low>0&&daily.high>=daily.low&&
-   [...known.values()].every(p=>p.value>=daily.low&&p.value<=daily.high);
-  label(day+' 分時資料尚未取得',310,87,'middle');
-  document.getElementById('chart-source').textContent='等待可公開展示的真實分時資料；已核對時點另列，不推算走勢。';
-  renderChartExtrema(hasOfficialRange?[daily]:[],hasOfficialRange);
+  label(day+' 分時尚未取得',310,75,'middle',20);
+  sourceNote.textContent=whole&&!complete&&validChartPrice(official?.close)?
+   '分時末筆與正式收盤不符，暫不繪製；請查看證交所原始報表。':
+   !validChartPrice(reference)?'等待前一交易日正式收盤作基準，不以其他數字代替。':
+   '本頁尚無可公開展示的連續分時行情；可開啟證交所原站，不補畫虛線。';
+  renderChartExtrema([],daily);
   return;
  }
- const tick=row=>Number(row.at.slice(11,13))*60+Number(row.at.slice(14,16))-9*60+Number(row.at.slice(17,19))/60;
- const low=Math.min(reference,...points.map(row=>row.low??row.value));
- const high=Math.max(reference,...points.map(row=>row.high??row.value));
- const x=minutes=>92+488*minutes/270;
- const y=value=>high===low?89:137-95*(value-low)/(high-low);
- const line=(d,stroke,ref=false)=>{
-  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-  for(const [name,value] of Object.entries({d,stroke,fill:'none','stroke-width':ref?1.25:2.4}))path.setAttribute(name,value);
-  if(ref)path.setAttribute('stroke-dasharray','5 4');
-  svg.append(path);
+ const rawLow=Math.min(reference,daily?.low??reference,...visible.map(row=>row.low));
+ const rawHigh=Math.max(reference,daily?.high??reference,...visible.map(row=>row.high));
+ const pad=Math.max((rawHigh-rawLow)*.07,2),low=rawLow-pad,high=rawHigh+pad;
+ const y=value=>bottom-(bottom-top)*(value-low)/(high-low);
+ const line=(d,stroke,role='intraday')=>{
+  const path=add('path',{d,stroke,fill:'none','stroke-width':role==='intraday'?2.4:1.25,'data-role':role});
+  if(role==='previous-close')path.setAttribute('stroke-dasharray','5 4');
  };
- const official=rows.find(row=>row.date===day);
- const closeColor=feed.chart_complete&&official?
-  (official.close>reference?'#c53939':official.close<reference?'#15803d':'#718096'):null;
  const mid=y(reference);
- line('M92 '+mid+' H580','#64748b',true);
- label(marketNumber.format(high),86,high===low?94:44,'end');
- if(high!==low)label(marketNumber.format(low),86,140,'end');
- label('昨收 '+marketNumber.format(reference),578,Math.max(39,mid-5),'end');
- for(let i=1;i<points.length;i++){
-  const prior=points[i-1],next=points[i],u=tick(prior),v=tick(next);
-  if(u<0||v>270||v<=u)continue;
+ line('M'+left+' '+mid+' H'+right,'#64748b','previous-close');
+ label(marketNumber.format(rawHigh),left-7,y(rawHigh)+6,'end',15);
+ if(rawHigh!==rawLow)label(marketNumber.format(rawLow),left-7,y(rawLow)+6,'end',15);
+ label('昨收 '+marketNumber.format(reference),right,Math.max(25,mid-6),'end');
+ for(let i=1;i<visible.length;i++){
+  const prior=visible[i-1],next=visible[i],u=chartPointMinute(prior),v=chartPointMinute(next);
+  if(v-u!==1)continue; // Do not connect across omitted minutes.
   const p=prior.value,q=next.value;
-  const segment=(sx,sy,ex,ey,value)=>line('M'+sx+' '+sy+' L'+ex+' '+ey,(value>reference?'#c53939':value<reference?'#15803d':'#718096'));
+  const segment=(sx,sy,ex,ey,value)=>line('M'+sx+' '+sy+' L'+ex+' '+ey,value>reference?'#c53939':value<reference?'#15803d':'#718096');
   if((p-reference)*(q-reference)<0){
-   const cross=x(u+(v-u)*(reference-p)/(q-p));
+   const cross=x(u+(reference-p)/(q-p));
    segment(x(u),y(p),cross,mid,p);
    segment(cross,mid,x(v),y(q),q);
   }else segment(x(u),y(p),x(v),y(q),(p+q)/2);
  }
- renderChartExtrema(points,actual.chart_complete===true);
- document.getElementById('chart-source').textContent=day+'｜'+(actual.chart_complete?'完整分時':'延遲分時')+'｜'+actual.source+'｜末筆 '+taipeiTime(points.at(-1).at);
+ renderChartExtrema(visible,daily,complete);
+ sourceNote.textContent=day+'｜'+(complete?'已核對全天分時':'延遲分時・非全天')+'｜'+actual.source+
+  '｜末筆 '+actual.points.at(-1).at.slice(11,16)+'（分 K 時標）';
 }
 
 let lastManualCheck=null;
+
 async function loadTaiwan(manual=false) {
  const now=new Date(), today=taipeiDate(now), session=checkableSession(now);
  const prior=marketCache.get('taiex.json')??savedMarket('taiex.json');
@@ -1133,7 +1178,9 @@ async function loadPublishedIntraday(now,file='intraday.json'){
   const validTime=stamp=>typeof stamp==='string'&&stamp.startsWith(day+'T')&&
    Date.parse(stamp)<=now.getTime()-delay*60000;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day>taipeiDate(now)||!Number.isFinite(delay)||delay<20||!Array.isArray(feed.quotes)||
-    !Array.isArray(feed.points)||!Number.isFinite(Date.parse(feed.retrieved_at))||feed.retrieved_at.slice(0,10)!==day||
+    feed.source!=='富果 Fugle 延遲分 K'||!validChartPoints(feed.points,day)||
+    !Number.isFinite(Date.parse(feed.retrieved_at))||feed.retrieved_at.slice(0,10)!==day||
+    Date.parse(feed.retrieved_at)>now.getTime()||(feed.chart_complete===true&&!completeChartPoints(feed.points))||
     !feed.quotes.every(q=>validTime(q.quote_at)&&Number.isFinite(q.value)&&q.value>0&&Number.isFinite(q.change_pct))||
     !feed.points.every(q=>validTime(q.published_at??q.at)&&Number.isFinite(q.value)&&q.value>0))return false;
   return true;
@@ -1233,6 +1280,8 @@ async function loadOfficial(manual=false){
   const calendar=loadTradingCalendar();
   const intraday=calendar.then(()=>loadPublishedIntraday(new Date()));
   const completeChart=loadPublishedIntraday(new Date(),'intraday-complete.json');
+ const dailyChart=marketFile('taiex-ohlc.json',d=>validChartDailyBook(d,new Date()),
+   d=>d.rows.at(-1).date+' '+d.updated_at,d=>JSON.stringify(d.rows)).catch(()=>null);
   const freshness=fetchJson('./data/refresh-status.json').catch(()=>null);
   const checkpointsResult=marketFile('market-checkpoints.json',d=>Array.isArray(d.rows),d=>String(d.updated_at??''),d=>JSON.stringify(d.rows))
    .then(r=>r.data).catch(()=>null);
@@ -1289,10 +1338,9 @@ async function loadOfficial(manual=false){
    if(close?.date!==today)failed.push('等待今日正式收盤');
    else if(!close.trade_value)failed.push('上市成交值待核對');
   }
-  const completed=await completeChart;
-  const chart=latest?.points?.length>=2&&(!completed||
-    (latest.date>=completed.date&&(isCashSession(now)||latest.chart_complete)))?
-   latest:completed??savedMarket('intraday.json');
+  const [completed]=await Promise.all([completeChart,dailyChart]);
+  const chartDay=isClosedDay(today)||now<new Date(today+'T09:00:00+08:00')?priorSession(today):today;
+  const chart=chartForDay(chartDay,latest,completed);
   if(window.forecastRows)renderTaiwanChart(window.forecastRows,now,chart,checkpoints);
   if(navigator.onLine===false){
    failed.unshift('離線，顯示最後保存行情');

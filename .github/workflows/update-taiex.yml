@@ -1,8 +1,10 @@
 name: 台股盤前留底、08:45 截止與收盤驗證
+run-name: Market cycle ${{ github.event_name }} ${{ github.event.schedule }}
 on:
   workflow_dispatch:
   schedule:
     # Default cron is UTC. Start early and wait inside the runner for Taiwan wall time.
+    - cron: '13 23 * * 0-4' # 07:13 Taipei: independent early runner, not a lock timestamp.
     - cron: '40 23 * * 0-4' # 07:40 Taipei, Sunday UTC = Monday Taipei.
     - cron: '23,42 0 * * 1-5' # Independent chances before 08:45.
     - cron: '30,37,52 5 * * 1-5'
@@ -15,7 +17,7 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 85
+    timeout-minutes: 120 # 07:00 through the existing 08:51 receipt, with headroom.
     steps:
       - uses: actions/checkout@v4
       - name: Record verified market cycle
@@ -23,12 +25,13 @@ jobs:
         run: |
           now="$(TZ=Asia/Taipei date +%H%M)"
           local_time=$((10#$now))
-          if (( local_time >= 735 && local_time <= 845 )); then
+          if (( local_time >= 700 && local_time <= 845 )); then
             mode=premarket
           elif (( local_time >= 1330 )); then
             mode=close
           else
-            echo "No capture, lock or verification due at Taipei $now."
+            echo "::notice::Taipei $now outside market recording windows; no forecast was locked by this run."
+            echo "Taipei $now: no capture, lock or verification was executed." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name 'github-actions[bot]'

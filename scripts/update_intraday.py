@@ -23,12 +23,16 @@ def delayed_series(payload, symbol, day, cutoff, *, include_ohlc=False):
         if (stamp.tzinfo is None or stamp.astimezone(market.TZ).date().isoformat() != day
                 or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0):
             raise ValueError("Invalid Fugle candle")
+        if (stamp.second or stamp.microsecond):
+            raise ValueError("Unexpected Fugle candle interval")
         if end <= cutoff and end.strftime("%H:%M") >= "09:01" and end.strftime("%H:%M") <= "13:31":
             if include_ohlc:
                 prices = [row.get(name) for name in ("open", "high", "low")]
                 if (not all(isinstance(price, (int, float)) and math.isfinite(price) and price > 0 for price in prices)
                         or not prices[2] <= min(prices[0], value) <= max(prices[0], value) <= prices[1]):
                     raise ValueError("Invalid Fugle OHLC")
+                if end in series:
+                    raise ValueError("Duplicate Fugle candle")
                 series[end] = {"at": stamp.astimezone(market.TZ).isoformat(), "published_at": end.isoformat(),
                                "value": value, "open": prices[0], "high": prices[1], "low": prices[2]}
             else:
@@ -55,8 +59,10 @@ def refresh_final_chart(now):
     path = market.DATA / "intraday.json"
     existing = market.read(path.name) if path.exists() else {}
     if existing.get("date") == day and existing.get("chart_complete"):
-        if not (market.DATA / "intraday-complete.json").exists():
-            market.write("intraday-complete.json", existing)
+        complete_path = market.DATA / "intraday-complete.json"
+        saved = market.read(complete_path.name) if complete_path.exists() else {}
+        if saved.get("date", "") < day:
+            market.write(complete_path.name, existing)
         return
     series = delayed_series(candle_report(SYMBOLS["TAIEX"], token), SYMBOLS["TAIEX"], day, cutoff, include_ohlc=True)
     if len(series) != 271 or series[0][1]["at"][11:16] != "09:00" or series[-1][1]["at"][11:16] != "13:30":

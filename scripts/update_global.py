@@ -10,6 +10,7 @@ from urllib.parse import quote
 import market_cycle
 import update_night_futures as futures
 import update_market_news
+import update_taiex_ohlc
 
 DATA = market_cycle.DATA
 TAIPEI = market_cycle.TZ
@@ -233,6 +234,7 @@ def main():
     for symbol, result in (("TAIEX", result_close), ("TX-DAY", result_regular), ("TX-NIGHT", result_night)):
         results[symbol] = {"status": "error", "detail": str(result)} if isinstance(result, Exception) else result
     keep_futures_status(results)
+    results["TAIEX-OHLC"] = update_taiex_ohlc.refresh(now)
     for label, update in (("TWSE-CALENDAR", market_cycle.refresh_calendar),
                           ("TWSE-OUTLOOK", lambda: market_cycle.publish_outlook(dt.datetime.now(TAIPEI)))):
         try:
