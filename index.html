@@ -719,9 +719,9 @@ function renderTaiwanChart(rows,now,feed=null,checkpoints=marketCache.get('marke
  svg.setAttribute('data-sampled','false');
  document.getElementById('chart-source').textContent='';
  svg.setAttribute('aria-label',day+' 加權指數分時走勢圖');
- label('09:00',92,164);
- label('11:15',336,164,'middle');
- label('13:30',580,164,'end');
+ for(const minute of [0,60,120,180,240,270]){
+  label(String(9+Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0'),92+488*minute/270,164,minute===0?'start':minute===270?'end':'middle',12);
+ }
  const points=actual?.points??[];
  const reference=rows.find(row=>row.date===priorSession(day))?.close;
  if(points.length<2||!Number.isFinite(reference)){
@@ -741,11 +741,9 @@ function renderTaiwanChart(rows,now,feed=null,checkpoints=marketCache.get('marke
    daily?.source==='https://www.twse.com.tw/zh/indices/taiex/mi-5min-hist.html'&&
    Number.isFinite(daily.high)&&Number.isFinite(daily.low)&&daily.low>0&&daily.high>=daily.low&&
    [...known.values()].every(p=>p.value>=daily.low&&p.value<=daily.high);
-  if(!renderSampledChart(svg,day,reference,[...known.values()],label,observed?'證交所時點／盤中參考':'證交所已核對時點')){
-   label(day+' 分時資料尚未取得',310,87,'middle');
-   document.getElementById('chart-source').textContent='等待可公開展示的分時資料';
-  }
-  if(hasOfficialRange)renderChartExtrema([daily],true);
+  label(day+' 分時資料尚未取得',310,87,'middle');
+  document.getElementById('chart-source').textContent='等待可公開展示的真實分時資料；已核對時點另列，不推算走勢。';
+  renderChartExtrema(hasOfficialRange?[daily]:[],hasOfficialRange);
   return;
  }
  const tick=row=>Number(row.at.slice(11,13))*60+Number(row.at.slice(14,16))-9*60+Number(row.at.slice(17,19))/60;
@@ -771,7 +769,7 @@ function renderTaiwanChart(rows,now,feed=null,checkpoints=marketCache.get('marke
   const prior=points[i-1],next=points[i],u=tick(prior),v=tick(next);
   if(u<0||v>270||v<=u)continue;
   const p=prior.value,q=next.value;
-  const segment=(sx,sy,ex,ey,value)=>line('M'+sx+' '+sy+' L'+ex+' '+ey,closeColor??(value>reference?'#c53939':value<reference?'#15803d':'#718096'));
+  const segment=(sx,sy,ex,ey,value)=>line('M'+sx+' '+sy+' L'+ex+' '+ey,(value>reference?'#c53939':value<reference?'#15803d':'#718096'));
   if((p-reference)*(q-reference)<0){
    const cross=x(u+(v-u)*(reference-p)/(q-p));
    segment(x(u),y(p),cross,mid,p);
