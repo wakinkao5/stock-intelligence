@@ -441,7 +441,7 @@ def publish_close(now):
         if monthly is not None:
             if current is not None and monthly["close"] != current["close"]:
                 raise RuntimeError("TWSE daily and monthly closes disagree")
-            current = {**monthly, **(current or {})}
+            current = {**monthly, **(current or {}), "trade_value": monthly["trade_value"]}
     if current is None:
         print("Official TWSE close pending; later scheduled runs will recheck")
         return

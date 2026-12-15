@@ -39,6 +39,9 @@ jobs:
               git fetch origin main || return 1
               git reset --hard origin/main || return 1
               python scripts/market_cycle.py "$phase" || return 1
+              if [[ "$phase" == close ]]; then
+                python scripts/update_taiex_ohlc.py || echo "::warning::Official daily OHLC pending; later close runs retry"
+              fi
               git add -A data
               if git diff --cached --quiet; then return 0; fi
               git commit -m "Record verified market cycle ($phase)"

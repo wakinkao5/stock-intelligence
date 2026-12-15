@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T14:09:29+08:00",
+  "updated_at": "2026-12-15T15:03:45+08:00",
   "rows": [
     {
       "date": "2026-12-10",
@@ -32,6 +32,28 @@
       "daily_range": {
         "high": 37758.85,
         "low": 36743.82,
+        "source": "https://www.twse.com.tw/zh/indices/taiex/mi-5min-hist.html"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "available_at": "2026-12-15T15:03:45+08:00",
+      "source": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_INDEX?date=20261215&response=json",
+      "values": {
+        "09:00": 36560.97,
+        "10:00": 36088.73,
+        "11:15": 36287.11,
+        "13:00": 36044.97,
+        "13:30": 36102.06
+      },
+      "opening_observed_at": "2026-12-15T09:00:05+08:00",
+      "pre_open_reference": {
+        "time": "09:00:00",
+        "value": 37028.17
+      },
+      "daily_range": {
+        "high": 36694.53,
+        "low": 35980.87,
         "source": "https://www.twse.com.tw/zh/indices/taiex/mi-5min-hist.html"
       }
     }
