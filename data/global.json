@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T12:20:52+08:00",
+  "updated_at": "2026-12-15T13:21:28+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -20,15 +20,15 @@
       "name": "費城半導體",
       "symbol": "^SOX",
       "date": "2026-12-14",
-      "close": 8886.083,
-      "change": -281.7568,
+      "close": 8886.0801,
+      "change": -281.7598,
       "change_pct": -3.07,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
       "session_end": "2026-12-14T16:00:00-05:00",
-      "updated_at": "2026-12-15T05:58:41+08:00"
+      "updated_at": "2026-12-15T13:21:28+08:00"
     },
     {
       "name": "NVIDIA",
@@ -76,15 +76,15 @@
       "name": "道瓊工業指數",
       "symbol": "^DJI",
       "date": "2026-12-14",
-      "close": 48499.6016,
-      "change": -494.2773,
+      "close": 48499.5508,
+      "change": -494.3281,
       "change_pct": -1.01,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=10d&interval=1d",
       "session_end": "2026-12-14T16:00:00-05:00",
-      "updated_at": "2026-12-15T12:20:52+08:00"
+      "updated_at": "2026-12-15T13:21:28+08:00"
     },
     {
       "name": "S&P 500",
