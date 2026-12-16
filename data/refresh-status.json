@@ -1,16 +1,9 @@
 {
-  "checked_at": "2026-12-16T20:33:33+08:00",
+  "checked_at": "2026-12-16T21:36:42+08:00",
   "slot": "背景",
   "state": "success",
-  "last_success_at": "2026-12-16T20:33:33+08:00",
+  "last_success_at": "2026-12-16T21:36:42+08:00",
   "alert": false,
-  "source_issues": {
-    "^DJI": "error",
-    "^GSPC": "error",
-    "^IXIC": "error",
-    "^SOX": "error",
-    "NVDA": "error",
-    "TSM": "error"
-  },
+  "source_issues": {},
   "intraday_chart": "unavailable"
 }
