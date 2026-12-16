@@ -1,13 +1,18 @@
 {
-  "checked_at": "2026-12-16T09:38:12+08:00",
+  "checked_at": "2026-12-16T19:45:53+08:00",
   "slot": "背景",
   "state": "failed",
   "last_success_at": "2026-12-16T05:53:42+08:00",
   "alert": false,
   "source_issues": {
+    "^DJI": "error",
+    "^GSPC": "error",
+    "^IXIC": "error",
+    "^SOX": "error",
     "NVDA": "error",
     "TSM": "error",
     "TPEX": "error"
   },
-  "reason": "富果盤中行情未配置公開展示授權或憑證"
+  "intraday_chart": "unavailable",
+  "reason": "上櫃指數正式收盤尚未驗證"
 }

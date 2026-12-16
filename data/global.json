@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T11:55:02+08:00",
+  "updated_at": "2026-12-16T19:45:36+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -61,16 +61,16 @@
     {
       "name": "日經 225",
       "symbol": "^N225",
-      "date": "2026-12-14",
-      "close": 58683.5586,
-      "change": 1118.9492,
-      "change_pct": 1.94,
+      "date": "2026-12-16",
+      "close": 58033.1094,
+      "change": -650.4492,
+      "change_pct": -1.11,
       "exchange_timezone": "Asia/Tokyo",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
-      "session_end": "2026-12-14T15:30:00+09:00",
-      "updated_at": "2026-12-14T22:13:26+08:00"
+      "session_end": "2026-12-16T15:30:00+09:00",
+      "updated_at": "2026-12-16T19:45:36+08:00"
     },
     {
       "name": "道瓊工業指數",
@@ -103,16 +103,16 @@
     {
       "name": "韓國 KOSPI",
       "symbol": "^KS11",
-      "date": "2026-12-14",
-      "close": 5131.2402,
-      "change": 66.9204,
-      "change_pct": 1.32,
+      "date": "2026-12-16",
+      "close": 5039.6899,
+      "change": -91.5503,
+      "change_pct": -1.78,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
-      "session_end": "2026-12-14T15:00:00+09:00",
-      "updated_at": "2026-12-14T22:13:26+08:00"
+      "session_end": "2026-12-16T15:00:00+09:00",
+      "updated_at": "2026-12-16T19:45:36+08:00"
     },
     {
       "name": "上櫃指數",
@@ -142,34 +142,38 @@
     {
       "name": "台積電",
       "symbol": "2330",
-      "date": "2026-12-15",
-      "close": 2000.0,
-      "change": -50.0,
-      "change_pct": -2.44,
+      "date": "2026-12-16",
+      "close": 2020.0,
+      "change": 20.0,
+      "change_pct": 1.0,
       "session_complete": true,
       "exchange_timezone": "Asia/Taipei",
       "source": "證交所正式收盤",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261215&type=24",
-      "updated_at": "2026-12-16T03:34:42+08:00"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261216&type=24",
+      "updated_at": "2026-12-16T19:45:36+08:00"
     },
     {
       "name": "香港恆生指數",
       "symbol": "^HSI",
-      "date": "2026-12-14",
-      "close": 22332.3691,
-      "change": 104.959,
-      "change_pct": 0.47,
+      "date": "2026-12-16",
+      "close": 21956.8105,
+      "change": -375.5586,
+      "change_pct": -1.68,
       "exchange_timezone": "Asia/Hong_Kong",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
-      "session_end": "2026-12-14T16:10:00+08:00",
-      "updated_at": "2026-12-14T22:13:26+08:00"
+      "session_end": "2026-12-16T16:10:00+08:00",
+      "updated_at": "2026-12-16T19:45:36+08:00"
     }
   ],
   "source_errors": {
+    "^DJI": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
+    "^GSPC": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
+    "^IXIC": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
+    "^SOX": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
     "NVDA": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
     "TSM": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
-    "TPEX": "行情來源未回傳有效報價"
+    "TPEX": "行情來源連線逾時"
   }
 }
