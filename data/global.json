@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-16T21:11:54+08:00",
+  "updated_at": "2026-12-16T21:25:37+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
       "name": "NASDAQ",
       "symbol": "^IXIC",
       "date": "2026-12-15",
-      "close": 23106.4277,
-      "change": -202.3223,
+      "close": 23106.4297,
+      "change": -202.3203,
       "change_pct": -0.87,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10d&interval=1d",
       "session_end": "2026-12-15T16:00:00-05:00",
-      "updated_at": "2026-12-16T05:14:29+08:00"
+      "updated_at": "2026-12-16T21:25:37+08:00"
     },
     {
       "name": "費城半導體",
       "symbol": "^SOX",
       "date": "2026-12-15",
-      "close": 8840.1865,
-      "change": -45.8936,
+      "close": 8840.1904,
+      "change": -45.8896,
       "change_pct": -0.52,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
       "session_end": "2026-12-15T16:00:00-05:00",
-      "updated_at": "2026-12-16T05:14:29+08:00"
+      "updated_at": "2026-12-16T21:25:37+08:00"
     },
     {
       "name": "NVIDIA",
@@ -63,14 +63,14 @@
       "symbol": "^N225",
       "date": "2026-12-16",
       "close": 58033.1094,
-      "change": -650.4492,
-      "change_pct": -1.11,
+      "change": -165.1016,
+      "change_pct": -0.28,
       "exchange_timezone": "Asia/Tokyo",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
       "session_end": "2026-12-16T15:30:00+09:00",
-      "updated_at": "2026-12-16T19:45:36+08:00"
+      "updated_at": "2026-12-16T21:25:37+08:00"
     },
     {
       "name": "道瓊工業指數",
@@ -105,14 +105,14 @@
       "symbol": "^KS11",
       "date": "2026-12-16",
       "close": 5039.6899,
-      "change": -91.5503,
-      "change_pct": -1.78,
+      "change": 29.6499,
+      "change_pct": 0.59,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
       "session_end": "2026-12-16T15:00:00+09:00",
-      "updated_at": "2026-12-16T19:45:36+08:00"
+      "updated_at": "2026-12-16T21:25:37+08:00"
     },
     {
       "name": "上櫃指數",
@@ -157,23 +157,15 @@
       "symbol": "^HSI",
       "date": "2026-12-16",
       "close": 21956.8105,
-      "change": -375.5586,
-      "change_pct": -1.68,
+      "change": -169.5488,
+      "change_pct": -0.77,
       "exchange_timezone": "Asia/Hong_Kong",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
       "session_end": "2026-12-16T16:10:00+08:00",
-      "updated_at": "2026-12-16T19:45:36+08:00"
+      "updated_at": "2026-12-16T21:25:37+08:00"
     }
   ],
-  "source_errors": {
-    "^DJI": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
-    "^GSPC": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
-    "^IXIC": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
-    "^SOX": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
-    "NVDA": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
-    "TSM": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
-    "TPEX": "行情來源連線逾時"
-  }
+  "source_errors": {}
 }
