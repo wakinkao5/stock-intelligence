@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T19:56:59+08:00",
+  "updated_at": "2026-12-16T21:11:54+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -173,6 +173,7 @@
     "^IXIC": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
     "^SOX": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
     "NVDA": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
-    "TSM": "兩個來源都尚未提供 2026-12-15 美股正式收盤"
+    "TSM": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
+    "TPEX": "行情來源連線逾時"
   }
 }
