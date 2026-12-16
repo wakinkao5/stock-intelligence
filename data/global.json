@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T11:23:24+08:00",
+  "updated_at": "2026-12-16T11:55:02+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -169,6 +169,7 @@
   ],
   "source_errors": {
     "NVDA": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
-    "TSM": "兩個來源都尚未提供 2026-12-15 美股正式收盤"
+    "TSM": "兩個來源都尚未提供 2026-12-15 美股正式收盤",
+    "TPEX": "行情來源未回傳有效報價"
   }
 }
