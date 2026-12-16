@@ -1,22 +1,22 @@
 {
   "direction": "偏空",
   "icon": "⛈️",
-  "reason": "NASDAQ -0.87%、費城半導體 -0.52%、NVIDIA -3.56%、台積電 ADR -1.79%；上一交易日收盤 36,866.52；台股近 5 日 -4.57%、近 10 日 -10.63%；臺指期日盤 +2.34%；當日夜盤日報尚缺；亞股 香港恆生指數 2026-12-16 -0.77%",
+  "reason": "；上一交易日收盤 36,866.52；台股近 5 日 -4.57%、近 10 日 -10.63%；臺指期日盤 +2.34%；當日夜盤日報尚缺",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-16",
   "base_close": 36866.52,
-  "estimated_close": 36235.9,
+  "estimated_close": 36260.01,
   "estimated_range": {
-    "low": 35431.41,
-    "high": 37040.39
+    "low": 35455.52,
+    "high": 37064.5
   },
-  "estimated_change": -630.62,
-  "estimated_change_pct": -1.71,
+  "estimated_change": -606.51,
+  "estimated_change_pct": -1.65,
   "completeness": {
     "twse_sessions": 11,
-    "us_count": 4,
+    "us_count": 0,
     "us_target": 4,
     "day_futures_available": true,
     "overnight_available": false
@@ -93,80 +93,8 @@
         }
       ]
     },
-    "us": [
-      {
-        "name": "NASDAQ",
-        "symbol": "^IXIC",
-        "date": "2026-12-15",
-        "close": 23106.4297,
-        "change": -202.3203,
-        "change_pct": -0.87,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10d&interval=1d",
-        "session_end": "2026-12-15T16:00:00-05:00",
-        "updated_at": "2026-12-16T21:25:37+08:00"
-      },
-      {
-        "name": "費城半導體",
-        "symbol": "^SOX",
-        "date": "2026-12-15",
-        "close": 8840.1904,
-        "change": -45.8896,
-        "change_pct": -0.52,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
-        "session_end": "2026-12-15T16:00:00-05:00",
-        "updated_at": "2026-12-16T21:25:37+08:00"
-      },
-      {
-        "name": "NVIDIA",
-        "symbol": "NVDA",
-        "date": "2026-12-15",
-        "close": 119.22,
-        "change": -4.4,
-        "change_pct": -3.56,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=10d&interval=1d",
-        "session_end": "2026-12-15T16:00:00-05:00",
-        "updated_at": "2026-12-16T05:14:29+08:00"
-      },
-      {
-        "name": "台積電 ADR",
-        "symbol": "TSM",
-        "date": "2026-12-15",
-        "close": 317.41,
-        "change": -5.79,
-        "change_pct": -1.79,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
-        "session_end": "2026-12-15T16:00:00-05:00",
-        "updated_at": "2026-12-16T05:35:34+08:00"
-      }
-    ],
-    "asia": [
-      {
-        "name": "香港恆生指數",
-        "symbol": "^HSI",
-        "date": "2026-12-16",
-        "close": 21956.8105,
-        "change": -169.5488,
-        "change_pct": -0.77,
-        "exchange_timezone": "Asia/Hong_Kong",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
-        "session_end": "2026-12-16T16:10:00+08:00",
-        "updated_at": "2026-12-16T21:25:37+08:00"
-      }
-    ],
+    "us": [],
+    "asia": [],
     "news": null,
     "day_futures": {
       "symbol": "TX",
@@ -189,5 +117,5 @@
   },
   "date": "2026-12-17",
   "status": "provisional",
-  "generated_at": "2026-12-16T23:48:15+08:00"
+  "generated_at": "2026-12-17T00:20:44+08:00"
 }
