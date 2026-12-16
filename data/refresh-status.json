@@ -1,8 +1,9 @@
 {
-  "checked_at": "2026-12-16T05:53:42+08:00",
-  "slot": "背景",
-  "state": "success",
+  "checked_at": "2026-12-16T08:55:48+08:00",
+  "slot": "08:40",
+  "state": "failed",
   "last_success_at": "2026-12-16T05:53:42+08:00",
-  "alert": false,
-  "source_issues": {}
+  "alert": true,
+  "source_issues": {},
+  "reason": "盤前預報尚未取得"
 }
