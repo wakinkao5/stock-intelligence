@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T14:12:48+08:00",
+  "updated_at": "2026-12-17T14:37:24+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -57,16 +57,16 @@
     {
       "name": "日經 225",
       "symbol": "^N225",
-      "date": "2026-12-16",
-      "close": 58033.1094,
-      "change": -165.1016,
-      "change_pct": -0.28,
+      "date": "2026-12-17",
+      "close": 59670.2188,
+      "change": 1637.1094,
+      "change_pct": 2.82,
       "exchange_timezone": "Asia/Tokyo",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
-      "session_end": "2026-12-16T15:30:00+09:00",
-      "updated_at": "2026-12-16T21:25:37+08:00"
+      "session_end": "2026-12-17T15:30:00+09:00",
+      "updated_at": "2026-12-17T14:37:24+08:00"
     },
     {
       "name": "道瓊工業指數",
@@ -98,28 +98,28 @@
       "name": "韓國 KOSPI",
       "symbol": "^KS11",
       "date": "2026-12-17",
-      "close": 5135.7202,
-      "change": 96.0303,
-      "change_pct": 1.91,
+      "close": 5151.21,
+      "change": 111.52,
+      "change_pct": 2.21,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
       "session_end": "2026-12-17T15:00:00+09:00",
-      "updated_at": "2026-12-17T14:12:48+08:00"
+      "updated_at": "2026-12-17T14:37:24+08:00"
     },
     {
       "name": "上櫃指數",
       "symbol": "TPEX",
-      "date": "2026-12-16",
-      "close": 290.92,
-      "change": 10.15,
-      "change_pct": 3.62,
+      "date": "2026-12-17",
+      "close": 303.62,
+      "change": 12.7,
+      "change_pct": 4.37,
       "session_complete": true,
       "exchange_timezone": "Asia/Taipei",
       "source": "櫃買中心正式收盤",
       "source_url": "https://www.tpex.org.tw/openapi/v1/tpex_index",
-      "updated_at": "2026-12-16T19:49:42+08:00"
+      "updated_at": "2026-12-17T14:37:24+08:00"
     },
     {
       "name": "台指期日盤",
@@ -161,7 +161,5 @@
       "updated_at": "2026-12-16T21:25:37+08:00"
     }
   ],
-  "source_errors": {
-    "TPEX": "行情來源未回傳有效報價"
-  }
+  "source_errors": {}
 }
