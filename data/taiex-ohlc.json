@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T15:03:45+08:00",
+  "updated_at": "2026-12-17T14:09:19+08:00",
   "source": "https://openapi.twse.com.tw/v1/indicesReport/MI_5MINS_HIST",
   "license_dataset": "https://data.gov.tw/dataset/11755",
   "rows": [
@@ -79,6 +79,13 @@
       "high": 36694.53,
       "low": 35980.87,
       "close": 36102.06
+    },
+    {
+      "date": "2026-12-16",
+      "open": 35875.92,
+      "high": 36947.41,
+      "low": 34847.88,
+      "close": 36866.52
     }
   ]
 }

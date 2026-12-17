@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-18",
+  "initial": {
+    "direction": "偏多",
+    "icon": "🌤️",
+    "reason": "NASDAQ +1.48%、費城半導體 +5.99%、NVIDIA +3.41%、台積電 ADR +5.04%；上一交易日收盤 38,267.23；台股近 5 日 -1.58%、近 10 日 -8.98%；前一交易日日盤報表尚缺；當日夜盤日報尚缺；亞股 日經 225 2026-12-16 -0.28%、韓國 KOSPI 2026-12-16 +0.59%、香港恆生指數 2026-12-16 -0.77%",
+    "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
+    "model_version": "projection-4.1",
+    "flat_pct": 0.3,
+    "base_date": "2026-12-17",
+    "base_close": 38267.23,
+    "estimated_close": 38632.01,
+    "estimated_range": {
+      "low": 37724.94,
+      "high": 39539.08
+    },
+    "estimated_change": 364.78,
+    "estimated_change_pct": 0.95,
+    "completeness": {
+      "twse_sessions": 11,
+      "us_count": 4,
+      "us_target": 4,
+      "day_futures_available": false,
+      "overnight_available": false
+    },
+    "inputs": {
+      "twse": {
+        "source": "TWSE official FMTQIK daily market statistics",
+        "rows": [
+          {
+            "date": "2026-12-03",
+            "close": 42043.09,
+            "trade_value": 779894794786,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261203&type=IND"
+          },
+          {
+            "date": "2026-12-04",
+            "close": 40963.46,
+            "trade_value": 879564388512,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261204&type=IND"
+          },
+          {
+            "date": "2026-12-07",
+            "close": 38886.28,
+            "trade_value": 688797353043,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261207&type=IND"
+          },
+          {
+            "date": "2026-12-08",
+            "close": 38976.81,
+            "trade_value": 629935291773,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261208&type=IND"
+          },
+          {
+            "date": "2026-12-09",
+            "close": 38633.29,
+            "trade_value": 566731023392,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=html"
+          },
+          {
+            "date": "2026-12-10",
+            "close": 38880.12,
+            "trade_value": 598400190457,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json"
+          },
+          {
+            "date": "2026-12-11",
+            "close": 36814.39,
+            "trade_value": null,
+            "source": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?response=html"
+          },
+          {
+            "date": "2026-12-14",
+            "close": 37028.17,
+            "trade_value": 639077314929,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261214&type=IND"
+          },
+          {
+            "date": "2026-12-15",
+            "close": 36102.06,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261215&response=json",
+            "trade_value": 622553203688
+          },
+          {
+            "date": "2026-12-16",
+            "close": 36866.52,
+            "trade_value": 895544782252,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261216&type=IND"
+          },
+          {
+            "date": "2026-12-17",
+            "close": 38267.23,
+            "trade_value": 736666969910,
+            "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261217&type=ALL&response=json"
+          }
+        ]
+      },
+      "us": [
+        {
+          "name": "NASDAQ",
+          "symbol": "^IXIC",
+          "date": "2026-12-16",
+          "close": 23448.5,
+          "change": 342.0703,
+          "change_pct": 1.48,
+          "exchange_timezone": "America/New_York",
+          "session_complete": true,
+          "source": "Yahoo Finance 延遲日線",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10d&interval=1d",
+          "updated_at": "2026-12-17T13:56:09+08:00"
+        },
+        {
+          "name": "費城半導體",
+          "symbol": "^SOX",
+          "date": "2026-12-16",
+          "close": 9369.9297,
+          "change": 529.7393,
+          "change_pct": 5.99,
+          "exchange_timezone": "America/New_York",
+          "session_complete": true,
+          "source": "Yahoo Finance 延遲日線",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
+          "updated_at": "2026-12-17T13:56:09+08:00"
+        },
+        {
+          "name": "NVIDIA",
+          "symbol": "NVDA",
+          "date": "2026-12-16",
+          "close": 123.28,
+          "change": 4.06,
+          "change_pct": 3.41,
+          "exchange_timezone": "America/New_York",
+          "session_complete": true,
+          "source": "Yahoo Finance 延遲日線",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=10d&interval=1d",
+          "updated_at": "2026-12-17T13:56:09+08:00"
+        },
+        {
+          "name": "台積電 ADR",
+          "symbol": "TSM",
+          "date": "2026-12-16",
+          "close": 333.4,
+          "change": 15.99,
+          "change_pct": 5.04,
+          "exchange_timezone": "America/New_York",
+          "session_complete": true,
+          "source": "Yahoo Finance 延遲日線",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
+          "updated_at": "2026-12-17T13:56:09+08:00"
+        }
+      ],
+      "asia": [
+        {
+          "name": "日經 225",
+          "symbol": "^N225",
+          "date": "2026-12-16",
+          "close": 58033.1094,
+          "change": -165.1016,
+          "change_pct": -0.28,
+          "exchange_timezone": "Asia/Tokyo",
+          "session_complete": true,
+          "source": "Yahoo Finance 延遲日線",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
+          "session_end": "2026-12-16T15:30:00+09:00",
+          "updated_at": "2026-12-16T21:25:37+08:00"
+        },
+        {
+          "name": "韓國 KOSPI",
+          "symbol": "^KS11",
+          "date": "2026-12-16",
+          "close": 5039.6899,
+          "change": 29.6499,
+          "change_pct": 0.59,
+          "exchange_timezone": "Asia/Seoul",
+          "session_complete": true,
+          "source": "Yahoo Finance 延遲日線",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
+          "session_end": "2026-12-16T15:00:00+09:00",
+          "updated_at": "2026-12-16T21:25:37+08:00"
+        },
+        {
+          "name": "香港恆生指數",
+          "symbol": "^HSI",
+          "date": "2026-12-16",
+          "close": 21956.8105,
+          "change": -169.5488,
+          "change_pct": -0.77,
+          "exchange_timezone": "Asia/Hong_Kong",
+          "session_complete": true,
+          "source": "Yahoo Finance 延遲日線",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
+          "session_end": "2026-12-16T16:10:00+08:00",
+          "updated_at": "2026-12-16T21:25:37+08:00"
+        }
+      ],
+      "news": null,
+      "day_futures": null,
+      "night": null
+    },
+    "date": "2026-12-18",
+    "kind": "previous_close",
+    "captured_at": "2026-12-17T14:09:18+08:00",
+    "capture_run_id": "49989496191"
+  },
+  "morning": []
+}
