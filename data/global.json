@@ -1,62 +1,58 @@
 {
-  "updated_at": "2026-12-17T00:20:40+08:00",
+  "updated_at": "2026-12-17T13:56:09+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
       "name": "NASDAQ",
       "symbol": "^IXIC",
-      "date": "2026-12-15",
-      "close": 23106.4297,
-      "change": -202.3203,
-      "change_pct": -0.87,
+      "date": "2026-12-16",
+      "close": 23448.5,
+      "change": 342.0703,
+      "change_pct": 1.48,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10d&interval=1d",
-      "session_end": "2026-12-15T16:00:00-05:00",
-      "updated_at": "2026-12-16T21:25:37+08:00"
+      "updated_at": "2026-12-17T13:56:09+08:00"
     },
     {
       "name": "費城半導體",
       "symbol": "^SOX",
-      "date": "2026-12-15",
-      "close": 8840.1904,
-      "change": -45.8896,
-      "change_pct": -0.52,
+      "date": "2026-12-16",
+      "close": 9369.9297,
+      "change": 529.7393,
+      "change_pct": 5.99,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
-      "session_end": "2026-12-15T16:00:00-05:00",
-      "updated_at": "2026-12-16T21:25:37+08:00"
+      "updated_at": "2026-12-17T13:56:09+08:00"
     },
     {
       "name": "NVIDIA",
       "symbol": "NVDA",
-      "date": "2026-12-15",
-      "close": 119.22,
-      "change": -4.4,
-      "change_pct": -3.56,
+      "date": "2026-12-16",
+      "close": 123.28,
+      "change": 4.06,
+      "change_pct": 3.41,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=10d&interval=1d",
-      "session_end": "2026-12-15T16:00:00-05:00",
-      "updated_at": "2026-12-16T05:14:29+08:00"
+      "updated_at": "2026-12-17T13:56:09+08:00"
     },
     {
       "name": "台積電 ADR",
       "symbol": "TSM",
-      "date": "2026-12-15",
-      "close": 317.41,
-      "change": -5.79,
-      "change_pct": -1.79,
+      "date": "2026-12-16",
+      "close": 333.4,
+      "change": 15.99,
+      "change_pct": 5.04,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
-      "session_end": "2026-12-15T16:00:00-05:00",
-      "updated_at": "2026-12-16T05:35:34+08:00"
+      "updated_at": "2026-12-17T13:56:09+08:00"
     },
     {
       "name": "日經 225",
@@ -75,30 +71,28 @@
     {
       "name": "道瓊工業指數",
       "symbol": "^DJI",
-      "date": "2026-12-15",
-      "close": 47713.5117,
-      "change": -786.0391,
-      "change_pct": -1.62,
+      "date": "2026-12-16",
+      "close": 47916.4219,
+      "change": 202.9102,
+      "change_pct": 0.43,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=10d&interval=1d",
-      "session_end": "2026-12-15T16:00:00-05:00",
-      "updated_at": "2026-12-16T05:14:29+08:00"
+      "updated_at": "2026-12-17T13:56:09+08:00"
     },
     {
       "name": "S&P 500",
       "symbol": "^GSPC",
-      "date": "2026-12-15",
-      "close": 6893.46,
-      "change": -91.1201,
-      "change_pct": -1.3,
+      "date": "2026-12-16",
+      "close": 6974.0801,
+      "change": 80.6201,
+      "change_pct": 1.17,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=10d&interval=1d",
-      "session_end": "2026-12-15T16:00:00-05:00",
-      "updated_at": "2026-12-16T05:14:29+08:00"
+      "updated_at": "2026-12-17T13:56:09+08:00"
     },
     {
       "name": "韓國 KOSPI",
@@ -167,9 +161,5 @@
       "updated_at": "2026-12-16T21:25:37+08:00"
     }
   ],
-  "source_errors": {
-    "^N225": "來源回傳較舊的 2026-12-15，保留 2026-12-16 行情",
-    "^KS11": "來源回傳較舊的 2026-12-15，保留 2026-12-16 行情",
-    "^HSI": "來源回傳較舊的 2026-12-15，保留 2026-12-16 行情"
-  }
+  "source_errors": {}
 }
