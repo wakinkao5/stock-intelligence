@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T13:56:09+08:00",
+  "updated_at": "2026-12-17T14:12:48+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -97,16 +97,16 @@
     {
       "name": "韓國 KOSPI",
       "symbol": "^KS11",
-      "date": "2026-12-16",
-      "close": 5039.6899,
-      "change": 29.6499,
-      "change_pct": 0.59,
+      "date": "2026-12-17",
+      "close": 5135.7202,
+      "change": 96.0303,
+      "change_pct": 1.91,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
-      "session_end": "2026-12-16T15:00:00+09:00",
-      "updated_at": "2026-12-16T21:25:37+08:00"
+      "session_end": "2026-12-17T15:00:00+09:00",
+      "updated_at": "2026-12-17T14:12:48+08:00"
     },
     {
       "name": "上櫃指數",
@@ -136,15 +136,15 @@
     {
       "name": "台積電",
       "symbol": "2330",
-      "date": "2026-12-16",
-      "close": 2020.0,
-      "change": 20.0,
-      "change_pct": 1.0,
+      "date": "2026-12-17",
+      "close": 2090.0,
+      "change": 70.0,
+      "change_pct": 3.47,
       "session_complete": true,
       "exchange_timezone": "Asia/Taipei",
       "source": "證交所正式收盤",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261216&type=24",
-      "updated_at": "2026-12-16T19:45:36+08:00"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261217&type=24",
+      "updated_at": "2026-12-17T14:12:48+08:00"
     },
     {
       "name": "香港恆生指數",
@@ -161,5 +161,7 @@
       "updated_at": "2026-12-16T21:25:37+08:00"
     }
   ],
-  "source_errors": {}
+  "source_errors": {
+    "TPEX": "行情來源未回傳有效報價"
+  }
 }
