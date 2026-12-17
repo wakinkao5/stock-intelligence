@@ -1175,6 +1175,12 @@
       "close": 36866.52,
       "trade_value": 895544782252,
       "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261216&type=IND"
+    },
+    {
+      "date": "2026-12-17",
+      "close": 38267.23,
+      "trade_value": 736666969910,
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261217&type=ALL&response=json"
     }
   ]
 }
