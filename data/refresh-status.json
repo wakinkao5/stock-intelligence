@@ -1,11 +1,12 @@
 {
-  "checked_at": "2026-12-18T14:46:50+08:00",
-  "slot": "背景",
+  "checked_at": "2026-12-18T16:08:17+08:00",
+  "slot": "16:00",
   "state": "success",
-  "last_success_at": "2026-12-18T14:46:50+08:00",
-  "alert": false,
+  "last_success_at": "2026-12-18T16:08:17+08:00",
+  "alert": true,
   "source_issues": {
-    "TX-DAY": "pending"
+    "TPEX": "error"
   },
-  "intraday_chart": "unavailable"
+  "intraday_chart": "unavailable",
+  "report": "official-reports/2026-12-18-1600.json"
 }
