@@ -1,9 +1,12 @@
 {
-  "checked_at": "2026-12-18T13:39:47+08:00",
+  "checked_at": "2026-12-18T13:58:39+08:00",
   "slot": "背景",
   "state": "failed",
   "last_success_at": "2026-12-18T13:28:23+08:00",
   "alert": false,
-  "source_issues": {},
-  "reason": "證交所正式收盤尚未發布"
+  "source_issues": {
+    "TX-DAY": "pending"
+  },
+  "intraday_chart": "unavailable",
+  "reason": "上櫃指數正式收盤尚未驗證"
 }
