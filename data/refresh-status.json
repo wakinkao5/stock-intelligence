@@ -1,11 +1,9 @@
 {
-  "checked_at": "2026-12-18T13:28:23+08:00",
-  "slot": "13:00",
-  "state": "success",
+  "checked_at": "2026-12-18T13:39:47+08:00",
+  "slot": "背景",
+  "state": "failed",
   "last_success_at": "2026-12-18T13:28:23+08:00",
-  "alert": true,
-  "source_issues": {
-    "intraday": "unavailable"
-  },
-  "report": "official-reports/2026-12-18-1300.json"
+  "alert": false,
+  "source_issues": {},
+  "reason": "證交所正式收盤尚未發布"
 }
