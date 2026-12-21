@@ -1,58 +1,58 @@
 {
-  "updated_at": "2026-12-18T23:16:52+08:00",
+  "updated_at": "2026-12-21T13:44:41+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
       "name": "NASDAQ",
       "symbol": "^IXIC",
-      "date": "2026-12-17",
-      "close": 24420.1797,
-      "change": 971.6797,
-      "change_pct": 4.14,
+      "date": "2026-12-18",
+      "close": 24888.1797,
+      "change": 468.0,
+      "change_pct": 1.92,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10d&interval=1d",
-      "updated_at": "2026-12-18T13:28:20+08:00"
+      "updated_at": "2026-12-21T13:44:41+08:00"
     },
     {
       "name": "費城半導體",
       "symbol": "^SOX",
-      "date": "2026-12-17",
-      "close": 10180.0303,
-      "change": 810.1006,
-      "change_pct": 8.65,
+      "date": "2026-12-18",
+      "close": 10194.4102,
+      "change": 14.3799,
+      "change_pct": 0.14,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
-      "updated_at": "2026-12-18T13:28:20+08:00"
+      "updated_at": "2026-12-21T13:44:41+08:00"
     },
     {
       "name": "NVIDIA",
       "symbol": "NVDA",
-      "date": "2026-12-17",
-      "close": 137.77,
-      "change": 14.49,
-      "change_pct": 11.75,
+      "date": "2026-12-18",
+      "close": 141.22,
+      "change": 3.45,
+      "change_pct": 2.5,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=10d&interval=1d",
-      "updated_at": "2026-12-18T13:28:20+08:00"
+      "updated_at": "2026-12-21T13:44:41+08:00"
     },
     {
       "name": "台積電 ADR",
       "symbol": "TSM",
-      "date": "2026-12-17",
-      "close": 357.07,
-      "change": 23.67,
-      "change_pct": 7.1,
+      "date": "2026-12-18",
+      "close": 355.06,
+      "change": -2.01,
+      "change_pct": -0.56,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
-      "updated_at": "2026-12-18T13:28:20+08:00"
+      "updated_at": "2026-12-21T13:44:41+08:00"
     },
     {
       "name": "日經 225",
@@ -71,28 +71,28 @@
     {
       "name": "道瓊工業指數",
       "symbol": "^DJI",
-      "date": "2026-12-17",
-      "close": 48973.7891,
-      "change": 1057.3672,
-      "change_pct": 2.21,
+      "date": "2026-12-18",
+      "close": 49574.6289,
+      "change": 600.8398,
+      "change_pct": 1.23,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=10d&interval=1d",
-      "updated_at": "2026-12-18T13:28:20+08:00"
+      "updated_at": "2026-12-21T13:44:41+08:00"
     },
     {
       "name": "S&P 500",
       "symbol": "^GSPC",
-      "date": "2026-12-17",
-      "close": 7196.6001,
-      "change": 222.52,
-      "change_pct": 3.19,
+      "date": "2026-12-18",
+      "close": 7301.3301,
+      "change": 104.73,
+      "change_pct": 1.46,
       "exchange_timezone": "America/New_York",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=10d&interval=1d",
-      "updated_at": "2026-12-18T13:28:20+08:00"
+      "updated_at": "2026-12-21T13:44:41+08:00"
     },
     {
       "name": "韓國 KOSPI",
@@ -162,7 +162,6 @@
     }
   ],
   "source_errors": {
-    "^N225": "來源回傳較舊的 2026-12-17，保留 2026-12-18 行情",
-    "^KS11": "來源回傳較舊的 2026-12-17，保留 2026-12-18 行情"
+    "TPEX": "行情來源連線逾時"
   }
 }

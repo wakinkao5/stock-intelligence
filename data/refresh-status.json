@@ -1,9 +1,11 @@
 {
-  "checked_at": "2026-12-18T23:16:54+08:00",
+  "checked_at": "2026-12-21T13:44:59+08:00",
   "slot": "背景",
-  "state": "success",
+  "state": "failed",
   "last_success_at": "2026-12-18T23:16:54+08:00",
   "alert": false,
-  "source_issues": {},
-  "intraday_chart": "unavailable"
+  "source_issues": {
+    "TPEX": "error"
+  },
+  "reason": "證交所正式收盤尚未發布"
 }
