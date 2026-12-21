@@ -1,24 +1,24 @@
 {
   "direction": "偏多",
   "icon": "☀️",
-  "reason": "NASDAQ +1.92%、費城半導體 +0.14%、NVIDIA +2.50%、台積電 ADR -0.56%；上一交易日收盤 39,520.69；台股近 5 日 +6.73%、近 10 日 +1.63%；前一交易日日盤報表尚缺；當日夜盤日報尚缺；亞股 日經 225 2026-12-18 +1.20%、韓國 KOSPI 2026-12-21 +2.87%、香港恆生指數 2026-12-18 +0.61%",
+  "reason": "NASDAQ +1.92%、費城半導體 +0.14%、NVIDIA +2.50%、台積電 ADR -0.56%；上一交易日收盤 39,520.69；台股近 5 日 +6.73%、近 10 日 +1.63%；臺指期日盤 +2.95%；當日夜盤日報尚缺；亞股 日經 225 2026-12-21 +1.58%、韓國 KOSPI 2026-12-21 +2.72%、香港恆生指數 2026-12-18 +0.61%",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-21",
   "base_close": 39520.69,
-  "estimated_close": 39955.52,
+  "estimated_close": 39990.07,
   "estimated_range": {
-    "low": 39191.67,
-    "high": 40719.37
+    "low": 39226.22,
+    "high": 40753.92
   },
-  "estimated_change": 434.83,
-  "estimated_change_pct": 1.1,
+  "estimated_change": 469.38,
+  "estimated_change_pct": 1.19,
   "completeness": {
     "twse_sessions": 11,
     "us_count": 4,
     "us_target": 4,
-    "day_futures_available": false,
+    "day_futures_available": true,
     "overnight_available": false
   },
   "inputs": {
@@ -88,6 +88,7 @@
         {
           "date": "2026-12-21",
           "close": 39520.69,
+          "trade_value": 746253998637,
           "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261221&type=IND"
         }
       ]
@@ -150,30 +151,30 @@
       {
         "name": "日經 225",
         "symbol": "^N225",
-        "date": "2026-12-18",
-        "close": 60482.3516,
-        "change": 716.3906,
-        "change_pct": 1.2,
+        "date": "2026-12-21",
+        "close": 61438.7617,
+        "change": 956.4102,
+        "change_pct": 1.58,
         "exchange_timezone": "Asia/Tokyo",
         "session_complete": true,
         "source": "Yahoo Finance 延遲日線",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
-        "session_end": "2026-12-18T15:30:00+09:00",
-        "updated_at": "2026-12-18T14:46:44+08:00"
+        "session_end": "2026-12-21T15:30:00+09:00",
+        "updated_at": "2026-12-21T15:24:06+08:00"
       },
       {
         "name": "韓國 KOSPI",
         "symbol": "^KS11",
         "date": "2026-12-21",
-        "close": 5298.23,
-        "change": 147.75,
-        "change_pct": 2.87,
+        "close": 5290.3398,
+        "change": 139.8599,
+        "change_pct": 2.72,
         "exchange_timezone": "Asia/Seoul",
         "session_complete": true,
         "source": "Yahoo Finance 延遲日線",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
         "session_end": "2026-12-21T15:00:00+09:00",
-        "updated_at": "2026-12-21T14:28:44+08:00"
+        "updated_at": "2026-12-21T15:24:06+08:00"
       },
       {
         "name": "香港恆生指數",
@@ -191,10 +192,26 @@
       }
     ],
     "news": null,
-    "day_futures": null,
+    "day_futures": {
+      "symbol": "TX",
+      "contract": "202701",
+      "trade_date": "2026-12-21",
+      "session_start": "2026-12-21T08:45:00+08:00",
+      "session_end": "2026-12-21T13:45:00+08:00",
+      "last": 39873,
+      "change": 1144,
+      "change_pct": 2.95,
+      "reference_settlement": 38729,
+      "verified": true,
+      "source": "TAIFEX",
+      "quote_type": "official_regular_daily_report",
+      "source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX",
+      "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F18",
+      "updated_at": "2026-12-21T15:24:34+08:00"
+    },
     "night": null
   },
   "date": "2026-12-22",
   "status": "provisional",
-  "generated_at": "2026-12-21T14:28:47+08:00"
+  "generated_at": "2026-12-21T15:24:35+08:00"
 }

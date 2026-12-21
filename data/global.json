@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T14:28:44+08:00",
+  "updated_at": "2026-12-21T15:24:06+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -57,16 +57,16 @@
     {
       "name": "日經 225",
       "symbol": "^N225",
-      "date": "2026-12-18",
-      "close": 60482.3516,
-      "change": 716.3906,
-      "change_pct": 1.2,
+      "date": "2026-12-21",
+      "close": 61438.7617,
+      "change": 956.4102,
+      "change_pct": 1.58,
       "exchange_timezone": "Asia/Tokyo",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
-      "session_end": "2026-12-18T15:30:00+09:00",
-      "updated_at": "2026-12-18T14:46:44+08:00"
+      "session_end": "2026-12-21T15:30:00+09:00",
+      "updated_at": "2026-12-21T15:24:06+08:00"
     },
     {
       "name": "道瓊工業指數",
@@ -98,15 +98,15 @@
       "name": "韓國 KOSPI",
       "symbol": "^KS11",
       "date": "2026-12-21",
-      "close": 5298.23,
-      "change": 147.75,
-      "change_pct": 2.87,
+      "close": 5290.3398,
+      "change": 139.8599,
+      "change_pct": 2.72,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
       "session_end": "2026-12-21T15:00:00+09:00",
-      "updated_at": "2026-12-21T14:28:44+08:00"
+      "updated_at": "2026-12-21T15:24:06+08:00"
     },
     {
       "name": "上櫃指數",
