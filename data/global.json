@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T13:56:19+08:00",
+  "updated_at": "2026-12-21T14:19:26+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -97,29 +97,29 @@
     {
       "name": "韓國 KOSPI",
       "symbol": "^KS11",
-      "date": "2026-12-18",
-      "close": 5150.48,
-      "change": -3.1802,
-      "change_pct": -0.06,
+      "date": "2026-12-21",
+      "close": 5285.7998,
+      "change": 135.3198,
+      "change_pct": 2.63,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
-      "session_end": "2026-12-18T15:00:00+09:00",
-      "updated_at": "2026-12-18T15:46:13+08:00"
+      "session_end": "2026-12-21T15:00:00+09:00",
+      "updated_at": "2026-12-21T14:19:26+08:00"
     },
     {
       "name": "上櫃指數",
       "symbol": "TPEX",
-      "date": "2026-12-18",
-      "close": 300.16,
-      "change": -3.46,
-      "change_pct": -1.14,
+      "date": "2026-12-21",
+      "close": 304.8,
+      "change": 4.64,
+      "change_pct": 1.55,
       "session_complete": true,
       "exchange_timezone": "Asia/Taipei",
       "source": "櫃買中心正式收盤",
       "source_url": "https://www.tpex.org.tw/openapi/v1/tpex_index",
-      "updated_at": "2026-12-18T14:46:44+08:00"
+      "updated_at": "2026-12-21T14:19:26+08:00"
     },
     {
       "name": "台指期日盤",
