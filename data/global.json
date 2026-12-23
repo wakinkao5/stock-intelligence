@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T14:32:50+08:00",
+  "updated_at": "2026-12-23T14:37:08+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -57,16 +57,16 @@
     {
       "name": "日經 225",
       "symbol": "^N225",
-      "date": "2026-12-22",
-      "close": 61013.6016,
-      "change": -425.1602,
-      "change_pct": -0.69,
+      "date": "2026-12-23",
+      "close": 60240.6094,
+      "change": -1198.1523,
+      "change_pct": -1.95,
       "exchange_timezone": "Asia/Tokyo",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
-      "session_end": "2026-12-22T15:30:00+09:00",
-      "updated_at": "2026-12-22T14:46:36+08:00"
+      "session_end": "2026-12-23T15:30:00+09:00",
+      "updated_at": "2026-12-23T14:37:08+08:00"
     },
     {
       "name": "道瓊工業指數",
@@ -98,15 +98,15 @@
       "name": "韓國 KOSPI",
       "symbol": "^KS11",
       "date": "2026-12-23",
-      "close": 5222.3101,
-      "change": -68.0298,
-      "change_pct": -1.29,
+      "close": 5220.6001,
+      "change": -69.7397,
+      "change_pct": -1.32,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
       "session_end": "2026-12-23T15:00:00+09:00",
-      "updated_at": "2026-12-23T14:32:50+08:00"
+      "updated_at": "2026-12-23T14:37:08+08:00"
     },
     {
       "name": "上櫃指數",
@@ -168,7 +168,6 @@
     "^SOX": "兩個來源都尚未提供 2026-12-22 美股正式收盤",
     "NVDA": "兩個來源都尚未提供 2026-12-22 美股正式收盤",
     "TSM": "兩個來源都尚未提供 2026-12-22 美股正式收盤",
-    "^N225": "來源回傳較舊的 2026-12-21，保留 2026-12-22 行情",
     "^HSI": "來源回傳較舊的 2026-12-21，保留 2026-12-22 行情"
   }
 }
