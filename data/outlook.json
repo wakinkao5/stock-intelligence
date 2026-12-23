@@ -1,19 +1,19 @@
 {
   "direction": "偏空",
   "icon": "🌧️",
-  "reason": "；上一交易日收盤 37,271.13；台股近 5 日 +1.10%、近 10 日 -3.53%；臺指期日盤 -3.94%；當日夜盤日報尚缺；亞股 日經 225 2026-12-23 -2.02%、韓國 KOSPI 2026-12-23 -1.26%、香港恆生指數 2026-12-23 +1.70%",
+  "reason": "；上一交易日收盤 37,271.13；台股近 5 日 +1.10%、近 10 日 -3.53%；臺指期日盤 -3.94%；當日夜盤日報尚缺；亞股 香港恆生指數 2026-12-23 +1.70%",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-23",
   "base_close": 37271.13,
-  "estimated_close": 37137.29,
+  "estimated_close": 37145.86,
   "estimated_range": {
-    "low": 36243.39,
-    "high": 38031.19
+    "low": 36251.96,
+    "high": 38039.76
   },
-  "estimated_change": -133.84,
-  "estimated_change_pct": -0.36,
+  "estimated_change": -125.27,
+  "estimated_change_pct": -0.34,
   "completeness": {
     "twse_sessions": 11,
     "us_count": 0,
@@ -96,34 +96,6 @@
     "us": [],
     "asia": [
       {
-        "name": "日經 225",
-        "symbol": "^N225",
-        "date": "2026-12-23",
-        "close": 60196.6289,
-        "change": -1242.1328,
-        "change_pct": -2.02,
-        "exchange_timezone": "Asia/Tokyo",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
-        "session_end": "2026-12-23T15:30:00+09:00",
-        "updated_at": "2026-12-23T15:23:33+08:00"
-      },
-      {
-        "name": "韓國 KOSPI",
-        "symbol": "^KS11",
-        "date": "2026-12-23",
-        "close": 5223.4399,
-        "change": -66.8999,
-        "change_pct": -1.26,
-        "exchange_timezone": "Asia/Seoul",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
-        "session_end": "2026-12-23T15:00:00+09:00",
-        "updated_at": "2026-12-23T15:23:33+08:00"
-      },
-      {
         "name": "香港恆生指數",
         "symbol": "^HSI",
         "date": "2026-12-23",
@@ -160,5 +132,5 @@
   },
   "date": "2026-12-24",
   "status": "provisional",
-  "generated_at": "2026-12-23T16:43:37+08:00"
+  "generated_at": "2026-12-23T23:26:16+08:00"
 }
