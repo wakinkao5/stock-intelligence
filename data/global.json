@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T14:48:19+08:00",
+  "updated_at": "2026-12-24T15:30:46+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -98,15 +98,15 @@
       "name": "韓國 KOSPI",
       "symbol": "^KS11",
       "date": "2026-12-24",
-      "close": 5262.3701,
-      "change": 38.9302,
-      "change_pct": 0.75,
+      "close": 5246.4302,
+      "change": 22.9902,
+      "change_pct": 0.44,
       "exchange_timezone": "Asia/Seoul",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
       "session_end": "2026-12-24T15:00:00+09:00",
-      "updated_at": "2026-12-24T14:43:19+08:00"
+      "updated_at": "2026-12-24T15:30:46+08:00"
     },
     {
       "name": "上櫃指數",
@@ -161,5 +161,7 @@
       "updated_at": "2026-12-24T14:11:02+08:00"
     }
   ],
-  "source_errors": {}
+  "source_errors": {
+    "TPEX": "行情來源連線逾時"
+  }
 }
