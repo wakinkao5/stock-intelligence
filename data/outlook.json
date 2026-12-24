@@ -1,19 +1,19 @@
 {
   "direction": "偏多",
   "icon": "☀️",
-  "reason": "NASDAQ +1.14%、費城半導體 +1.75%、NVIDIA +4.36%、台積電 ADR +0.80%；上一交易日收盤 38,040.02；台股近 5 日 -0.59%、近 10 日 -2.16%；臺指期日盤 +2.52%；當日夜盤日報尚缺；亞股 日經 225 2026-12-24 +0.87%、韓國 KOSPI 2026-12-24 +0.75%、香港恆生指數 2026-12-24 +0.46%",
+  "reason": "NASDAQ +1.14%、費城半導體 +1.75%、NVIDIA +4.36%、台積電 ADR +0.80%；上一交易日收盤 38,040.02；台股近 5 日 -0.59%、近 10 日 -2.16%；臺指期日盤 +2.52%；當日夜盤日報尚缺；亞股 日經 225 2026-12-24 +0.70%、韓國 KOSPI 2026-12-24 +0.75%、香港恆生指數 2026-12-24 +0.46%",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-24",
   "base_close": 38040.02,
-  "estimated_close": 38625.7,
+  "estimated_close": 38623.51,
   "estimated_range": {
-    "low": 37659.19,
-    "high": 39592.21
+    "low": 37657.0,
+    "high": 39590.02
   },
-  "estimated_change": 585.68,
-  "estimated_change_pct": 1.54,
+  "estimated_change": 583.49,
+  "estimated_change_pct": 1.53,
   "completeness": {
     "twse_sessions": 11,
     "us_count": 4,
@@ -151,15 +151,15 @@
         "name": "日經 225",
         "symbol": "^N225",
         "date": "2026-12-24",
-        "close": 60722.1094,
-        "change": 525.4805,
-        "change_pct": 0.87,
+        "close": 60615.3906,
+        "change": 418.7617,
+        "change_pct": 0.7,
         "exchange_timezone": "Asia/Tokyo",
         "session_complete": true,
         "source": "Yahoo Finance 延遲日線",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
         "session_end": "2026-12-24T15:30:00+09:00",
-        "updated_at": "2026-12-24T14:43:19+08:00"
+        "updated_at": "2026-12-24T14:48:19+08:00"
       },
       {
         "name": "韓國 KOSPI",
@@ -212,5 +212,5 @@
   },
   "date": "2026-12-28",
   "status": "provisional",
-  "generated_at": "2026-12-24T14:43:22+08:00"
+  "generated_at": "2026-12-24T14:48:24+08:00"
 }
