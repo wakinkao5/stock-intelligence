@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T16:46:29+08:00",
+  "updated_at": "2026-12-24T23:19:11+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -161,5 +161,8 @@
       "updated_at": "2026-12-24T14:11:02+08:00"
     }
   ],
-  "source_errors": {}
+  "source_errors": {
+    "^N225": "來源回傳較舊的 2026-12-23，保留 2026-12-24 行情",
+    "^KS11": "來源回傳較舊的 2026-12-23，保留 2026-12-24 行情"
+  }
 }
