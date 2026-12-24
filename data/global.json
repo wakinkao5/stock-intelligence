@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T15:30:46+08:00",
+  "updated_at": "2026-12-24T16:46:29+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -161,7 +161,5 @@
       "updated_at": "2026-12-24T14:11:02+08:00"
     }
   ],
-  "source_errors": {
-    "TPEX": "行情來源連線逾時"
-  }
+  "source_errors": {}
 }
