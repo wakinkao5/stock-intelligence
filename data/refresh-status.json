@@ -1,12 +1,9 @@
 {
-  "checked_at": "2026-12-24T16:19:41+08:00",
-  "slot": "16:00",
+  "checked_at": "2026-12-24T20:50:46+08:00",
+  "slot": "背景",
   "state": "success",
-  "last_success_at": "2026-12-24T16:19:41+08:00",
-  "alert": true,
-  "source_issues": {
-    "TPEX": "error"
-  },
-  "intraday_chart": "unavailable",
-  "report": "official-reports/2026-12-24-1600.json"
+  "last_success_at": "2026-12-24T20:50:46+08:00",
+  "alert": false,
+  "source_issues": {},
+  "intraday_chart": "unavailable"
 }
