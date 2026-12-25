@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T23:49:47+08:00",
+  "updated_at": "2026-12-25T23:56:55+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -168,7 +168,6 @@
     }
   ],
   "source_errors": {
-    "^N225": "來源回傳較舊的 2026-12-24，保留 2026-12-25 行情",
-    "TPEX": "行情來源連線逾時"
+    "^N225": "來源回傳較舊的 2026-12-24，保留 2026-12-25 行情"
   }
 }
