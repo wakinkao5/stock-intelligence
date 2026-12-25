@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T14:06:43+08:00",
+  "updated_at": "2026-12-25T14:58:04+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -61,16 +61,16 @@
     {
       "name": "日經 225",
       "symbol": "^N225",
-      "date": "2026-12-24",
-      "close": 60615.3906,
-      "change": 418.7617,
-      "change_pct": 0.7,
+      "date": "2026-12-25",
+      "close": 60245.0391,
+      "change": -370.3516,
+      "change_pct": -0.61,
       "exchange_timezone": "Asia/Tokyo",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
-      "session_end": "2026-12-24T15:30:00+09:00",
-      "updated_at": "2026-12-24T14:48:19+08:00"
+      "session_end": "2026-12-25T15:30:00+09:00",
+      "updated_at": "2026-12-25T14:58:04+08:00"
     },
     {
       "name": "道瓊工業指數",
