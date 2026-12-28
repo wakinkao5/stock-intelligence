@@ -1,19 +1,19 @@
 {
   "direction": "偏空",
   "icon": "🌧️",
-  "reason": "NASDAQ +0.63%、費城半導體 -0.90%、NVIDIA +0.72%、台積電 ADR -0.50%；上一交易日收盤 37,870.34；台股近 5 日 -1.48%、近 10 日 +2.87%；臺指期日盤 -0.80%；當日夜盤日報尚缺；亞股 日經 225 2026-12-28 -0.49%、韓國 KOSPI 2026-12-28 -2.05%",
+  "reason": "NASDAQ +0.63%、費城半導體 -0.90%、NVIDIA +0.72%、台積電 ADR -0.50%；上一交易日收盤 37,870.34；台股近 5 日 -1.48%、近 10 日 +2.87%；臺指期日盤 -0.80%；當日夜盤日報尚缺；亞股 日經 225 2026-12-28 -0.49%、韓國 KOSPI 2026-12-28 -2.05%、香港恆生指數 2026-12-28 -1.55%",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-28",
   "base_close": 37870.34,
-  "estimated_close": 37795.4,
+  "estimated_close": 37792.23,
   "estimated_range": {
-    "low": 37017.51,
-    "high": 38573.29
+    "low": 37014.34,
+    "high": 38570.12
   },
-  "estimated_change": -74.94,
-  "estimated_change_pct": -0.2,
+  "estimated_change": -78.11,
+  "estimated_change_pct": -0.21,
   "completeness": {
     "twse_sessions": 11,
     "us_count": 4,
@@ -179,6 +179,20 @@
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
         "session_end": "2026-12-28T15:00:00+09:00",
         "updated_at": "2026-12-28T15:01:39+08:00"
+      },
+      {
+        "name": "香港恆生指數",
+        "symbol": "^HSI",
+        "date": "2026-12-28",
+        "close": 22345.6191,
+        "change": -351.791,
+        "change_pct": -1.55,
+        "exchange_timezone": "Asia/Hong_Kong",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
+        "session_end": "2026-12-28T16:10:00+08:00",
+        "updated_at": "2026-12-28T16:21:26+08:00"
       }
     ],
     "news": null,
@@ -203,5 +217,5 @@
   },
   "date": "2026-12-29",
   "status": "provisional",
-  "generated_at": "2026-12-28T15:24:23+08:00"
+  "generated_at": "2026-12-28T16:21:42+08:00"
 }

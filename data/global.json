@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T15:30:34+08:00",
+  "updated_at": "2026-12-28T16:21:26+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -155,19 +155,19 @@
     {
       "name": "香港恆生指數",
       "symbol": "^HSI",
-      "date": "2026-12-24",
-      "close": 22697.4102,
-      "change": 103.9199,
-      "change_pct": 0.46,
+      "date": "2026-12-28",
+      "close": 22345.6191,
+      "change": -351.791,
+      "change_pct": -1.55,
       "exchange_timezone": "Asia/Hong_Kong",
       "session_complete": true,
       "source": "Yahoo Finance 延遲日線",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
-      "session_end": "2026-12-24T12:06:00+08:00",
-      "updated_at": "2026-12-24T14:11:02+08:00"
+      "session_end": "2026-12-28T16:10:00+08:00",
+      "updated_at": "2026-12-28T16:21:26+08:00"
     }
   ],
   "source_errors": {
-    "TPEX": "行情來源未回傳有效報價"
+    "TPEX": "行情來源連線逾時"
   }
 }
