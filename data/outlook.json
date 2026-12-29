@@ -1,22 +1,22 @@
 {
   "direction": "偏多",
   "icon": "🌤️",
-  "reason": "NASDAQ -0.38%、費城半導體 +0.84%、NVIDIA +0.01%、台積電 ADR -0.02%；上一交易日收盤 38,774.44；台股近 5 日 -1.89%、近 10 日 +4.72%；臺指期日盤 +2.84%；當日夜盤日報尚缺；亞股 日經 225 2026-12-29 +1.35%、韓國 KOSPI 2026-12-29 +1.93%、香港恆生指數 2026-12-29 +0.50%",
+  "reason": "；上一交易日收盤 38,774.44；台股近 5 日 -1.89%、近 10 日 +4.72%；臺指期日盤 +2.84%；當日夜盤日報尚缺",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-29",
   "base_close": 38774.44,
-  "estimated_close": 38900.14,
+  "estimated_close": 38868.28,
   "estimated_range": {
-    "low": 38033.63,
-    "high": 39766.65
+    "low": 38001.77,
+    "high": 39734.79
   },
-  "estimated_change": 125.7,
-  "estimated_change_pct": 0.32,
+  "estimated_change": 93.84,
+  "estimated_change_pct": 0.24,
   "completeness": {
     "twse_sessions": 11,
-    "us_count": 4,
+    "us_count": 0,
     "us_target": 4,
     "day_futures_available": true,
     "overnight_available": false
@@ -93,104 +93,8 @@
         }
       ]
     },
-    "us": [
-      {
-        "name": "NASDAQ",
-        "symbol": "^IXIC",
-        "date": "2026-12-28",
-        "close": 25090.6309,
-        "change": -96.5195,
-        "change_pct": -0.38,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10d&interval=1d",
-        "updated_at": "2026-12-29T15:12:51+08:00"
-      },
-      {
-        "name": "費城半導體",
-        "symbol": "^SOX",
-        "date": "2026-12-28",
-        "close": 9825.0703,
-        "change": 81.8203,
-        "change_pct": 0.84,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
-        "updated_at": "2026-12-29T15:12:51+08:00"
-      },
-      {
-        "name": "NVIDIA",
-        "symbol": "NVDA",
-        "date": "2026-12-28",
-        "close": 141.85,
-        "change": 0.02,
-        "change_pct": 0.01,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=10d&interval=1d",
-        "updated_at": "2026-12-29T15:12:51+08:00"
-      },
-      {
-        "name": "台積電 ADR",
-        "symbol": "TSM",
-        "date": "2026-12-28",
-        "close": 348.03,
-        "change": -0.08,
-        "change_pct": -0.02,
-        "exchange_timezone": "America/New_York",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
-        "updated_at": "2026-12-29T15:12:51+08:00"
-      }
-    ],
-    "asia": [
-      {
-        "name": "日經 225",
-        "symbol": "^N225",
-        "date": "2026-12-29",
-        "close": 60755.8086,
-        "change": 808.5391,
-        "change_pct": 1.35,
-        "exchange_timezone": "Asia/Tokyo",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
-        "session_end": "2026-12-29T15:30:00+09:00",
-        "updated_at": "2026-12-29T15:12:51+08:00"
-      },
-      {
-        "name": "韓國 KOSPI",
-        "symbol": "^KS11",
-        "date": "2026-12-29",
-        "close": 5238.4399,
-        "change": 99.3501,
-        "change_pct": 1.93,
-        "exchange_timezone": "Asia/Seoul",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
-        "session_end": "2026-12-29T15:00:00+09:00",
-        "updated_at": "2026-12-29T15:12:51+08:00"
-      },
-      {
-        "name": "香港恆生指數",
-        "symbol": "^HSI",
-        "date": "2026-12-29",
-        "close": 22496.0898,
-        "change": 112.5391,
-        "change_pct": 0.5,
-        "exchange_timezone": "Asia/Hong_Kong",
-        "session_complete": true,
-        "source": "Yahoo Finance 延遲日線",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
-        "session_end": "2026-12-29T16:10:00+08:00",
-        "updated_at": "2026-12-29T17:07:51+08:00"
-      }
-    ],
+    "us": [],
+    "asia": [],
     "news": null,
     "day_futures": {
       "symbol": "TX",
@@ -213,5 +117,5 @@
   },
   "date": "2026-12-30",
   "status": "provisional",
-  "generated_at": "2026-12-29T17:07:53+08:00"
+  "generated_at": "2026-12-30T00:08:49+08:00"
 }
