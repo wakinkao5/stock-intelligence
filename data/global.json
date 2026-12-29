@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T15:12:51+08:00",
+  "updated_at": "2026-12-29T15:27:29+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -111,15 +111,15 @@
     {
       "name": "上櫃指數",
       "symbol": "TPEX",
-      "date": "2026-12-28",
-      "close": 288.87,
-      "change": -1.35,
-      "change_pct": -0.47,
+      "date": "2026-12-29",
+      "close": 300.75,
+      "change": 11.88,
+      "change_pct": 4.11,
       "session_complete": true,
       "exchange_timezone": "Asia/Taipei",
       "source": "櫃買中心正式收盤",
       "source_url": "https://www.tpex.org.tw/openapi/v1/tpex_index",
-      "updated_at": "2026-12-28T14:42:50+08:00"
+      "updated_at": "2026-12-29T15:27:29+08:00"
     },
     {
       "name": "台指期日盤",
@@ -161,7 +161,5 @@
       "updated_at": "2026-12-28T17:23:01+08:00"
     }
   ],
-  "source_errors": {
-    "TPEX": "行情來源未回傳有效報價"
-  }
+  "source_errors": {}
 }

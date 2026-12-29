@@ -1,12 +1,9 @@
 {
-  "checked_at": "2026-12-29T15:13:03+08:00",
+  "checked_at": "2026-12-29T15:27:33+08:00",
   "slot": "背景",
-  "state": "failed",
-  "last_success_at": "2026-12-29T03:24:07+08:00",
+  "state": "success",
+  "last_success_at": "2026-12-29T15:27:33+08:00",
   "alert": false,
-  "source_issues": {
-    "TPEX": "error"
-  },
-  "intraday_chart": "unavailable",
-  "reason": "上櫃指數正式收盤尚未驗證"
+  "source_issues": {},
+  "intraday_chart": "unavailable"
 }
