@@ -1,22 +1,22 @@
 {
-  "direction": "偏空",
-  "icon": "🌧️",
-  "reason": "；上一交易日收盤 37,870.34；台股近 5 日 -1.48%、近 10 日 +2.87%；臺指期日盤 -0.80%；當日夜盤日報尚缺",
+  "direction": "偏多",
+  "icon": "🌤️",
+  "reason": "NASDAQ -0.38%、費城半導體 +0.84%、NVIDIA +0.01%、台積電 ADR -0.02%；上一交易日收盤 38,774.44；台股近 5 日 -1.89%、近 10 日 +4.72%；臺指期日盤 +2.84%；當日夜盤日報尚缺；亞股 日經 225 2026-12-29 +1.35%、韓國 KOSPI 2026-12-29 +1.93%、香港恆生指數 2026-12-28 -1.38%",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
-  "base_date": "2026-12-28",
-  "base_close": 37870.34,
-  "estimated_close": 37815.69,
+  "base_date": "2026-12-29",
+  "base_close": 38774.44,
+  "estimated_close": 38878.42,
   "estimated_range": {
-    "low": 37037.8,
-    "high": 38593.58
+    "low": 38011.91,
+    "high": 39744.93
   },
-  "estimated_change": -54.65,
-  "estimated_change_pct": -0.14,
+  "estimated_change": 103.98,
+  "estimated_change_pct": 0.27,
   "completeness": {
     "twse_sessions": 11,
-    "us_count": 0,
+    "us_count": 4,
     "us_target": 4,
     "day_futures_available": true,
     "overnight_available": false
@@ -25,12 +25,6 @@
     "twse": {
       "source": "TWSE official FMTQIK daily market statistics",
       "rows": [
-        {
-          "date": "2026-12-11",
-          "close": 36814.39,
-          "trade_value": null,
-          "source": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?response=html"
-        },
         {
           "date": "2026-12-14",
           "close": 37028.17,
@@ -90,32 +84,134 @@
           "close": 37870.34,
           "trade_value": 540628265811,
           "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261228&type=IND"
+        },
+        {
+          "date": "2026-12-29",
+          "close": 38774.44,
+          "trade_value": 541577096461,
+          "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261229&type=IND"
         }
       ]
     },
-    "us": [],
-    "asia": [],
+    "us": [
+      {
+        "name": "NASDAQ",
+        "symbol": "^IXIC",
+        "date": "2026-12-28",
+        "close": 25090.6309,
+        "change": -96.5195,
+        "change_pct": -0.38,
+        "exchange_timezone": "America/New_York",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10d&interval=1d",
+        "updated_at": "2026-12-29T15:12:51+08:00"
+      },
+      {
+        "name": "費城半導體",
+        "symbol": "^SOX",
+        "date": "2026-12-28",
+        "close": 9825.0703,
+        "change": 81.8203,
+        "change_pct": 0.84,
+        "exchange_timezone": "America/New_York",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
+        "updated_at": "2026-12-29T15:12:51+08:00"
+      },
+      {
+        "name": "NVIDIA",
+        "symbol": "NVDA",
+        "date": "2026-12-28",
+        "close": 141.85,
+        "change": 0.02,
+        "change_pct": 0.01,
+        "exchange_timezone": "America/New_York",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=10d&interval=1d",
+        "updated_at": "2026-12-29T15:12:51+08:00"
+      },
+      {
+        "name": "台積電 ADR",
+        "symbol": "TSM",
+        "date": "2026-12-28",
+        "close": 348.03,
+        "change": -0.08,
+        "change_pct": -0.02,
+        "exchange_timezone": "America/New_York",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=10d&interval=1d",
+        "updated_at": "2026-12-29T15:12:51+08:00"
+      }
+    ],
+    "asia": [
+      {
+        "name": "日經 225",
+        "symbol": "^N225",
+        "date": "2026-12-29",
+        "close": 60755.8086,
+        "change": 808.5391,
+        "change_pct": 1.35,
+        "exchange_timezone": "Asia/Tokyo",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10d&interval=1d",
+        "session_end": "2026-12-29T15:30:00+09:00",
+        "updated_at": "2026-12-29T15:12:51+08:00"
+      },
+      {
+        "name": "韓國 KOSPI",
+        "symbol": "^KS11",
+        "date": "2026-12-29",
+        "close": 5238.4399,
+        "change": 99.3501,
+        "change_pct": 1.93,
+        "exchange_timezone": "Asia/Seoul",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10d&interval=1d",
+        "session_end": "2026-12-29T15:00:00+09:00",
+        "updated_at": "2026-12-29T15:12:51+08:00"
+      },
+      {
+        "name": "香港恆生指數",
+        "symbol": "^HSI",
+        "date": "2026-12-28",
+        "close": 22383.5508,
+        "change": -313.8594,
+        "change_pct": -1.38,
+        "exchange_timezone": "Asia/Hong_Kong",
+        "session_complete": true,
+        "source": "Yahoo Finance 延遲日線",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=10d&interval=1d",
+        "session_end": "2026-12-28T16:10:00+08:00",
+        "updated_at": "2026-12-28T17:23:01+08:00"
+      }
+    ],
     "news": null,
     "day_futures": {
       "symbol": "TX",
       "contract": "202701",
-      "trade_date": "2026-12-28",
-      "session_start": "2026-12-28T08:45:00+08:00",
-      "session_end": "2026-12-28T13:45:00+08:00",
-      "last": 37980,
-      "change": -307,
-      "change_pct": -0.8,
-      "reference_settlement": 38287,
+      "trade_date": "2026-12-29",
+      "session_start": "2026-12-29T08:45:00+08:00",
+      "session_end": "2026-12-29T13:45:00+08:00",
+      "last": 39062,
+      "change": 1079,
+      "change_pct": 2.84,
+      "reference_settlement": 37983,
       "verified": true,
       "source": "TAIFEX",
       "quote_type": "official_regular_daily_report",
       "source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX",
-      "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F24",
-      "updated_at": "2026-12-28T15:01:40+08:00"
+      "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F28",
+      "updated_at": "2026-12-29T15:12:52+08:00"
     },
     "night": null
   },
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "status": "provisional",
-  "generated_at": "2026-12-29T02:24:38+08:00"
+  "generated_at": "2026-12-29T15:13:03+08:00"
 }
