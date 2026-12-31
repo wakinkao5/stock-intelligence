@@ -88,6 +88,7 @@
         {
           "date": "2026-12-31",
           "close": 38835.27,
+          "trade_value": 548446276852,
           "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261231&type=IND"
         }
       ]
@@ -196,5 +197,5 @@
   },
   "date": "2027-01-04",
   "status": "provisional",
-  "generated_at": "2026-12-31T14:28:06+08:00"
+  "generated_at": "2026-12-31T14:52:55+08:00"
 }
