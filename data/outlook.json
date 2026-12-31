@@ -1,24 +1,24 @@
 {
   "direction": "偏空",
   "icon": "🌧️",
-  "reason": "NASDAQ -0.83%、費城半導體 -1.49%、NVIDIA -2.46%、台積電 ADR -0.35%；上一交易日收盤 38,835.27；台股近 5 日 +4.20%、近 10 日 +5.34%；前一交易日日盤報表尚缺；當日夜盤日報尚缺；亞股 日經 225 2026-12-30 +0.50%、韓國 KOSPI 2026-12-30 -1.16%、香港恆生指數 2026-12-31 +0.22%",
+  "reason": "NASDAQ -0.83%、費城半導體 -1.49%、NVIDIA -2.46%、台積電 ADR -0.35%；上一交易日收盤 38,835.27；台股近 5 日 +4.20%、近 10 日 +5.34%；臺指期日盤 -0.82%；當日夜盤日報尚缺；亞股 日經 225 2026-12-30 +0.50%、韓國 KOSPI 2026-12-30 -1.16%、香港恆生指數 2026-12-31 +0.22%",
   "risk": "海外收盤與台股開盤存在時間差，突發消息及開盤後資金流可能改變方向。",
   "model_version": "projection-4.1",
   "flat_pct": 0.3,
   "base_date": "2026-12-31",
   "base_close": 38835.27,
-  "estimated_close": 38571.1,
+  "estimated_close": 38569.07,
   "estimated_range": {
-    "low": 37828.48,
-    "high": 39313.72
+    "low": 37826.45,
+    "high": 39311.69
   },
-  "estimated_change": -264.17,
-  "estimated_change_pct": -0.68,
+  "estimated_change": -266.2,
+  "estimated_change_pct": -0.69,
   "completeness": {
     "twse_sessions": 11,
     "us_count": 4,
     "us_target": 4,
-    "day_futures_available": false,
+    "day_futures_available": true,
     "overnight_available": false
   },
   "inputs": {
@@ -192,10 +192,26 @@
       }
     ],
     "news": null,
-    "day_futures": null,
+    "day_futures": {
+      "symbol": "TX",
+      "contract": "202701",
+      "trade_date": "2026-12-31",
+      "session_start": "2026-12-31T08:45:00+08:00",
+      "session_end": "2026-12-31T13:45:00+08:00",
+      "last": 38870,
+      "change": -320,
+      "change_pct": -0.82,
+      "reference_settlement": 39190,
+      "verified": true,
+      "source": "TAIFEX",
+      "quote_type": "official_regular_daily_report",
+      "source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX",
+      "settlement_source_url": "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=0&commodity_id=TX&queryDate=2026%2F12%2F30",
+      "updated_at": "2026-12-31T14:55:50+08:00"
+    },
     "night": null
   },
   "date": "2027-01-04",
   "status": "provisional",
-  "generated_at": "2026-12-31T14:52:55+08:00"
+  "generated_at": "2026-12-31T14:56:07+08:00"
 }
