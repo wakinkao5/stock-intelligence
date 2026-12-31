@@ -1,8 +1,11 @@
 {
-  "checked_at": "2026-12-31T00:28:36+08:00",
+  "checked_at": "2026-12-31T14:28:06+08:00",
   "slot": "背景",
   "state": "success",
-  "last_success_at": "2026-12-31T00:28:36+08:00",
+  "last_success_at": "2026-12-31T14:28:06+08:00",
   "alert": false,
-  "source_issues": {}
+  "source_issues": {
+    "TX-DAY": "pending"
+  },
+  "intraday_chart": "unavailable"
 }
