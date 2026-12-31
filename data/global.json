@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T17:19:24+08:00",
+  "updated_at": "2027-01-01T00:31:14+08:00",
   "note": "Delayed daily close; individual quote dates shown. Unavailable symbols retain prior verified date.",
   "rows": [
     {
@@ -161,5 +161,7 @@
       "updated_at": "2026-12-31T14:28:00+08:00"
     }
   ],
-  "source_errors": {}
+  "source_errors": {
+    "^HSI": "來源回傳較舊的 2026-12-30，保留 2026-12-31 行情"
+  }
 }
